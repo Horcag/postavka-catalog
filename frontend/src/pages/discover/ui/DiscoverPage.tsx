@@ -46,6 +46,7 @@ export function DiscoverPage({
           q: query.trim(),
           city: city.trim(),
           level: profilesOnly ? "profile" : "",
+          has_website: profilesOnly ? "true" : "",
           limit: PAGE_SIZE,
           offset: (page - 1) * PAGE_SIZE,
         },
@@ -238,15 +239,19 @@ export function DiscoverPage({
                       </Button>
                     ) : null}
 
-                    <InspectButton
-                      candidateId={item.id}
-                      label={accepted ? "Перепроверить (AI)" : "Проверить сайт (Luna AI)"}
-                      onResult={(res) => {
-                        setErrors((prev) => ({ ...prev, [item.id]: "" }));
-                        setResults((prev) => ({ ...prev, [item.id]: res }));
-                      }}
-                      onError={(msg) => setErrors((prev) => ({ ...prev, [item.id]: msg }))}
-                    />
+                    {item.level === "profile" && !siteUrl ? (
+                      <Badge tone="neutral">Нет сайта в карточке</Badge>
+                    ) : (
+                      <InspectButton
+                        candidateId={item.id}
+                        label={accepted ? "Перепроверить (AI)" : "Проверить сайт (Luna AI)"}
+                        onResult={(res) => {
+                          setErrors((prev) => ({ ...prev, [item.id]: "" }));
+                          setResults((prev) => ({ ...prev, [item.id]: res }));
+                        }}
+                        onError={(msg) => setErrors((prev) => ({ ...prev, [item.id]: msg }))}
+                      />
+                    )}
 
                     {siteUrl ? (
                       <a

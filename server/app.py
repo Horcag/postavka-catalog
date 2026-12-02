@@ -424,6 +424,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         city: str = Query("", max_length=120),
         product: str = Query("", max_length=160),
         level: str = Query("", pattern="^(|profile|index)$"),
+        has_website: bool = Query(False),
         limit: int = Query(50, ge=1, le=200),
         offset: int = Query(0, ge=0),
         _user: User = Depends(get_current_user),
@@ -434,8 +435,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         items = [
             row
             for row in data["candidates"]
-            if (not level or row.get("level", "profile") == level) and matches(row, terms, *filters)
+            if (not level or row.get("level", "profile") == level)
+            and (not has_website or bool(row.get("website")))
+            and matches(row, terms, *filters)
         ]
+        # Surface candidates with verified websites first when searching so AI checks work immediately.
+        if q.strip():
+            items.sort(
+                key=lambda row: (
+                    not (row.get("level", "profile") == "profile" and bool(row.get("website"))),
+                    row.get("level", "profile") != "profile",
+                )
+            )
         return JSONResponse(
             {
                 "updatedAt": data["updatedAt"],
@@ -582,6 +593,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(status_code=400, detail=str(err)) from None
 
         model_info: dict[str, Any] = outcome.get("model") or {}
+        llm_invoked = bool(model_info.get("attempted")) or bool(model_info.get("status"))
         audit = LlmAuditLog(
             user_id=user.id,
             username=user.username,
@@ -599,7 +611,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         session.add(audit)
         session.commit()
         load_revision.cache_clear()
-        remaining = None if user.role == "admin" else max(0, user.daily_llm_limit - (used + 1))
+        consumed = used + (1 if llm_invoked else 0)
+        remaining = None if user.role == "admin" else max(0, user.daily_llm_limit - consumed)
         return PromoteCandidateResponse(
             candidateId=payload.candidateId,
             outcome=outcome,
@@ -728,6 +741,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         marks = session.exec(select(UserSupplierMark).where(UserSupplierMark.user_id == user_id)).all()
         for mark in marks:
             session.delete(mark)
+        # Preserve audit history while detaching FK reference before deleting the user row.
+        audit_rows = session.exec(select(LlmAuditLog).where(LlmAuditLog.user_id == user_id)).all()
+        for audit_row in audit_rows:
+            audit_row.user_id = None
+            session.add(audit_row)
         session.delete(user)
         session.commit()
         return {"ok": True}

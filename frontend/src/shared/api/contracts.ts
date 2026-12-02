@@ -79,6 +79,11 @@ export interface SupplierDTO {
   documentLinks?: DocumentLink[];
   reputationLinks?: ReputationLink[];
   sources?: SourceLink[];
+  modelReview?: {
+    mode?: string;
+    model?: string;
+    usedForAdmission?: boolean;
+  };
 }
 
 export interface CatalogResponseDTO {

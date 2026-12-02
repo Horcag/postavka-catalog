@@ -166,3 +166,24 @@ export function staleReasonText(supplier: SupplierDTO): string {
   }
   return "При последней попытке повторно подтвердить условия не удалось.";
 }
+
+export function supplierOriginBadge(supplier: SupplierDTO): {
+  label: string;
+  tone: "accent" | "success" | "neutral";
+} {
+  if (supplier.acquisition === "manual") {
+    return { label: "Добавлен админом", tone: "success" };
+  }
+  if (supplier.acquisition === "discovery") {
+    const modelAssisted =
+      supplier.modelReview?.mode === "model_assisted" ||
+      supplier.modelReview?.usedForAdmission === true ||
+      Object.values(supplier.evidence ?? {}).some(
+        (ev) => ev?.method === "model" || ev?.items?.some((item) => item?.method === "model"),
+      );
+    return modelAssisted
+      ? { label: "Продэкспо + Luna AI", tone: "accent" }
+      : { label: "Продэкспо (автопроверка)", tone: "accent" };
+  }
+  return { label: "Автосбор 6 ч", tone: "neutral" };
+}

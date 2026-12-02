@@ -13,6 +13,7 @@ import {
   UserPlus,
   UserX,
 } from "lucide-react";
+import { supplierOriginBadge } from "@/entities/supplier";
 import { InspectButton, InspectResultPanel } from "@/features/candidate-inspect";
 import {
   ApiError,
@@ -81,7 +82,7 @@ export function AdminPage({
   const [supEmail, setSupEmail] = useState("");
   const [supWebsite, setSupWebsite] = useState("");
   const [supNote, setSupNote] = useState("");
-  const [supFeedback, setSupFeedback] = useState("");
+  const [supFeedback, setSupFeedback] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
 
   // Luna manual inspection state
   const [manualCandidateId, setManualCandidateId] = useState("prodexpo-378463");
@@ -161,10 +162,16 @@ export function AdminPage({
       setSupEmail("");
       setSupWebsite("");
       setSupNote("");
-      setSupFeedback(`Поставщик «${created.name}» добавлен в общий каталог.`);
+      setSupFeedback({
+        tone: "ok",
+        text: `Поставщик «${created.name}» добавлен в общий каталог.`,
+      });
     },
     onError: (err) => {
-      setSupFeedback(err instanceof ApiError ? err.detail : "Не удалось добавить поставщика");
+      setSupFeedback({
+        tone: "err",
+        text: err instanceof ApiError ? err.detail : "Не удалось добавить поставщика",
+      });
     },
   });
 
@@ -309,7 +316,7 @@ export function AdminPage({
           <div>
             <div className="text-sm font-semibold text-[var(--ink)]">Прямая БД (SQLAdmin)</div>
             <p className="mt-1 text-xs text-[var(--mute)]">
-              Готовая CRUD-админка поверх SQLite (`SQLModel`): таблицы пользователей, заметок,
+              Готовая CRUD-админка поверх SQLite (SQLModel): таблицы пользователей, заметок,
               добавленных/скрытых поставщиков и логов LLM. Доступна только админу.
             </p>
           </div>
@@ -477,7 +484,13 @@ export function AdminPage({
             placeholder="Источник или краткое описание"
             className="w-full rounded-[3px] border border-[var(--control-rule)] px-3 py-1.5 text-sm"
           />
-          {supFeedback ? <p className="text-xs text-[#1c6b3a]">{supFeedback}</p> : null}
+          {supFeedback ? (
+            <p
+              className={`text-xs ${supFeedback.tone === "ok" ? "text-[#1c6b3a]" : "text-[var(--accent)]"}`}
+            >
+              {supFeedback.text}
+            </p>
+          ) : null}
           <Button
             type="submit"
             variant="primary"
@@ -519,20 +532,22 @@ export function AdminPage({
                   </td>
                   <td className="py-2 px-2.5 text-[var(--soft)]">{s.city || "—"}</td>
                   <td className="py-2 px-2.5">
-                    {s.acquisition === "discovery" ? (
-                      <Badge tone="accent">Продэкспо + Luna AI</Badge>
-                    ) : s.acquisition === "manual" ? (
-                      <Badge tone="success">Добавлен админом</Badge>
-                    ) : (
-                      <Badge tone="neutral">Автосбор 6 ч</Badge>
-                    )}
+                    {(() => {
+                      const origin = supplierOriginBadge(s);
+                      return <Badge tone={origin.tone}>{origin.label}</Badge>;
+                    })()}
                   </td>
                   <td className="py-2 px-2.5 text-right">
                     <Button
                       size="sm"
                       variant="ghost"
                       disabled={removeSupplierMutation.isPending}
-                      onClick={() => removeSupplierMutation.mutate(s.id)}
+                      onClick={() => {
+                        const verb = s.acquisition === "manual" ? "Удалить" : "Скрыть";
+                        if (window.confirm(`${verb} поставщика «${s.name}» из каталога?`)) {
+                          removeSupplierMutation.mutate(s.id);
+                        }
+                      }}
                     >
                       {s.acquisition === "manual" ? (
                         <>
@@ -730,7 +745,15 @@ export function AdminPage({
                             size="sm"
                             variant="ghost"
                             title="Удалить пользователя"
-                            onClick={() => deleteUserMutation.mutate(u.id)}
+                            onClick={() => {
+                              if (
+                                window.confirm(
+                                  `Удалить пользователя «${u.username}» вместе с его заметками и избранным?`,
+                                )
+                              ) {
+                                deleteUserMutation.mutate(u.id);
+                              }
+                            }}
                           >
                             <Trash2 className="h-3.5 w-3.5 text-[var(--accent)]" />
                           </Button>

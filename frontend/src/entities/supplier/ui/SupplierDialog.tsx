@@ -8,6 +8,7 @@ import {
   resolvePriceForFilter,
   selectedProductTerm,
   staleReasonText,
+  supplierOriginBadge,
   type CatalogFilter,
 } from "../model/supplier";
 import { EvidenceDetails } from "./EvidenceBadge";
@@ -70,13 +71,10 @@ export function SupplierDialog({
               ) : null}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {supplier.acquisition === "discovery" ? (
-                <Badge tone="accent">Продэкспо + Luna AI</Badge>
-              ) : supplier.acquisition === "manual" ? (
-                <Badge tone="success">Добавлен админом</Badge>
-              ) : (
-                <Badge tone="neutral">Автосбор с сайта (6 ч)</Badge>
-              )}
+              {(() => {
+                const origin = supplierOriginBadge(supplier);
+                return <Badge tone={origin.tone}>{origin.label}</Badge>;
+              })()}
               {supplier.sourceStatus === "stale" ? (
                 <Badge tone="warning">
                   <AlertTriangle className="h-3 w-3" />

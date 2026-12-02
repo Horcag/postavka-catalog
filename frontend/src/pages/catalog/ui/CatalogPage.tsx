@@ -6,6 +6,7 @@ import {
   matchingProducts,
   productsForCategory,
   resolvePriceForFilter,
+  supplierOriginBadge,
   type CatalogFilter,
 } from "@/entities/supplier";
 import { CompareButton, FavoriteButton, STATUS_OPTIONS } from "@/features/supplier-mark";
@@ -364,13 +365,10 @@ export function CatalogPage({
                         {checked ? ` · сверка ${checked}` : ""}
                       </div>
                       <div className="mt-1.5 flex flex-wrap gap-1">
-                        {supplier.acquisition === "discovery" ? (
-                          <Badge tone="accent">Продэкспо + Luna AI</Badge>
-                        ) : supplier.acquisition === "manual" ? (
-                          <Badge tone="success">Добавлен админом</Badge>
-                        ) : (
-                          <Badge tone="neutral">Автосбор 6 ч</Badge>
-                        )}
+                        {(() => {
+                          const origin = supplierOriginBadge(supplier);
+                          return <Badge tone={origin.tone}>{origin.label}</Badge>;
+                        })()}
                         {mark?.statusTag ? (
                           <Badge tone={mark.statusTag === "rejected" ? "warning" : "success"}>
                             {statusLabelMap[mark.statusTag] ?? mark.statusTag}

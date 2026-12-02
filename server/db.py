@@ -159,7 +159,7 @@ def custom_supplier_to_dict(row: CustomSupplier) -> dict[str, Any]:
         "categories": categories,
         "regions": regions,
         "products": products,
-        "productsByCategory": {cat: products for cat in categories} if len(categories) == 1 else {},
+        "productsByCategory": {cat: products for cat in categories},
         "minimum": row.minimum or None,
         "price": row.price or None,
         "priceNote": None,
@@ -268,6 +268,10 @@ def count_user_llm_calls_last_24h(session: Session, user_id: int) -> int:
     stmt = (
         select(func.count())
         .select_from(LlmAuditLog)
-        .where(LlmAuditLog.user_id == user_id, LlmAuditLog.created_at >= since)
+        .where(
+            LlmAuditLog.user_id == user_id,
+            LlmAuditLog.created_at >= since,
+            LlmAuditLog.llm_status != "not_called",
+        )
     )
     return int(session.exec(stmt).one())

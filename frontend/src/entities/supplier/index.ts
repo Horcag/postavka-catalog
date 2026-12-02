@@ -7,6 +7,7 @@ export {
   resolvePriceForFilter,
   selectedProductTerm,
   staleReasonText,
+  supplierOriginBadge,
   type CatalogFilter,
   type EffectivePrice,
 } from "./model/supplier";

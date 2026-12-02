@@ -215,6 +215,65 @@ def test_on_demand_luna_inspect_enforces_daily_quota_and_logs_audit(
     assert logs[0]["completionTokens"] == 95
 
 
+def test_deleting_user_with_llm_audit_logs_preserves_audit_and_does_not_500(
+    admin_client: TestClient,
+    isolated_env: Path,
+) -> None:
+    created = admin_client.post(
+        "/api/admin/users",
+        json={
+            "username": "temp_auditor",
+            "displayName": "Temp",
+            "password": "temp-password-1",
+            "role": "buyer",
+            "dailyLlmLimit": 3,
+        },
+    )
+    assert created.status_code == 201
+    temp_id = created.json()["id"]
+
+    # Inspect with no LLM call should not burn quota, while real LLM call logs audit & can survive user deletion.
+    no_llm_outcome = {
+        "id": "prodexpo-100001",
+        "name": "Пекарня",
+        "status": "rejected",
+        "reason": "Нет сайта",
+        "stale": False,
+    }
+    real_llm_outcome = {
+        "id": "prodexpo-100001",
+        "name": "Пекарня",
+        "status": "rejected",
+        "reason": "Нет условий",
+        "stale": False,
+        "model": {"provider": "luna-langgraph", "model": "gpt-6-luna", "status": "ok", "attempted": True},
+    }
+
+    application = app_module.create_app()
+    with TestClient(application) as temp_client:
+        assert (
+            temp_client.post(
+                "/api/auth/login", json={"username": "temp_auditor", "password": "temp-password-1"}
+            ).status_code
+            == 200
+        )
+        with patch.object(app_module, "inspect_single_candidate", return_value=no_llm_outcome):
+            r1 = temp_client.post("/api/discovery/inspect", json={"candidateId": "prodexpo-100001"})
+            assert r1.status_code == 200
+            assert r1.json()["llmRemainingToday"] == 3
+        with patch.object(app_module, "inspect_single_candidate", return_value=real_llm_outcome):
+            r2 = temp_client.post("/api/discovery/inspect", json={"candidateId": "prodexpo-100001"})
+            assert r2.status_code == 200
+            assert r2.json()["llmRemainingToday"] == 2
+
+    deleted = admin_client.delete(f"/api/admin/users/{temp_id}")
+    assert deleted.status_code == 200
+    assert deleted.json()["ok"] is True
+    # Audit logs remain intact after user deletion.
+    logs = admin_client.get("/api/admin/llm-logs").json()
+    assert any(row["username"] == "temp_auditor" for row in logs)
+
+
 def test_sqladmin_is_protected_for_non_admins(
     client: TestClient,
     buyer_client: TestClient,

@@ -1,53 +1,69 @@
-# Сервер каталога
+# Развёртывание и эксплуатация сервера
 
-Для запуска нужны Linux, Python 3.11 или новее и доступ к открытым страницам источников. Выполните из корня проекта.
+Для запуска нужны Linux, Python 3.12+, `uv` и Node.js 22+ (для сборки фронтенда).
 
 ```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements/runtime.txt
+cd frontend && npm ci && npm run build && cd ..
+uv sync
 export CATALOG_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/supplier-catalog"
-.venv/bin/python -m server.refresh
-.venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port 8080
+export CATALOG_ADMIN_USERNAME=admin
+export CATALOG_ADMIN_PASSWORD=change-me-admin
+uv run python -m server.refresh --sources-only
+uv run uvicorn server.app:app --host 127.0.0.1 --port 8080
 ```
 
-Пока первый сбор не запущен, API читает сохранённые снимки из `docs/data/`. В интерфейсе видны даты их проверки. Последующие запуски читают один файл `state.json` в указанном каталоге состояния. Там сохраняются рабочие снимки, время последнего полностью успешного запуска и последние 120 попыток. Заблокированный повторный запуск возвращает код 75, не создавая второй попытки. Полный успех возвращает 0, частичное обновление или ошибка возвращают 1. При ошибке одного сборщика сервер продолжает отдавать предыдущий результат этого этапа, а успешный этап может опубликовать новые данные. Замену состояния читатели видят атомарно.
+## Хранение данных
 
-## Службы
+В `CATALOG_STATE_DIR` (в продакшене `/var/lib/supplier-catalog`) лежат:
+- `state.json` — атомарно обновляемый снимок базового каталога, реестра «Продэкспо» и журнала фоновых запусков (до 120 последних попыток). Пока первый сбор не выполнен, API читает стартовые снимки из `docs/data/`.
+- `app.db` — база SQLite (WAL, `PRAGMA foreign_keys=ON`) с таблицами `user`, `usersuppliermark`, `customsupplier`, `hiddensupplier` и `llmauditlog`.
+- `refresh.lock` — файловая блокировка (`flock`), защищающая от параллельного запуска фоновых сборщиков и ручной AI-проверки.
 
-Установите код и виртуальное окружение в `/opt/supplier-catalog` с правами чтения у отдельного пользователя `supplier-catalog`. Кодом владеет администратор. Создайте `/var/lib/supplier-catalog` с правами записи у этого пользователя. Поместите пять unit-файлов из этой папки в каталог конфигурации systemd пользователя. Включите запуск его user manager при загрузке через `loginctl enable-linger supplier-catalog`. Следующие команды выполняются от имени этого пользователя при доступном user bus.
+## Переменные окружения (`/etc/default/supplier-catalog`, права `0640`)
+
+| Переменная | Назначение |
+| --- | --- |
+| `CATALOG_PORT` | Порт loopback-сервера Uvicorn (по умолчанию `8080`). |
+| `CATALOG_STATE_DIR` | Каталог состояния (`state.json`, `app.db`). |
+| `CATALOG_SESSION_SECRET` | Секрет подписи cookie-сессий (`itsdangerous`). Если не задан, генерируется автоматически в `CATALOG_STATE_DIR/.session_secret`. |
+| `CATALOG_COOKIE_SECURE` | `1` за HTTPS reverse proxy. |
+| `CATALOG_ADMIN_USERNAME` / `CATALOG_ADMIN_PASSWORD` | Стартовая учётная запись администратора (создаётся идемпотентно при первом запуске). |
+| `CATALOG_DEMO_USERNAME` / `CATALOG_DEMO_PASSWORD` / `CATALOG_DEMO_DISPLAY_NAME` | Опциональная демо-учётная запись с ролью `buyer`. |
+| `CATALOG_BUYER_DAILY_LLM_LIMIT` | Суточный лимит ручных AI-проверок на одного закупщика (по умолчанию `5`). |
+| `SUPPLIER_LLM_ENDPOINT` / `SUPPLIER_LLM_MODEL` / `SUPPLIER_LLM_KEY` | Адрес OpenAI-совместимого прокси, имя модели (`gpt-6-luna`) и ключ (см. [deploy/llm.md](llm.md)). |
+
+## Службы systemd
+
+В папке `deploy/` лежат 5 user-юнитов:
+- `supplier-catalog.service` — API и раздача собранного фронтенда (`frontend/dist`) на `127.0.0.1:${CATALOG_PORT}`.
+- `supplier-catalog-refresh.{service,timer}` — обновление 9 базовых источников и реестра «Продэкспо» каждые 6 часов UTC.
+- `supplier-catalog-promotion.{service,timer}` — почасовая проверка до 2 кандидатов из «Продэкспо» через LangGraph + Luna AI.
 
 ```sh
 systemctl --user daemon-reload
 systemctl --user enable --now supplier-catalog.service supplier-catalog-refresh.timer supplier-catalog-promotion.timer
-systemctl --user start supplier-catalog-refresh.service
-systemctl --user list-timers supplier-catalog-refresh.timer supplier-catalog-promotion.timer
-journalctl --user -u supplier-catalog-refresh.service
 ```
 
-Таймер `supplier-catalog-refresh.timer` обновляет страницы подключённых поставщиков и выставочный реестр в 00, 06, 12 и 18 часов UTC. После простоя systemd выполняет один пропущенный запуск. Оба сборщика обходят только предусмотренные в коде источники и получают до семи минут каждый. Для диагностики периода и следующего запуска API читает оба таймера через `systemctl --user show`. Ответ кешируется на 30 секунд. При ручном запуске без таймеров периоды и следующие запуски в `schedule` и `promotionSchedule` пусты.
+## Reverse proxy (Nginx под подпутём `/postavka/`)
 
-В 30 минут каждого часа UTC `supplier-catalog-promotion.timer` отдельно проверяет сайты участников выставки. На один час приходится до двух проверок, на компанию отводится до 80 секунд. Лимит сохраняется при перезапуске процесса. Оба задания используют общую блокировку. Принятая карточка остаётся в каталоге при последующем сборе. Для неё предусмотрена повторная проверка через семь дней. Если доказательств покупки не хватает, компания остаётся в реестре и вновь попадает в очередь через 14 дней. При сетевом сбое или недоступности Luna повтор назначается через 6–48 часов. На проверенных сайтах агент Luna ищет подтверждения в открытом тексте. Для карточки сохраняются ссылки, цитаты, использованные поля и результат обращения к модели. При недоступной модели в результате указан режим проверки по правилам. В `/api/status` поля `lastSourceAttempt` и `lastPromotionAttempt` показывают результаты каждого задания.
+Nginx проксирует `GET HEAD POST PUT PATCH DELETE OPTIONS` с `proxy_pass_request_headers on;`, `proxy_read_timeout 120s;` и заголовком `X-Forwarded-Prefix: /postavka`, который `ForwardedPrefixMiddleware` использует для корректных ссылок и редиректов SQLAdmin под `/postavka/db-admin/`.
 
-Чтобы поставить в начало той же очереди одного участника, укажите его ID из реестра. Действует тот же часовой лимит. Оставшееся место получит следующий участник по очереди.
+## HTTP API
 
-```sh
-.venv/bin/python -m server.refresh --promotion-only --candidate prodexpo-378463
-```
+### Публичные
+- `GET /healthz` — готовность сервиса, статус auth и подключения Luna AI.
+- `GET /api/auth/me`, `POST /api/auth/login`, `POST /api/auth/logout` — сессионная авторизация.
 
-Порт и разрешённые браузерные origin можно указать в `/etc/default/supplier-catalog` как `CATALOG_PORT=8080` и `CATALOG_CORS_ORIGINS=https://horcag.github.io`. Список дополнительных origin разделяется запятыми. Служба слушает только loopback. Публичный HTTPS reverse proxy направляет трафик на эту отдельную службу. На этом же origin интерфейс читает `./runtime-config.json` с `apiBase=./api`. Это также позволяет открыть приложение под отдельным путём за reverse proxy. При публикации отдельного статического сайта укажите полный HTTPS адрес API в его копии `runtime-config.json`.
+### Авторизованные (`buyer` и `admin`)
+- `GET /api/catalog`, `GET /api/search` — каталог поставщиков (с учётом добавленных и скрытых админом).
+- `GET /api/discovery`, `GET /api/discovery/search` — реестр «Продэкспо» (`q`, `category`, `city`, `level`, `has_website`, `limit`, `offset`).
+- `GET /api/marks`, `PUT /api/marks/{supplier_id}`, `DELETE /api/marks/{supplier_id}`, `POST /api/marks/clear-comparison` — личные заметки, избранное, статусы и список сравнения пользователя.
+- `POST /api/discovery/inspect` — проверка сайта кандидата через LangGraph + Luna AI с возвратом отчёта (5 критериев, URL, цитаты) и учётом суточной квоты.
+- `GET /api/status` — счётчики каталога, расписание таймеров и история попыток.
 
-## Запросы
-
-| Путь | Результат |
-| --- | --- |
-| `GET /api/catalog` | Последний каталог в формате `{updatedAt,suppliers}`. |
-| `GET /api/search` | Поиск по `q`, категории `category`, городу базы `city`, региону доставки `region` и товару `product`. Ответ содержит `updatedAt`, `suppliers`, `total`. |
-| `GET /api/discovery` | Последний результат поиска кандидатов вместе со ссылками на источники. |
-| `GET /api/discovery/search` | Серверный поиск по реестру. Поддерживаются `q`, `category`, `product`, `city`, уровень записи `level=index/profile`, `offset` и `limit` от 1 до 200. Результат содержит выбранную страницу и общее число совпадений. |
-| `GET /api/status` | Текущие счётчики, даты, этапы последней попытки, до десяти недавних попыток и доступные данные таймера. |
-| `GET /healthz` | Готовность обслуживать каталог. HTTP 503 при отсутствии рабочего каталога или ошибке чтения состояния. Результат обновления показан в `refreshState`. |
-
-```sh
-curl -G http://127.0.0.1:8080/api/search --data-urlencode 'product=томаты' --data-urlencode 'region=Москва'
-curl http://127.0.0.1:8080/api/status
-```
+### Только администратор (`admin`)
+- `GET/POST /api/admin/users`, `PATCH/DELETE /api/admin/users/{id}` — управление пользователями и лимитами AI.
+- `POST /api/admin/suppliers`, `DELETE /api/admin/suppliers/{id}`, `GET /api/admin/hidden-suppliers`, `POST /api/admin/suppliers/{id}/restore` — управление составом каталога.
+- `GET /api/admin/llm-logs` — аудит вызовов Luna AI (пользователь, модель, токены, итог).
+- `POST /api/admin/refresh?mode=promotion|sources` — ручной запуск фоновой очереди.
+- `/db-admin/` — защищённая админка БД на базе **SQLAdmin**.

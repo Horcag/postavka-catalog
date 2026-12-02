@@ -137,6 +137,11 @@ export function InspectResultPanel({
             ))}
           </ul>
         </div>
+      ) : !model?.status || visitedUrls.length === 0 ? (
+        <p className="text-[11px] text-[var(--mute)]">
+          Модель Luna AI не вызывалась, так как не удалось открыть страницы сайта компании (суточная
+          квота не списана).
+        </p>
       ) : (
         <p className="text-[11px] text-[var(--mute)]">
           Luna AI не нашла на прочитанных страницах дополнительных дословно подтверждённых закупочных
