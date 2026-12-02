@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -43,10 +44,22 @@ class ParsingTests(unittest.TestCase):
         source_page = collect.Page()
         source_page.feed(html)
         row = collect.parse_supplier(VAGR, html, "2026-01-02")
-        for field in ("phone", "email", "name", "city", "categories", "regions", "products", "description", "minimum"):
+        self.assertEqual(row["collectionMethod"], "rule")
+        for field in (
+            "phone",
+            "email",
+            "name",
+            "city",
+            "categories",
+            "regions",
+            "products",
+            "description",
+            "minimum",
+        ):
             ev = row["evidence"][field]
             with self.subTest(field=field):
                 self.assertEqual(ev["url"], VAGR.url)
+                self.assertEqual(ev["method"], "rule")
                 self.assertEqual(ev["checkedAt"], row["checkedAt"])
                 self.assertTrue(ev["quote"] in source_page.text or ev["quote"] in source_page.links)
         self.assertIn("31 500 ₽", row["evidence"]["minimum"]["quote"])
@@ -63,7 +76,9 @@ class ParsingTests(unittest.TestCase):
         self.assertNotIn("Базилик зелёный", record["products"])
 
     def test_quoted_price_request_is_not_a_unit_price(self):
-        changed = page().replace("</article>", "</article><p>По запросу высылаем полный оптовый прайс-лист.</p>")
+        changed = page().replace(
+            "</article>", "</article><p>По запросу высылаем полный оптовый прайс-лист.</p>"
+        )
         record = collect.parse_supplier(VAGR, changed, "2026-01-02")
         self.assertIsNone(record["price"])
         self.assertEqual(record["priceNote"], "Оптовый прайс по запросу")
@@ -88,6 +103,25 @@ class ParsingTests(unittest.TestCase):
 
 
 class FetchingTests(unittest.TestCase):
+    def test_supplier_records_actual_request_and_receipt_across_utc_midnight(self):
+        started = datetime.fromisoformat("2026-01-02T23:59:58+00:00")
+        received = datetime.fromisoformat("2026-01-03T00:00:02+00:00")
+        with (
+            patch.object(collect, "datetime") as clock,
+            patch.object(collect, "download", return_value=""),
+            patch.object(collect, "fetch_checked", return_value=page()),
+            patch("sys.stderr"),
+        ):
+            clock.now.side_effect = [started, received, received]
+            result = collect.collect([VAGR])
+        record = result["suppliers"][0]
+        self.assertEqual(record["lastAttemptedAtTime"], started.isoformat())
+        self.assertEqual(record["lastAttemptedAt"], "2026-01-02")
+        self.assertEqual(record["checkedAtTime"], received.isoformat())
+        self.assertEqual(record["checkedAt"], "2026-01-03")
+        self.assertEqual(record["evidence"]["city"]["checkedAt"], record["checkedAt"])
+        self.assertEqual(result["updatedAt"], record["checkedAt"])
+
     def test_robots_refusal_prevents_page_request(self):
         with (
             patch.object(collect, "download", return_value="User-agent: *\nDisallow: /") as get,
@@ -107,9 +141,12 @@ class FetchingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "catalog.json"
             collect.write_catalog({"suppliers": []}, output)
-            with patch.object(collect, "collect", side_effect=collect.SourceError("нет связи")), \
-                    patch("sys.argv", ["collect", "--output", str(output)]), \
-                    patch("sys.stderr"), self.assertRaises(SystemExit) as failure:
+            with (
+                patch.object(collect, "collect", side_effect=collect.SourceError("нет связи")),
+                patch("sys.argv", ["collect", "--output", str(output)]),
+                patch("sys.stderr"),
+                self.assertRaises(SystemExit) as failure,
+            ):
                 collect.main()
             self.assertEqual(failure.exception.code, 1)
             self.assertEqual(json.loads(output.read_text()), {"suppliers": []})

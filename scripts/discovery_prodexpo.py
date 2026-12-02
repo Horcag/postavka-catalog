@@ -19,47 +19,87 @@ EDITION_PATH = r"/ru/exhibitions/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 # generic labels such as "Российский экспортёр" cannot qualify a participant.
 FOOD_RUBRICS = {
     "Овощи, фрукты и зелень": (
-        "Свежие овощи, салаты, фрукты, ягоды, зелень", "Овощные смеси",
-        "Овощи, фрукты, ягоды, грибы, дикоросы", "Грибы и ягоды", "Грибы",
-        "Дикоросы", "Замороженные фрукты, овощи, грибы, ягоды",
+        "Свежие овощи, салаты, фрукты, ягоды, зелень",
+        "Овощные смеси",
+        "Овощи, фрукты, ягоды, грибы, дикоросы",
+        "Грибы и ягоды",
+        "Грибы",
+        "Дикоросы",
+        "Замороженные фрукты, овощи, грибы, ягоды",
     ),
     "Молочная продукция": (
-        "Сыры", "Сливочное масло", "Молоко цельное, пастеризованное", "Сметана",
-        "Йогурты, творожки, молочные коктейли", "Кефир, ряженка, кисломолочная продукция",
-        "Сливки и сливочные продукты", "Творог и творожные продукты",
+        "Сыры",
+        "Сливочное масло",
+        "Молоко цельное, пастеризованное",
+        "Сметана",
+        "Йогурты, творожки, молочные коктейли",
+        "Кефир, ряженка, кисломолочная продукция",
+        "Сливки и сливочные продукты",
+        "Творог и творожные продукты",
     ),
     "Хлеб и выпечка": (
-        "Хлеб и хлебобулочные изделия", "Замороженные кондитерские и хлебобулочные изделия",
-        "Сушки, сухари, баранки, соломка, хлебцы", "Пироги, пирожки, сырники, блинчики, тесто",
+        "Хлеб и хлебобулочные изделия",
+        "Замороженные кондитерские и хлебобулочные изделия",
+        "Сушки, сухари, баранки, соломка, хлебцы",
+        "Пироги, пирожки, сырники, блинчики, тесто",
         "Кондитерские изделия, хлебопекарная продукция",
     ),
     "Бакалея": (
-        "Крупы", "Макароны и макаронные изделия", "Мукомольная продукция", "Бакалея",
-        "Зерно и зернопродукты", "Хлопья, мюсли, каши быстрого приготовления, сухие завтраки",
-        "Растительные масла", "Оливковое масло", "Соль",
+        "Крупы",
+        "Макароны и макаронные изделия",
+        "Мукомольная продукция",
+        "Бакалея",
+        "Зерно и зернопродукты",
+        "Хлопья, мюсли, каши быстрого приготовления, сухие завтраки",
+        "Растительные масла",
+        "Оливковое масло",
+        "Соль",
     ),
     "Мясо и птица": (
-        "Мясные деликатесы", "Колбасы, ветчины", "Мясо свежее, охлажденное",
-        "Мясо замороженное", "Мясо, птица и субпродукты", "Дичь, птица",
-        "Мясные субпродукты", "Замороженные полуфабрикаты из мяса",
-        "Замороженные полуфабрикаты из птицы", "Консервы мясные",
+        "Мясные деликатесы",
+        "Колбасы, ветчины",
+        "Мясо свежее, охлажденное",
+        "Мясо замороженное",
+        "Мясо, птица и субпродукты",
+        "Дичь, птица",
+        "Мясные субпродукты",
+        "Замороженные полуфабрикаты из мяса",
+        "Замороженные полуфабрикаты из птицы",
+        "Консервы мясные",
     ),
     "Рыба и морепродукты": (
-        "Морепродукты", "Икра рыб", "Консервы рыбные", "Рыба замороженная",
-        "Рыба живая и охлажденная", "Вяленая, сушеная рыба и морепродукты",
-        "Замороженные полуфабрикаты из рыбы и морепродуктов", "Копченая рыба",
-        "Соленая рыба", "Рыбные снеки",
+        "Морепродукты",
+        "Икра рыб",
+        "Консервы рыбные",
+        "Рыба замороженная",
+        "Рыба живая и охлажденная",
+        "Вяленая, сушеная рыба и морепродукты",
+        "Замороженные полуфабрикаты из рыбы и морепродуктов",
+        "Копченая рыба",
+        "Соленая рыба",
+        "Рыбные снеки",
     ),
     "Орехи и сухофрукты": ("Орехи, семечки, сухофрукты", "Орехи, семечки"),
     "Кондитерские изделия": (
-        "Кондитерские изделия", "Вафли, печенье, пряники, крекеры",
-        "Шоколад и шоколадные изделия, батончики", "Зефир, пастила, суфле, мармелад",
-        "Карамель, ирис, леденцы", "Торты, пирожные",
+        "Кондитерские изделия",
+        "Вафли, печенье, пряники, крекеры",
+        "Шоколад и шоколадные изделия, батончики",
+        "Зефир, пастила, суфле, мармелад",
+        "Карамель, ирис, леденцы",
+        "Торты, пирожные",
     ),
     "Напитки": (
-        "Соки, нектары, смузи", "Лимонады", "Питьевая вода", "Газированные напитки",
-        "Минеральная и лечебная вода", "Квас", "Морсы, кисели, компоты",
-        "Зерновой кофе", "Растворимый кофе", "Байховый (листовой) чай", "Чайные напитки",
+        "Соки, нектары, смузи",
+        "Лимонады",
+        "Питьевая вода",
+        "Газированные напитки",
+        "Минеральная и лечебная вода",
+        "Квас",
+        "Морсы, кисели, компоты",
+        "Зерновой кофе",
+        "Растворимый кофе",
+        "Байховый (листовой) чай",
+        "Чайные напитки",
     ),
 }
 
@@ -145,8 +185,8 @@ def parse_listing(html, edition):
             url = urlsplit(urljoin(edition + "/", href))
             if url.netloc != HOST:
                 continue
-            if url.path.startswith(card_path) and url.path[len(card_path):].isdigit():
-                number = url.path[len(card_path):]
+            if url.path.startswith(card_path) and url.path[len(card_path) :].isdigit():
+                number = url.path[len(card_path) :]
                 name = label
             elif url.path.startswith(edition_path + "/countries/"):
                 country = label
@@ -154,8 +194,9 @@ def parse_listing(html, edition):
                 products.append(label)
         if not (number and name and country):
             raise SourceError("В строке выставки отсутствует карточка, название или страна")
-        entries.append(Entry(number, name, edition + "/exhibitors/" + number, country,
-                             tuple(dict.fromkeys(products))))
+        entries.append(
+            Entry(number, name, edition + "/exhibitors/" + number, country, tuple(dict.fromkeys(products)))
+        )
     return entries
 
 
@@ -167,8 +208,13 @@ def eligible_order(entries, known_cards):
             continue
         if entry.number in cards:
             original = cards[entry.number]
-            entry = Entry(original.number, original.name, original.card, original.country,
-                          tuple(dict.fromkeys(original.products + entry.products)))
+            entry = Entry(
+                original.number,
+                original.name,
+                original.card,
+                original.country,
+                tuple(dict.fromkeys(original.products + entry.products)),
+            )
         cards[entry.number] = entry
     # Distinct registration IDs may represent separate companies with the same
     # legal name. Only combine stands attached to the same canonical profile.
@@ -189,9 +235,14 @@ def company_site(href):
     try:
         parts = urlsplit(href)
         host = parts.hostname or ""
-        if (parts.scheme not in {"http", "https"} or not re.fullmatch(r"[\w.-]+\.[^\W\d_]{2,}", host)
-                or parts.username is not None or parts.password is not None
-                or parts.port is not None or host == HOST):
+        if (
+            parts.scheme not in {"http", "https"}
+            or not re.fullmatch(r"[\w.-]+\.[^\W\d_]{2,}", host)
+            or parts.username is not None
+            or parts.password is not None
+            or parts.port is not None
+            or host == HOST
+        ):
             return None
     except ValueError:
         return None
@@ -201,9 +252,24 @@ def company_site(href):
 # These are search terms, not supplier seeds. Store a term only if the
 # participant explicitly uses it in its published description.
 SPECIFIC_PRODUCTS = {
-    "Молочная продукция": ("Маскарпоне", "Моцарелла", "Сулугуни", "Рикотта", "Буррата",
-                           "Страчателла", "Чеддер", "Пармезан", "Бри", "Камамбер", "Фета",
-                           "Гауда", "Творог", "Кефир", "Сметана", "Йогурт"),
+    "Молочная продукция": (
+        "Маскарпоне",
+        "Моцарелла",
+        "Сулугуни",
+        "Рикотта",
+        "Буррата",
+        "Страчателла",
+        "Чеддер",
+        "Пармезан",
+        "Бри",
+        "Камамбер",
+        "Фета",
+        "Гауда",
+        "Творог",
+        "Кефир",
+        "Сметана",
+        "Йогурт",
+    ),
     "Мясо и птица": ("Сало", "Бекон", "Салями"),
     "Овощи, фрукты и зелень": ("Малина", "Голубика", "Клюква", "Брусника", "Черника", "Клубника"),
     "Бакалея": ("Гречка", "Гречиха", "Рис", "Овес", "Пшеница", "Соя"),
@@ -226,12 +292,18 @@ def address_location(address):
     locality = region = None
     for part in address.split(","):
         part = part.strip()
-        place = re.fullmatch(r"(?:г\.|город|с\.|село|пос\.|посёлок|поселок|дер\.|д\.)\s*"
-                             r"([А-ЯЁ][А-Яа-яЁё -]*[А-Яа-яЁё])", part)
+        place = re.fullmatch(
+            r"(?:г\.|город|с\.|село|пос\.|посёлок|поселок|дер\.|д\.)\s*"
+            r"([А-ЯЁ][А-Яа-яЁё -]*[А-Яа-яЁё])",
+            part,
+        )
         if place and not locality:
             locality = place[1].strip()
-        if re.fullmatch(r"(?:[А-ЯЁ][А-Яа-яЁё -]+ (?:обл\.?|область|край|автономный округ)|"
-                        r"(?:Республика|Респ\.) [А-ЯЁ][А-Яа-яЁё -]+)", part):
+        if re.fullmatch(
+            r"(?:[А-ЯЁ][А-Яа-яЁё -]+ (?:обл\.?|область|край|автономный округ)|"
+            r"(?:Республика|Респ\.) [А-ЯЁ][А-Яа-яЁё -]+)",
+            part,
+        ):
             region = re.sub(r" обл\.?$", " область", part)
     return locality, region
 
@@ -247,10 +319,16 @@ def parse_card(html, entry):
     if text_of(fields.get("Страна", "")) != "Россия":
         raise SourceError(f"Страна в карточке {entry.number} расходится со списком")
     city = text_of(fields.get("Город", "")) or None
-    website = next((site for href, _ in Anchors(fields.get("Сайт", "")).links
-                    if (site := company_site(href))), None)
+    website = next(
+        (site for href, _ in Anchors(fields.get("Сайт", "")).links if (site := company_site(href))), None
+    )
     address_city, origin_region = address_location(text_of(fields.get("Адрес", "")))
     description = text_of(fields.get("Описание", "")).replace("ё", "е")
     mentions = list(dict.fromkeys(match[0].capitalize() for match in PRODUCT_TERM.finditer(description)))
-    return {"city": city or address_city, "originRegion": origin_region,
-            "website": website, "productMentions": mentions, "descriptionTerms": description_terms(description)}
+    return {
+        "city": city or address_city,
+        "originRegion": origin_region,
+        "website": website,
+        "productMentions": mentions,
+        "descriptionTerms": description_terms(description),
+    }

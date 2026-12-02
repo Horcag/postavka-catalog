@@ -1,5 +1,5 @@
 [Unit]
-Description=Read-only supplier catalog API
+Description=Authenticated supplier catalog API and purchasing workspace
 
 [Service]
 Type=exec
@@ -15,7 +15,7 @@ RestartSec=5s
 NoNewPrivileges=yes
 UMask=0027
 TasksMax=80
-MemoryMax=256M
+MemoryMax=512M
 
 [Install]
 WantedBy=default.target

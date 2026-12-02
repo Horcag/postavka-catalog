@@ -1,0 +1,18 @@
+[Unit]
+Description=Verify directory candidates for admission to the supplier catalog
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/supplier-catalog
+Environment=CATALOG_STATE_DIR=/var/lib/supplier-catalog
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/default/supplier-catalog
+ExecStart=/opt/supplier-catalog/.venv/bin/python -m server.refresh --promotion-only
+SuccessExitStatus=75
+TimeoutStartSec=4min
+NoNewPrivileges=yes
+UMask=0027
+Nice=10
+MemoryMax=512M
+CPUQuota=50%
+TasksMax=32

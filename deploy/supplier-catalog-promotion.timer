@@ -1,0 +1,11 @@
+[Unit]
+Description=Check up to two directory candidates per hour (UTC)
+
+[Timer]
+OnCalendar=*-*-* *:30:00 UTC
+AccuracySec=1min
+Persistent=yes
+Unit=supplier-catalog-promotion.service
+
+[Install]
+WantedBy=timers.target

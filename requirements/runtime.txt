@@ -1,3 +1,0 @@
--r collect.txt
-fastapi==0.139.0
-uvicorn==0.51.0

@@ -18,7 +18,7 @@
       "knownSitesExcluded": 0,
       "excludedKnownSites": {},
       "count": 998,
-      "profileCount": 144
+      "profileCount": 145
     }
   ],
   "quality": {
@@ -10213,14 +10213,34 @@
         "Лимонады",
         "Морсы, кисели, компоты"
       ],
-      "city": null,
+      "city": "Химки",
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "http://www.insweet.ru",
+      "originRegion": "Московская область",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "insweet",
+        "без",
+        "готовой",
+        "доставке",
+        "заменитель",
+        "имперский",
+        "консервантов",
+        "концентрированный",
+        "натуральный",
+        "продукции",
+        "раз",
+        "сахара",
+        "сахарозы",
+        "себестоимость",
+        "сироп",
+        "слаще",
+        "снижает",
+        "удобен",
+        "хранении"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378463",
@@ -10247,7 +10267,9 @@
           "Морсы, кисели, компоты"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378463"
+      "url": "http://www.insweet.ru",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02"
     },
     {
       "id": "prodexpo-378717",

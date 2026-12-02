@@ -1,31 +1,39 @@
-"""The refresh writer atomically replaces one JSON snapshot; the HTTP process only reads."""
+"""Atomic snapshot persistence for catalog and discovery datasets."""
+
+from __future__ import annotations
+
 import fcntl
 import json
 import os
 import tempfile
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Any
+
+from .config import default_state_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-PARTS = {"catalog": "suppliers", "discovery": "candidates"}
+FRONTEND_DIST = ROOT / "frontend" / "dist"
+PARTS: dict[str, str] = {"catalog": "suppliers", "discovery": "candidates"}
 
 
-def state_directory():
-    default = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "supplier-catalog"
-    return Path(os.environ.get("CATALOG_STATE_DIR", default))
+def state_directory() -> Path:
+    configured = os.environ.get("CATALOG_STATE_DIR")
+    return Path(configured) if configured else default_state_dir()
 
 
-def now():
+def now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
-def read_json(path):
+def read_json(path: Path) -> Any:
     with path.open(encoding="utf-8") as file:
         return json.load(file)
 
 
-def write_json(path, value):
+def write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(mode=0o750, parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
         temporary = Path(file.name)
         try:
@@ -44,7 +52,7 @@ def write_json(path, value):
             temporary.unlink(missing_ok=True)
 
 
-def validate(part, data):
+def validate(part: str, data: Any) -> dict[str, Any]:
     key = PARTS[part]
     if not isinstance(data, dict) or not isinstance(data.get(key), list):
         raise ValueError(f"В снимке отсутствует массив {key}")
@@ -52,7 +60,7 @@ def validate(part, data):
     items = data[key]
     if part == "catalog" and not items:
         raise ValueError("Получен пустой каталог")
-    ids = set()
+    ids: set[str] = set()
     for item in items:
         if not isinstance(item, dict):
             raise ValueError("Некорректная запись в снимке")
@@ -61,29 +69,37 @@ def validate(part, data):
             raise ValueError("Пустой или повторяющийся идентификатор")
         ids.add(ident)
         if part == "catalog":
-            for field in ("name", "city"):
-                if not isinstance(item.get(field), str) or not item[field].strip():
-                    raise ValueError(f"В карточке отсутствует {field}")
-            for field in ("categories", "regions", "products"):
-                strings = item.get(field)
+            name = item.get("name")
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError("В карточке отсутствует name")
+            city = item.get("city")
+            unknown_city = item.get("acquisition") == "discovery" and city is None
+            if not unknown_city and (not isinstance(city, str) or not city.strip()):
+                raise ValueError("В карточке отсутствует city")
+            for field_name in ("categories", "regions", "products"):
+                strings = item.get(field_name)
                 if not isinstance(strings, list) or not all(isinstance(s, str) for s in strings):
-                    raise ValueError(f"Некорректное поле {field}")
+                    raise ValueError(f"Некорректное поле {field_name}")
     return data
 
 
-def load(directory, seeds=DOCS / "data"):
+def load(directory: Path, seeds: Path = DOCS / "data") -> dict[str, Any]:
     path = directory / "state.json"
     try:
         state = read_json(path)
     except FileNotFoundError:
-        state = {"version": 1, "attempts": [], "lastSuccessfulAt": None}
+        state: dict[str, Any] = {"version": 1, "attempts": [], "lastSuccessfulAt": None}
         for part in PARTS:
             try:
                 state[part] = validate(part, read_json(seeds / f"{part}.json"))
             except FileNotFoundError:
                 state[part] = None
         return state
-    if not isinstance(state, dict) or state.get("version") != 1 or not isinstance(state.get("attempts"), list):
+    if (
+        not isinstance(state, dict)
+        or state.get("version") != 1
+        or not isinstance(state.get("attempts"), list)
+    ):
         raise ValueError("Неизвестный формат состояния")
     for part in PARTS:
         if state[part] is not None:
@@ -91,7 +107,7 @@ def load(directory, seeds=DOCS / "data"):
     return state
 
 
-def refresh_active(directory):
+def refresh_active(directory: Path) -> bool:
     try:
         with (directory / "refresh.lock").open("rb") as file:
             try:
@@ -103,16 +119,25 @@ def refresh_active(directory):
     return False
 
 
-def counts(state):
-    suppliers = (state["catalog"] or {}).get("suppliers", [])
-    result = {
+def counts(state: dict[str, Any]) -> dict[str, int | None]:
+    suppliers: list[dict[str, Any]] = (state["catalog"] or {}).get("suppliers", [])
+    promotion_records: dict[str, dict[str, Any]] = state.get("promotion", {})
+    discovery = state.get("discovery")
+    result: dict[str, int | None] = {
         "suppliers": len(suppliers),
-        "candidates": len(state["discovery"]["candidates"]) if state["discovery"] is not None else None,
+        "promotionModelAttempts": sum(int(r.get("modelAttempts", 0)) for r in promotion_records.values()),
+        "modelAssistedAdmissions": sum(
+            int(r.get("modelAssistedAdmissions", 0)) for r in promotion_records.values()
+        ),
+        "automaticSuppliers": sum(row.get("acquisition") == "discovery" for row in suppliers),
+        "promotionAttempts": sum(int(r.get("attempts", 0)) for r in promotion_records.values()),
+        "candidates": len(discovery["candidates"]) if discovery is not None else None,
         "discoveryProfiles": (
-            sum(item.get("level", "profile") == "profile" for item in state["discovery"]["candidates"])
-            if state["discovery"] is not None else None
+            sum(item.get("level", "profile") == "profile" for item in discovery["candidates"])
+            if discovery is not None
+            else None
         ),
     }
-    for field in ("categories", "regions", "products"):
-        result[field] = len({value.casefold() for item in suppliers for value in item[field]})
+    for field_name in ("categories", "regions", "products"):
+        result[field_name] = len({str(value).casefold() for item in suppliers for value in item[field_name]})
     return result

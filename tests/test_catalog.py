@@ -1,4 +1,5 @@
 """Public snapshot acceptance checks, independent of source availability."""
+
 import json
 import unittest
 from collections import defaultdict

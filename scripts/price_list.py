@@ -59,7 +59,12 @@ def parse_pages(pages, url, checked_at, expected_count, expected_date):
             price = Decimal(row["price"].replace(" ", "").replace(",", "."))
             minimum = row["minimum"]
             price_date = iso_date(row["date"])
-            if code in seen or price <= 0 or Decimal(minimum.replace(",", ".")) <= 0 or price_date > expected_date:
+            if (
+                code in seen
+                or price <= 0
+                or Decimal(minimum.replace(",", ".")) <= 0
+                or price_date > expected_date
+            ):
                 raise ValueError(f"FreshFood: код, цена, минимум или дата позиции {code} требуют проверки")
             seen.add(code)
             # Do not advertise fuel as food or a compote ingredient as a vegetable.
@@ -70,11 +75,18 @@ def parse_pages(pages, url, checked_at, expected_count, expected_date):
                 excluded["Неоднозначная категория"] += 1
                 continue
             page_url = f"{url}#page={number}"
-            offers.append({
-                "code": code, "name": name, "category": category, "unit": unit,
-                "priceRub": int(price) if price == price.to_integral_value() else float(price),
-                "minimum": f"{minimum} {unit}", "priceDate": price_date, "sourceUrl": page_url,
-            })
+            offers.append(
+                {
+                    "code": code,
+                    "name": name,
+                    "category": category,
+                    "unit": unit,
+                    "priceRub": int(price) if price == price.to_integral_value() else float(price),
+                    "minimum": f"{minimum} {unit}",
+                    "priceDate": price_date,
+                    "sourceUrl": page_url,
+                }
+            )
             if len(offers) == 1:
                 evidence.update({"url": page_url, "quote": line, "checkedAt": checked_at})
     if not offers or len(seen) != expected_count:
@@ -99,7 +111,11 @@ def read_price_list(pdf, url, html_text, checked_at):
         if reader.is_encrypted or not 1 <= len(reader.pages) <= 100:
             raise ValueError("FreshFood: недоступная или слишком большая таблица")
         offers, excluded, pages, example = parse_pages(
-            (page.extract_text() for page in reader.pages), url, checked_at, int(summary[2]), published,
+            (page.extract_text() for page in reader.pages),
+            url,
+            checked_at,
+            int(summary[2]),
+            published,
         )
     except PdfReadError as error:
         raise ValueError("FreshFood: повреждённый или нечитаемый PDF") from error
@@ -118,8 +134,14 @@ def apply_price_list(record, reader_result, pdf_url, index_url):
         group = groups.setdefault(category, [])
         if offer["name"] not in group:
             group.append(offer["name"])
-            evidence_rows.append({"value": offer["name"], "category": category, "quote": offer["name"],
-                                  "url": offer["sourceUrl"]})
+            evidence_rows.append(
+                {
+                    "value": offer["name"],
+                    "category": category,
+                    "quote": offer["name"],
+                    "url": offer["sourceUrl"],
+                }
+            )
     grouped_sections = []
     for section, number in pages.items():
         category = SEARCH_CATEGORY[section]
@@ -128,20 +150,43 @@ def apply_price_list(record, reader_result, pdf_url, index_url):
     products = list(dict.fromkeys(item["value"] for item in evidence_rows))
     row_date = date.fromisoformat(first["priceDate"]).strftime("%d.%m.%Y")
     price = str(first["priceRub"]).replace(".", ",")
-    record.update({
-        "offers": offers, "priceListDate": published, "priceListUrl": pdf_url,
-        "priceListCoverage": {"publishedRows": len(offers) + sum(excluded.values()),
-                              "importedRows": len(offers), "excluded": excluded},
-        "categories": list(groups), "productsByCategory": groups, "products": products,
-        "price": f"{first['name']}, {price} ₽/{first['unit']} (цена от {row_date})",
-    })
-    record["sources"].extend([{"url": index_url, "label": "Страница оптового прайса"},
-                              {"url": pdf_url, "label": "Прайс-лист для HoReCa (PDF)"}])
-    record["evidence"].update({
-        "price": example, "offers": {**example, "quote": COLUMNS},
-        "priceListDate": {"url": pdf_url, "checkedAt": checked_at,
-                          "quote": f"Прайс-лист для HoReCa от {date.fromisoformat(published):%d.%m.%Y}"},
-        "products": {**example, "quote": first["name"], "items": evidence_rows},
-        "categories": {"url": grouped_sections[0]["url"], "checkedAt": checked_at,
-                       "quote": grouped_sections[0]["quote"], "items": grouped_sections},
-    })
+    record.update(
+        {
+            "offers": offers,
+            "priceListDate": published,
+            "priceListUrl": pdf_url,
+            "priceListCoverage": {
+                "publishedRows": len(offers) + sum(excluded.values()),
+                "importedRows": len(offers),
+                "excluded": excluded,
+            },
+            "categories": list(groups),
+            "productsByCategory": groups,
+            "products": products,
+            "price": f"{first['name']}, {price} ₽/{first['unit']} (цена от {row_date})",
+        }
+    )
+    record["sources"].extend(
+        [
+            {"url": index_url, "label": "Страница оптового прайса"},
+            {"url": pdf_url, "label": "Прайс-лист для HoReCa (PDF)"},
+        ]
+    )
+    record["evidence"].update(
+        {
+            "price": example,
+            "offers": {**example, "quote": COLUMNS},
+            "priceListDate": {
+                "url": pdf_url,
+                "checkedAt": checked_at,
+                "quote": f"Прайс-лист для HoReCa от {date.fromisoformat(published):%d.%m.%Y}",
+            },
+            "products": {**example, "quote": first["name"], "items": evidence_rows},
+            "categories": {
+                "url": grouped_sections[0]["url"],
+                "checkedAt": checked_at,
+                "quote": grouped_sections[0]["quote"],
+                "items": grouped_sections,
+            },
+        }
+    )

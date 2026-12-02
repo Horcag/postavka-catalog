@@ -14,17 +14,25 @@ export CATALOG_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/supplier-catalog
 
 ## Службы
 
-Установите код и виртуальное окружение в `/opt/supplier-catalog` с правами чтения у отдельного пользователя `supplier-catalog`. Кодом владеет администратор. Создайте `/var/lib/supplier-catalog` с правами записи у этого пользователя. Поместите три unit-файла из этой папки в каталог конфигурации systemd пользователя. Включите запуск его user manager при загрузке через `loginctl enable-linger supplier-catalog`. Следующие команды выполняются от имени этого пользователя при доступном user bus.
+Установите код и виртуальное окружение в `/opt/supplier-catalog` с правами чтения у отдельного пользователя `supplier-catalog`. Кодом владеет администратор. Создайте `/var/lib/supplier-catalog` с правами записи у этого пользователя. Поместите пять unit-файлов из этой папки в каталог конфигурации systemd пользователя. Включите запуск его user manager при загрузке через `loginctl enable-linger supplier-catalog`. Следующие команды выполняются от имени этого пользователя при доступном user bus.
 
 ```sh
 systemctl --user daemon-reload
-systemctl --user enable --now supplier-catalog.service supplier-catalog-refresh.timer
+systemctl --user enable --now supplier-catalog.service supplier-catalog-refresh.timer supplier-catalog-promotion.timer
 systemctl --user start supplier-catalog-refresh.service
-systemctl --user list-timers supplier-catalog-refresh.timer
+systemctl --user list-timers supplier-catalog-refresh.timer supplier-catalog-promotion.timer
 journalctl --user -u supplier-catalog-refresh.service
 ```
 
-Таймер запускает сбор в 00, 06, 12 и 18 часов UTC. После простоя systemd выполняет один пропущенный запуск. Оба сборщика обходят только предусмотренные в коде источники и получают до семи минут каждый. Для диагностики периода и следующего запуска API читает свой таймер через `systemctl --user show`. Ответ кешируется на 30 секунд. При ручном запуске без таймера `schedule.nextAt` и `schedule.intervalHours` пусты.
+Таймер `supplier-catalog-refresh.timer` обновляет страницы подключённых поставщиков и выставочный реестр в 00, 06, 12 и 18 часов UTC. После простоя systemd выполняет один пропущенный запуск. Оба сборщика обходят только предусмотренные в коде источники и получают до семи минут каждый. Для диагностики периода и следующего запуска API читает оба таймера через `systemctl --user show`. Ответ кешируется на 30 секунд. При ручном запуске без таймеров периоды и следующие запуски в `schedule` и `promotionSchedule` пусты.
+
+В 30 минут каждого часа UTC `supplier-catalog-promotion.timer` отдельно проверяет сайты участников выставки. На один час приходится до двух проверок, на компанию отводится до 80 секунд. Лимит сохраняется при перезапуске процесса. Оба задания используют общую блокировку. Принятая карточка остаётся в каталоге при последующем сборе. Для неё предусмотрена повторная проверка через семь дней. Если доказательств покупки не хватает, компания остаётся в реестре и вновь попадает в очередь через 14 дней. При сетевом сбое или недоступности Luna повтор назначается через 6–48 часов. На проверенных сайтах агент Luna ищет подтверждения в открытом тексте. Для карточки сохраняются ссылки, цитаты, использованные поля и результат обращения к модели. При недоступной модели в результате указан режим проверки по правилам. В `/api/status` поля `lastSourceAttempt` и `lastPromotionAttempt` показывают результаты каждого задания.
+
+Чтобы поставить в начало той же очереди одного участника, укажите его ID из реестра. Действует тот же часовой лимит. Оставшееся место получит следующий участник по очереди.
+
+```sh
+.venv/bin/python -m server.refresh --promotion-only --candidate prodexpo-378463
+```
 
 Порт и разрешённые браузерные origin можно указать в `/etc/default/supplier-catalog` как `CATALOG_PORT=8080` и `CATALOG_CORS_ORIGINS=https://horcag.github.io`. Список дополнительных origin разделяется запятыми. Служба слушает только loopback. Публичный HTTPS reverse proxy направляет трафик на эту отдельную службу. На этом же origin интерфейс читает `./runtime-config.json` с `apiBase=./api`. Это также позволяет открыть приложение под отдельным путём за reverse proxy. При публикации отдельного статического сайта укажите полный HTTPS адрес API в его копии `runtime-config.json`.
 

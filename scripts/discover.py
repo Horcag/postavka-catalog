@@ -56,8 +56,7 @@ def already_known_site(website, domains):
     host = domain(website)
     if not host:
         return False
-    return any(host == other or host.endswith("." + other) or other.endswith("." + host)
-               for other in domains)
+    return any(host == other or host.endswith("." + other) or other.endswith("." + host) for other in domains)
 
 
 def known_exhibitor_cards(known):
@@ -93,8 +92,12 @@ def merge_discovery(old, new, known, invalid_profiles):
     for row in new["candidates"]:
         key = row["id"]
         old_row = prior.get(key, {})
-        if (row["level"] == "index" and key not in invalid_profiles and old_row
-                and expo.organization_key(row["name"]) == expo.organization_key(old_row["name"])):
+        if (
+            row["level"] == "index"
+            and key not in invalid_profiles
+            and old_row
+            and expo.organization_key(row["name"]) == expo.organization_key(old_row["name"])
+        ):
             if old_row.get("level") == "profile":
                 # Never refresh a profile timestamp using an index-only observation.
                 for field in ("profileCheckedAt", "city", "originRegion", "website", "productMentions"):
@@ -125,8 +128,14 @@ def merge_discovery(old, new, known, invalid_profiles):
         merged.append(row)
     if not merged:
         raise collect.SourceError("После исключения известных компаний выборка пуста")
-    source.update({"knownSitesExcluded": len(excluded), "excludedKnownSites": excluded,
-                   "count": len(merged), "profileCount": sum(row["level"] == "profile" for row in merged)})
+    source.update(
+        {
+            "knownSitesExcluded": len(excluded),
+            "excludedKnownSites": excluded,
+            "count": len(merged),
+            "profileCount": sum(row["level"] == "profile" for row in merged),
+        }
+    )
     # A buyer opening the directory first sees the records with the most information.
     new["candidates"] = sorted(merged, key=lambda row: row["level"] == "index")
     return new
@@ -157,12 +166,25 @@ def discover(known, read=None, *, limit=DEFAULT_LIMIT, offset=None, checked_at=N
     for index, entry in enumerate(ordered):
         categories = list(dict.fromkeys(expo.CATEGORY[tag] for tag in entry.products))
         record = {
-            "id": "prodexpo-" + entry.number, "name": entry.name, "category": categories[0],
-            "categories": categories, "rubrics": list(entry.products), "city": None,
-            "regions": [], "website": None, "originRegion": None, "productMentions": [], "descriptionTerms": [],
-            "level": "index", "profileCheckedAt": None, "sourceId": "prodexpo",
-            "sourceName": title, "sourceUrl": entry.card, "country": entry.country,
-            "description": f"Участник выставки «{title}».", "checkedAt": checked_at,
+            "id": "prodexpo-" + entry.number,
+            "name": entry.name,
+            "category": categories[0],
+            "categories": categories,
+            "rubrics": list(entry.products),
+            "city": None,
+            "regions": [],
+            "website": None,
+            "originRegion": None,
+            "productMentions": [],
+            "descriptionTerms": [],
+            "level": "index",
+            "profileCheckedAt": None,
+            "sourceId": "prodexpo",
+            "sourceName": title,
+            "sourceUrl": entry.card,
+            "country": entry.country,
+            "description": f"Участник выставки «{title}».",
+            "checkedAt": checked_at,
         }
         if offset <= index < offset + limit and time.monotonic() < deadline:
             attempted += 1
@@ -184,29 +206,54 @@ def discover(known, read=None, *, limit=DEFAULT_LIMIT, offset=None, checked_at=N
     deferred = min(limit, len(ordered) - offset) - attempted
     quality = {
         "status": "partial" if checked < attempted or deferred else "complete",
-        "profilesAttempted": attempted, "profilesVerified": checked,
-        "profilesFailed": attempted - checked, "profilesDeferred": deferred,
+        "profilesAttempted": attempted,
+        "profilesVerified": checked,
+        "profilesFailed": attempted - checked,
+        "profilesDeferred": deferred,
     }
     source = {
-        "id": "prodexpo", "name": title, "url": listing, "indexUrl": expo.INDEX,
-        "robotsUrl": f"https://{expo.HOST}/robots.txt", "checkedAt": checked_at,
-        "listingRows": len(entries), "russianRows": sum(row.country == "Россия" for row in entries),
-        "eligibleCount": len(ordered), "limit": limit, "offset": offset,
-        "cardsAttempted": attempted, "cardsChecked": checked,
+        "id": "prodexpo",
+        "name": title,
+        "url": listing,
+        "indexUrl": expo.INDEX,
+        "robotsUrl": f"https://{expo.HOST}/robots.txt",
+        "checkedAt": checked_at,
+        "listingRows": len(entries),
+        "russianRows": sum(row.country == "Россия" for row in entries),
+        "eligibleCount": len(ordered),
+        "limit": limit,
+        "offset": offset,
+        "cardsAttempted": attempted,
+        "cardsChecked": checked,
     }
-    return merge_discovery(previous, {"updatedAt": checked_at, "sources": [source], "quality": quality,
-                                      "candidates": candidates}, known, invalid_profiles)
+    return merge_discovery(
+        previous,
+        {"updatedAt": checked_at, "sources": [source], "quality": quality, "candidates": candidates},
+        known,
+        invalid_profiles,
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--catalog", type=Path, default=collect.DEFAULT_OUTPUT,
-                        help="Verified catalog used to exclude existing suppliers")
-    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
-                        help=f"Maximum profile requests per refresh (1–{MAX_LIMIT})")
-    parser.add_argument("--previous", type=Path,
-                        help="Last good snapshot to retain details and rotate the profile batch; defaults to existing output")
+    parser.add_argument(
+        "--catalog",
+        type=Path,
+        default=collect.DEFAULT_OUTPUT,
+        help="Verified catalog used to exclude existing suppliers",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=DEFAULT_LIMIT,
+        help=f"Maximum profile requests per refresh (1–{MAX_LIMIT})",
+    )
+    parser.add_argument(
+        "--previous",
+        type=Path,
+        help="Last good snapshot to retain details and rotate the profile batch; defaults to existing output",
+    )
     parser.add_argument("--offset", type=int, help="Override the starting index of the profile batch")
     args = parser.parse_args()
     try:
@@ -221,8 +268,10 @@ def main():
         snapshot = discover(known, limit=args.limit, offset=args.offset, previous=previous)
         collect.write_catalog(snapshot, args.output)
         source = snapshot["sources"][0]
-        print(f'{source["name"]}: {source["count"]} кандидатов, '
-              f'{source["eligibleCount"]} подходящих из {source["listingRows"]} строк.')
+        print(
+            f"{source['name']}: {source['count']} кандидатов, "
+            f"{source['eligibleCount']} подходящих из {source['listingRows']} строк."
+        )
     except (OSError, ValueError, KeyError, URLError) as error:
         parser.exit(1, f"Обновление поиска прервано: {error}\n")
 

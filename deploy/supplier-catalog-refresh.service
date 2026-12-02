@@ -7,9 +7,9 @@ WorkingDirectory=/opt/supplier-catalog
 Environment=CATALOG_STATE_DIR=/var/lib/supplier-catalog
 Environment=PYTHONDONTWRITEBYTECODE=1
 EnvironmentFile=-/etc/default/supplier-catalog
-ExecStart=/opt/supplier-catalog/.venv/bin/python -m server.refresh
+ExecStart=/opt/supplier-catalog/.venv/bin/python -m server.refresh --sources-only
 SuccessExitStatus=75
-TimeoutStartSec=15min
+TimeoutStartSec=18min
 NoNewPrivileges=yes
 UMask=0027
 Nice=10

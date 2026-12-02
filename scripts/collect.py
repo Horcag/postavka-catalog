@@ -84,13 +84,15 @@ def phone_number(page, text, source):
             # Prefer the spelling visible on the page over the tel: attribute.
             formatted = r"[ ()+-]*".join(digits)
             visible = re.search(r"\+?" + formatted, text)
-            return (f"+7 ({digits[1:4]}) {digits[4:7]}-{digits[7:9]}-{digits[9:11]}",
-                    visible[0] if visible else "tel:" + value)
+            return (
+                f"+7 ({digits[1:4]}) {digits[4:7]}-{digits[7:9]}-{digits[9:11]}",
+                visible[0] if visible else "tel:" + value,
+            )
     return None, None
 
 
 def evidence_entry(url, checked_at, quote):
-    return {"url": url, "quote": quote, "checkedAt": checked_at}
+    return {"url": url, "quote": quote, "checkedAt": checked_at, "method": "rule"}
 
 
 def rule_evidence(match, url, checked_at):
@@ -100,7 +102,7 @@ def rule_evidence(match, url, checked_at):
         prefix = match[0][:45].rsplit(" ", 1)[0]
         suffix = match[0][-80:]
         if match.lastindex and match.end() - match.start(match.lastindex) < 80:
-            suffix = match.string[match.start(match.lastindex):match.end()]
+            suffix = match.string[match.start(match.lastindex) : match.end()]
         return {**evidence_entry(url, checked_at, suffix), "additionalQuotes": [prefix]}
     return evidence_entry(url, checked_at, match[0])
 
@@ -135,17 +137,21 @@ def parse_supplier(source: Source, html: str, checked_at: str):
     description = scalar("description", source.description)
     if not all((city, categories, regions, description)):
         raise SourceError(f"{source.id}: проверьте адрес, ассортимент, описание и географию в источнике")
-    product_rules = [(rf"(?<!\w){re.escape(item)}(?!\w)", item)
-                     for category in categories for item in source.products_by_category.get(category, ())]
+    product_rules = [
+        (rf"(?<!\w){re.escape(item)}(?!\w)", item)
+        for category in categories
+        for item in source.products_by_category.get(category, ())
+    ]
     products = labels("products", product_rules)
-    grouped = {category: [p for p in source.products_by_category.get(category, ()) if p in products]
-               for category in categories}
+    grouped = {
+        category: [p for p in source.products_by_category.get(category, ()) if p in products]
+        for category in categories
+    }
     if products:
         for item in evidence["products"]["items"]:
             item["category"] = next(cat for cat, entries in grouped.items() if item["value"] in entries)
 
-    email = re.search(rf"(?<![\w.+-])({source.inbox}@[A-Za-z0-9.-]+\.[A-Za-z]{{2,}})\b",
-                      text, re.IGNORECASE)
+    email = re.search(rf"(?<![\w.+-])({source.inbox}@[A-Za-z0-9.-]+\.[A-Za-z]{{2,}})\b", text, re.IGNORECASE)
     phone, phone_quote = phone_number(page, text, source)
     if not phone and not email:
         raise SourceError(f"{source.id}: не обнаружен деловой контакт")
@@ -158,13 +164,27 @@ def parse_supplier(source: Source, html: str, checked_at: str):
     evidence["website"] = evidence_entry(url, checked_at, identity[0])
     terms = {key: scalar(key, source.terms[key]) if key in source.terms else None for key in TERM_FIELDS}
     return {
-        "id": source.id, "name": source.name, "categories": categories, "city": city,
-        "regions": regions, "products": products, "productsByCategory": grouped,
-        "description": description, "phone": phone, "email": email[1].lower() if email else None,
-        "website": site, "sources": [{"url": url, "label": source.label}], **terms,
-        "evidence": evidence, "documentLinks": [], "documentStatus": "not_found",
-        "sourceStatus": "verified", "lastAttemptedAt": checked_at, "sourceError": None,
+        "id": source.id,
+        "name": source.name,
+        "categories": categories,
+        "city": city,
+        "regions": regions,
+        "products": products,
+        "productsByCategory": grouped,
+        "description": description,
+        "phone": phone,
+        "email": email[1].lower() if email else None,
+        "website": site,
+        "sources": [{"url": url, "label": source.label}],
+        **terms,
+        "evidence": evidence,
+        "documentLinks": [],
+        "documentStatus": "not_found",
+        "sourceStatus": "verified",
+        "lastAttemptedAt": checked_at,
+        "sourceError": None,
         "checkedAt": checked_at,
+        "collectionMethod": "rule",
     }
 
 
@@ -281,8 +301,9 @@ def verify_business_reference(source, primary_html, record):
         raise SourceError("Карточка справочника больше не совпадает с данными поставщика")
 
     checked = record["checkedAt"]
-    record["reputationLinks"] = [{"kind": spec.kind, "url": spec.url, "label": spec.label,
-                                  "source": source.url, "checkedAt": checked}]
+    record["reputationLinks"] = [
+        {"kind": spec.kind, "url": spec.url, "label": spec.label, "source": source.url, "checkedAt": checked}
+    ]
     record["evidence"]["reputationLinks"] = {
         **evidence_entry(source.url, checked, origin[0]),
         "counterpart": evidence_entry(spec.url, checked, external[0]),
@@ -292,18 +313,23 @@ def verify_business_reference(source, primary_html, record):
 SOURCE_ERRORS = (OSError, ValueError, HTTPException)
 
 
-def fetch_supplier(source, checked_at):
+def fetch_supplier(source):
     host = urlsplit(source.url).netloc
     policy = download(f"https://{host}/robots.txt", robots=True)
     html = fetch_checked(source.url, policy)
+    received_at = datetime.now(UTC)
+    checked_at = received_at.date().isoformat()
     record = parse_supplier(source, html, checked_at)
+    record["checkedAtTime"] = received_at.isoformat(timespec="seconds")
     if source.price_list:
         if __package__:
             from .price_list import apply_price_list, read_price_list
         else:
             from price_list import apply_price_list, read_price_list
         index_url, pdf_url = source.price_list
-        if not has_link(html, source.url, index_url.rstrip("/")) and not has_link(html, source.url, index_url):
+        if not has_link(html, source.url, index_url.rstrip("/")) and not has_link(
+            html, source.url, index_url
+        ):
             raise SourceError("FreshFood: исчезла ссылка на страницу прайса")
         index_html = fetch_checked(index_url, policy)
         if not has_link(index_html, index_url, pdf_url):
@@ -311,7 +337,9 @@ def fetch_supplier(source, checked_at):
         index_page = Page()
         index_page.feed(index_html)
         index_page.close()
-        result = read_price_list(fetch_checked(pdf_url, policy, pdf=True), pdf_url, index_page.text, checked_at)
+        result = read_price_list(
+            fetch_checked(pdf_url, policy, pdf=True), pdf_url, index_page.text, checked_at
+        )
         apply_price_list(record, result, pdf_url, index_url)
     if source.document:
         try:
@@ -340,7 +368,6 @@ def field_warnings(current, previous):
 
 
 def collect(sources=SOURCES, previous=None):
-    checked_at = datetime.now(UTC).date().isoformat()
     previous = {row["id"]: row for row in (previous or {}).get("suppliers", [])}
     suppliers = []
     failures = []
@@ -349,20 +376,36 @@ def collect(sources=SOURCES, previous=None):
         old = previous.get(source.id)
         if old and source.url not in {item["url"] for item in old["sources"]}:
             old = None
+        started = datetime.now(UTC)
+        attempt = {
+            "lastAttemptedAt": started.date().isoformat(),
+            "lastAttemptedAtTime": started.isoformat(timespec="seconds"),
+        }
         try:
-            record = fetch_supplier(source, checked_at)
+            record = fetch_supplier(source)
         except SOURCE_ERRORS as error:
             reason = str(error) or type(error).__name__
-            failures.append({"id": source.id, "url": source.url, "error": reason})
+            failures.append({"id": source.id, "url": source.url, "error": reason, **attempt})
             print(f"{source.name} | ошибка: {reason}", file=sys.stderr)
             if old:
-                suppliers.append({**old, "sourceStatus": "stale", "lastAttemptedAt": checked_at,
-                                  "sourceError": reason})
+                suppliers.append(
+                    {
+                        "collectionMethod": "rule",
+                        **old,
+                        **attempt,
+                        "sourceStatus": "stale",
+                        "sourceError": reason,
+                    }
+                )
             continue
+        record.update(attempt)
         warnings = field_warnings(record, old)
         if warnings:
             record["fieldWarnings"] = warnings
-            print(f"{source.id}: потеря подтверждения: {', '.join(item['field'] for item in warnings)}", file=sys.stderr)
+            print(
+                f"{source.id}: потеря подтверждения: {', '.join(item['field'] for item in warnings)}",
+                file=sys.stderr,
+            )
         suppliers.append(record)
         verified += 1
         print(f"{source.name} | {source.url}", file=sys.stderr)
@@ -370,11 +413,17 @@ def collect(sources=SOURCES, previous=None):
         raise SourceError("Все источники недоступны. Предыдущий каталог сохранён.")
     doc_errors = sum(row.get("documentStatus") == "unverified" for row in suppliers)
     reference_errors = sum(bool(row.get("businessReferenceError")) for row in suppliers)
-    warnings = [{"id": row["id"], **warning} for row in suppliers for warning in row.get("fieldWarnings", [])]
+    warnings = [
+        {"id": row["id"], **warning}
+        for row in suppliers
+        for warning in row.get("fieldWarnings", [])
+        if isinstance(warning, dict)
+    ]
     quality = {
         "status": "partial" if failures or doc_errors or reference_errors or warnings else "complete",
         "fieldWarnings": warnings,
-        "expected": len(sources), "verified": verified,
+        "expected": len(sources),
+        "verified": verified,
         "stale": sum(row["sourceStatus"] == "stale" for row in suppliers),
         "missing": len(sources) - len(suppliers),
         "withMinimum": sum(bool(row.get("minimum")) for row in suppliers),
@@ -385,15 +434,17 @@ def collect(sources=SOURCES, previous=None):
         "withPublicDocument": sum(bool(row.get("documentLinks")) for row in suppliers),
         "withBusinessReference": sum(bool(row.get("reputationLinks")) for row in suppliers),
         "unverifiedBusinessReferences": reference_errors,
-        "unverifiedDocuments": doc_errors, "failures": failures,
+        "unverifiedDocuments": doc_errors,
+        "failures": failures,
     }
-    return {"updatedAt": checked_at, "quality": quality, "suppliers": suppliers}
+    return {"updatedAt": datetime.now(UTC).date().isoformat(), "quality": quality, "suppliers": suppliers}
 
 
 def write_catalog(catalog, output):
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent,
-                                     suffix=".tmp", delete=False) as handle:
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=output.parent, suffix=".tmp", delete=False
+    ) as handle:
         temp = Path(handle.name)
         try:
             json.dump(catalog, handle, ensure_ascii=False, indent=2)
