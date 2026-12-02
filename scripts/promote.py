@@ -127,6 +127,67 @@ def used_fields(row):
     return fields
 
 
+def admission_gates(reasons: list[str], *, has_site: bool) -> list[dict[str, Any]]:
+    """Build a human-readable checklist of the five catalog admission gates."""
+    bad = set(reasons)
+    return [
+        {
+            "key": "website",
+            "label": "Подтверждённый HTTPS-сайт компании",
+            "passed": has_site and "no_company_site" not in bad and "no_owned_pages" not in bad,
+            "detail": (
+                "Открыт и прочитан собственный сайт компании"
+                if (has_site and "no_company_site" not in bad and "no_owned_pages" not in bad)
+                else "В карточке выставки нет доступного собственного сайта компании"
+            ),
+        },
+        {
+            "key": "identity",
+            "label": "Юрлицо / название подтверждено на сайте",
+            "passed": has_site and "identity_unverified" not in bad,
+            "detail": (
+                "Название организации совпадает с карточкой выставки"
+                if (has_site and "identity_unverified" not in bad)
+                else "На проверенных страницах не найдено подтверждение названия организации"
+            ),
+        },
+        {
+            "key": "products",
+            "label": "Конкретный пищевой продукт",
+            "passed": has_site and "product_unverified" not in bad,
+            "detail": (
+                "Подтверждены конкретные продовольственные позиции"
+                if (has_site and "product_unverified" not in bad)
+                else "Не удалось подтвердить пищевой товар от имени поставщика (общие слова или непищевой ассортимент)"
+            ),
+        },
+        {
+            "key": "contact",
+            "label": "Деловой контакт (телефон / email)",
+            "passed": has_site and "business_contact_missing" not in bad,
+            "detail": (
+                "Найден рабочий телефон или корпоративная почта"
+                if (has_site and "business_contact_missing" not in bad)
+                else "На страницах не найден подтверждённый рабочий контакт отдела продаж"
+            ),
+        },
+        {
+            "key": "terms",
+            "label": "Закупочные условия (мин. заказ / доставка)",
+            "passed": has_site and "commercial_terms_missing" not in bad and "conflicting_minimum" not in bad,
+            "detail": (
+                "Подтверждены условия минимальной партии или доставки"
+                if (has_site and "commercial_terms_missing" not in bad and "conflicting_minimum" not in bad)
+                else (
+                    "На сайте указаны противоречивые пороги минимального заказа"
+                    if "conflicting_minimum" in bad
+                    else "Не найдены явные условия оптового заказа или доставки"
+                )
+            ),
+        },
+    ]
+
+
 def inspect_site(candidate, *, renew_profile=False):
     from scripts.enrich_extract import extract_candidate
     from scripts.enrich_web import crawl_site
@@ -138,11 +199,21 @@ def inspect_site(candidate, *, renew_profile=False):
             "status": "rejected",
             "reason": "В карточке организатора не подтверждён внешний сайт.",
             "profile": profile,
+            "visitedUrls": [],
+            "modelProposals": [],
+            "gates": admission_gates(["no_company_site"], has_site=False),
         }
     try:
         pages = crawl_site(profile)
     except discover.collect.SOURCE_ERRORS as error:
-        return {"status": "error", "reason": source_failure(error), "profile": profile}
+        return {
+            "status": "error",
+            "reason": source_failure(error),
+            "profile": profile,
+            "visitedUrls": [profile["website"]] if profile.get("website") else [],
+            "modelProposals": [],
+            "gates": admission_gates(["no_owned_pages"], has_site=False),
+        }
     verified_at = now()
     day = verified_at[:10]
     model = model_review(pages)
@@ -165,9 +236,16 @@ def inspect_site(candidate, *, renew_profile=False):
     }
     proposals = model.get("proposals", []) if model.get("status") == "ok" else []
     receipt.update(verifiedProposals=len(proposals), degraded=model.get("status") not in {"ok", "empty"})
-    reasons = []
+    reasons: list[str] = []
     row = extract_candidate(profile, pages, day, proposals=proposals, reasons=reasons)
-    result = {"profile": profile, "pages": len(pages), "model": receipt}
+    visited_urls = [page["url"] for page in pages if isinstance(page.get("url"), str)]
+    result: dict[str, Any] = {
+        "profile": profile,
+        "pages": len(pages),
+        "visitedUrls": visited_urls,
+        "modelProposals": proposals,
+        "model": receipt,
+    }
     receipt["usedFields"] = used_fields(row) if row else []
     receipt["usedForAdmission"] = bool(receipt["usedFields"])
     if row is None:
@@ -177,11 +255,22 @@ def inspect_site(candidate, *, renew_profile=False):
             if labels
             else "Недостаточно подтверждений на сайте."
         )
-        return {**result, "status": "rejected", "reason": reason, "reasonCodes": reasons}
+        return {
+            **result,
+            "status": "rejected",
+            "reason": reason,
+            "reasonCodes": reasons,
+            "gates": admission_gates(reasons, has_site=True),
+        }
     receipt["rulesSufficient"] = not proposals or extract_candidate(profile, pages, day) is not None
     receipt["mode"] = "model_assisted" if receipt["usedFields"] else "rules_only"
     row.update(checkedAtTime=verified_at, modelReview=receipt)
-    return {**result, "status": "accepted", "row": row}
+    return {
+        **result,
+        "status": "accepted",
+        "row": row,
+        "gates": admission_gates([], has_site=True),
+    }
 
 
 def run_site(candidate, renew_profile):
@@ -367,6 +456,10 @@ def apply_result(state, candidate, record, result, timestamp):
         "reason": reason,
         "nextAttemptAt": record["nextAttemptAt"],
         "pages": result.get("pages"),
+        "catalogId": record.get("catalogId") if status in {"accepted", "reverified", "duplicate"} else None,
+        "visitedUrls": result.get("visitedUrls", []),
+        "modelProposals": result.get("modelProposals", []),
+        "gates": result.get("gates", []),
     }
     if result.get("reasonCodes"):
         outcome["reasonCodes"] = result["reasonCodes"]

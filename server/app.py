@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
+import secrets
 import subprocess
 import threading
 import time
@@ -34,10 +36,13 @@ from .auth import (
 )
 from .config import Settings, get_settings
 from .db import (
+    CustomSupplier,
+    HiddenSupplier,
     LlmAuditLog,
     User,
     UserSupplierMark,
     count_user_llm_calls_last_24h,
+    custom_supplier_to_dict,
     get_engine,
     get_session,
     hash_password,
@@ -48,11 +53,13 @@ from .db import (
 from .refresh import inspect_single_candidate
 from .refresh import refresh as run_refresh
 from .schemas import (
+    AdminSupplierCreate,
     AdminUserCreate,
     AdminUserOut,
     AdminUserUpdate,
     AuthMeResponse,
     HealthResponse,
+    HiddenSupplierOut,
     LlmAuditOut,
     LoginRequest,
     MarksResponse,
@@ -369,9 +376,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # --- Catalog & Discovery (Protected) ---
 
+    def _effective_catalog(session: Session) -> dict[str, Any]:
+        base = available(snapshot(), "catalog")
+        hidden_ids = {row.supplier_id for row in session.exec(select(HiddenSupplier)).all()}
+        custom_rows = session.exec(
+            select(CustomSupplier).order_by(col(CustomSupplier.created_at).desc())
+        ).all()
+        merged = [row for row in base["suppliers"] if row.get("id") not in hidden_ids]
+        existing_ids = {row.get("id") for row in merged}
+        for custom in custom_rows:
+            if custom.id not in existing_ids:
+                merged.append(custom_supplier_to_dict(custom))
+        return {**base, "suppliers": merged}
+
     @application.get("/api/catalog")
-    def catalog(_user: User = Depends(get_current_user)) -> JSONResponse:
-        return JSONResponse(available(snapshot(), "catalog"))
+    def catalog(
+        _user: User = Depends(get_current_user),
+        session: Session = Depends(get_session),
+    ) -> JSONResponse:
+        return JSONResponse(_effective_catalog(session))
 
     @application.get("/api/discovery")
     def discovery(_user: User = Depends(get_current_user)) -> JSONResponse:
@@ -385,8 +408,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         product: str = Query("", max_length=160),
         city: str = Query("", max_length=120),
         _user: User = Depends(get_current_user),
+        session: Session = Depends(get_session),
     ) -> dict[str, Any]:
-        data = available(snapshot(), "catalog")
+        data = _effective_catalog(session)
         terms = normalized(q).split()
         filters = (normalized(category), normalized(city), normalized(region), normalized(product).split())
         suppliers = [item for item in data["suppliers"] if matches(item, terms, *filters)]
@@ -756,6 +780,100 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         thread = threading.Thread(target=_worker, daemon=True)
         thread.start()
         return JSONResponse({"started": True, "mode": mode}, status_code=202)
+
+    @application.post("/api/admin/suppliers", status_code=201)
+    def admin_create_supplier(
+        payload: AdminSupplierCreate,
+        admin: User = Depends(require_admin),
+        session: Session = Depends(get_session),
+    ) -> dict[str, Any]:
+        slug = re.sub(r"[^a-z0-9]+", "-", payload.name.casefold()).strip("-")[:28] or "supplier"
+        supplier_id = f"custom-{slug}-{secrets.token_hex(3)}"
+        website = payload.website.strip()
+        if website and not website.startswith(("http://", "https://")):
+            website = "https://" + website
+        row = CustomSupplier(
+            id=supplier_id,
+            name=payload.name.strip(),
+            city=payload.city.strip(),
+            description=payload.description.strip(),
+            categories_json=json.dumps(
+                [c.strip() for c in payload.categories if c.strip()], ensure_ascii=False
+            ),
+            regions_json=json.dumps([r.strip() for r in payload.regions if r.strip()], ensure_ascii=False),
+            products_json=json.dumps([p.strip() for p in payload.products if p.strip()], ensure_ascii=False),
+            minimum=payload.minimum.strip(),
+            price=payload.price.strip(),
+            delivery=payload.delivery.strip(),
+            documents=payload.documents.strip(),
+            phone=payload.phone.strip(),
+            email=payload.email.strip(),
+            website=website,
+            source_note=payload.sourceNote.strip(),
+            created_by=admin.username,
+        )
+        session.add(row)
+        session.commit()
+        session.refresh(row)
+        return custom_supplier_to_dict(row)
+
+    @application.delete("/api/admin/suppliers/{supplier_id}")
+    def admin_delete_or_hide_supplier(
+        supplier_id: str,
+        admin: User = Depends(require_admin),
+        session: Session = Depends(get_session),
+    ) -> dict[str, str]:
+        if not SUPPLIER_ID_RE.fullmatch(supplier_id):
+            raise HTTPException(status_code=400, detail="Некорректный идентификатор поставщика")
+        custom = session.exec(select(CustomSupplier).where(CustomSupplier.id == supplier_id)).first()
+        if custom is not None:
+            session.delete(custom)
+            session.commit()
+            return {"action": "deleted", "supplierId": supplier_id}
+
+        base = available(snapshot(), "catalog")
+        existing = next((row for row in base["suppliers"] if row.get("id") == supplier_id), None)
+        if existing is None:
+            raise HTTPException(status_code=404, detail="Поставщик не найден в каталоге")
+        hidden = session.exec(select(HiddenSupplier).where(HiddenSupplier.supplier_id == supplier_id)).first()
+        if hidden is None:
+            session.add(
+                HiddenSupplier(
+                    supplier_id=supplier_id,
+                    supplier_name=str(existing.get("name") or supplier_id)[:200],
+                    hidden_by=admin.username,
+                )
+            )
+            session.commit()
+        return {"action": "hidden", "supplierId": supplier_id}
+
+    @application.get("/api/admin/hidden-suppliers", response_model=list[HiddenSupplierOut])
+    def admin_list_hidden_suppliers(
+        _admin: User = Depends(require_admin),
+        session: Session = Depends(get_session),
+    ) -> list[HiddenSupplierOut]:
+        rows = session.exec(select(HiddenSupplier).order_by(col(HiddenSupplier.hidden_at).desc())).all()
+        return [
+            HiddenSupplierOut(
+                supplierId=row.supplier_id,
+                supplierName=row.supplier_name,
+                hiddenBy=row.hidden_by,
+                hiddenAt=row.hidden_at,
+            )
+            for row in rows
+        ]
+
+    @application.post("/api/admin/suppliers/{supplier_id}/restore")
+    def admin_restore_supplier(
+        supplier_id: str,
+        _admin: User = Depends(require_admin),
+        session: Session = Depends(get_session),
+    ) -> dict[str, bool]:
+        hidden = session.exec(select(HiddenSupplier).where(HiddenSupplier.supplier_id == supplier_id)).first()
+        if hidden is not None:
+            session.delete(hidden)
+            session.commit()
+        return {"restored": hidden is not None}
 
     # --- Static Frontend ---
 

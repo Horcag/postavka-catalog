@@ -87,6 +87,11 @@ function Workspace() {
     window.history.pushState(null, "", `#supplier/${supplier.id}`);
   };
 
+  const handleOpenSupplierById = (supplierId: string) => {
+    setOpenSupplierId(supplierId);
+    window.history.pushState(null, "", `#supplier/${supplierId}`);
+  };
+
   const handleCloseSupplier = () => {
     setOpenSupplierId(null);
     window.history.replaceState(null, "", `#${tab}`);
@@ -227,9 +232,14 @@ function Workspace() {
             initialQuery={discoverInitialQuery}
             suppliers={suppliers}
             onOpenSupplier={handleOpenSupplier}
+            onOpenSupplierById={handleOpenSupplierById}
           />
         ) : isAdmin ? (
-          <AdminPage />
+          <AdminPage
+            suppliers={suppliers}
+            onOpenSupplier={handleOpenSupplier}
+            onOpenSupplierById={handleOpenSupplierById}
+          />
         ) : null}
       </main>
 

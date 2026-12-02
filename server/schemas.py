@@ -130,3 +130,27 @@ class HealthResponse(BaseModel):
     refreshState: str
     authRequired: bool = True
     llmConfigured: bool = False
+
+
+class AdminSupplierCreate(BaseModel):
+    name: str = Field(min_length=2, max_length=200)
+    city: str = Field(default="", max_length=120)
+    description: str = Field(default="", max_length=1000)
+    categories: list[str] = Field(default_factory=list, max_length=20)
+    regions: list[str] = Field(default_factory=list, max_length=30)
+    products: list[str] = Field(default_factory=list, max_length=60)
+    minimum: str = Field(default="", max_length=240)
+    price: str = Field(default="", max_length=240)
+    delivery: str = Field(default="", max_length=400)
+    documents: str = Field(default="", max_length=400)
+    phone: str = Field(default="", max_length=120)
+    email: str = Field(default="", max_length=160)
+    website: str = Field(default="", max_length=320)
+    sourceNote: str = Field(default="", max_length=500)
+
+
+class HiddenSupplierOut(BaseModel):
+    supplierId: str
+    supplierName: str
+    hiddenBy: str
+    hiddenAt: datetime

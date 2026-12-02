@@ -69,6 +69,8 @@ export function EvidenceDetails({ proof, supplier, compact = false }: EvidenceDe
             <Sparkles className="h-3 w-3" />
             <span>Извлечено агентом Luna (LangGraph) и сверено с текстом страницы.</span>
           </p>
+        ) : proof?.method === "manual" ? (
+          <p className="text-[11px] text-[var(--mute)]">Добавлено администратором с указанием источника.</p>
         ) : proof?.method === "rule" ? (
           <p className="text-[11px] text-[var(--mute)]">Извлечено по заданному правилу сбора.</p>
         ) : null}

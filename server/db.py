@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
@@ -83,6 +84,102 @@ class LlmAuditLog(SQLModel, table=True):
     elapsed_ms: int = Field(default=0)
     reason: str = Field(default="", max_length=500)
     created_at: datetime = Field(default_factory=utc_now, index=True)
+
+
+class CustomSupplier(SQLModel, table=True):
+    """Suppliers added manually by an administrator through the UI or SQLAdmin."""
+
+    id: str = Field(primary_key=True, max_length=128)
+    name: str = Field(min_length=2, max_length=200)
+    city: str = Field(default="", max_length=120)
+    description: str = Field(default="", max_length=1000)
+    categories_json: str = Field(default="[]")
+    regions_json: str = Field(default="[]")
+    products_json: str = Field(default="[]")
+    minimum: str = Field(default="", max_length=240)
+    price: str = Field(default="", max_length=240)
+    delivery: str = Field(default="", max_length=400)
+    documents: str = Field(default="", max_length=400)
+    phone: str = Field(default="", max_length=120)
+    email: str = Field(default="", max_length=160)
+    website: str = Field(default="", max_length=320)
+    source_note: str = Field(default="", max_length=500)
+    created_by: str = Field(default="admin", max_length=64)
+    created_at: datetime = Field(default_factory=utc_now)
+
+
+class HiddenSupplier(SQLModel, table=True):
+    """Scraped or AI-admitted suppliers hidden from the catalog by an administrator."""
+
+    supplier_id: str = Field(primary_key=True, max_length=128)
+    supplier_name: str = Field(default="", max_length=200)
+    hidden_by: str = Field(default="admin", max_length=64)
+    hidden_at: datetime = Field(default_factory=utc_now)
+
+
+def _decode_str_list(raw: str) -> list[str]:
+    try:
+        parsed = json.loads(raw)
+        if isinstance(parsed, list):
+            return [str(item).strip() for item in parsed if str(item).strip()]
+    except (TypeError, ValueError):
+        pass
+    return []
+
+
+def custom_supplier_to_dict(row: CustomSupplier) -> dict[str, Any]:
+    categories = _decode_str_list(row.categories_json)
+    regions = _decode_str_list(row.regions_json)
+    products = _decode_str_list(row.products_json)
+    day = row.created_at.date().isoformat()
+    iso_ts = row.created_at.isoformat()
+    sources = [{"label": "Сайт поставщика", "url": row.website, "kind": "company"}] if row.website else []
+    evidence: dict[str, Any] = {}
+    if row.website:
+        base_proof = {
+            "url": row.website,
+            "quote": row.source_note or f"Добавлено администратором ({row.created_by})",
+            "checkedAt": day,
+            "checkedAtTime": iso_ts,
+            "method": "manual",
+        }
+        if products:
+            evidence["products"] = base_proof
+        if row.minimum:
+            evidence["minimum"] = base_proof
+        if row.price:
+            evidence["price"] = base_proof
+        if row.delivery:
+            evidence["delivery"] = base_proof
+    return {
+        "id": row.id,
+        "name": row.name,
+        "city": row.city or None,
+        "description": row.description,
+        "categories": categories,
+        "regions": regions,
+        "products": products,
+        "productsByCategory": {cat: products for cat in categories} if len(categories) == 1 else {},
+        "minimum": row.minimum or None,
+        "price": row.price or None,
+        "priceNote": None,
+        "delivery": row.delivery or None,
+        "documents": row.documents or None,
+        "phone": row.phone or None,
+        "email": row.email or None,
+        "website": row.website or None,
+        "checkedAt": day,
+        "checkedAtTime": iso_ts,
+        "lastAttemptedAt": day,
+        "lastAttemptedAtTime": iso_ts,
+        "sourceStatus": "verified",
+        "acquisition": "manual",
+        "sources": sources,
+        "evidence": evidence,
+        "offers": [],
+        "documentLinks": [],
+        "reputationLinks": [],
+    }
 
 
 def _configure_sqlite(dbapi_connection: Any, _connection_record: Any) -> None:

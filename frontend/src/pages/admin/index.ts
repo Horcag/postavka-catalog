@@ -1,1 +1,1 @@
-export { AdminPage } from "./ui/AdminPage";
+export { AdminPage, type AdminPageProps } from "./ui/AdminPage";

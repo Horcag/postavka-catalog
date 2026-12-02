@@ -71,8 +71,12 @@ export function SupplierDialog({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {supplier.acquisition === "discovery" ? (
-                <Badge tone="accent">Добавлен автоматически (Продэкспо + AI)</Badge>
-              ) : null}
+                <Badge tone="accent">Продэкспо + Luna AI</Badge>
+              ) : supplier.acquisition === "manual" ? (
+                <Badge tone="success">Добавлен админом</Badge>
+              ) : (
+                <Badge tone="neutral">Автосбор с сайта (6 ч)</Badge>
+              )}
               {supplier.sourceStatus === "stale" ? (
                 <Badge tone="warning">
                   <AlertTriangle className="h-3 w-3" />
@@ -270,11 +274,39 @@ export function SupplierDialog({
         <OfferTable supplier={supplier} initialQuery={productQuery} />
 
         {supplier.products.length > 0 ? (
-          <section className="space-y-2 border-t border-[var(--rule)] pt-5">
+          <section className="space-y-2.5 border-t border-[var(--rule)] pt-5">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-[var(--mute)]">
               В ассортименте ({supplier.products.length})
             </h3>
-            <p className="text-sm leading-relaxed text-[var(--ink)]">{supplier.products.join(", ")}</p>
+            {Array.isArray(supplier.evidence?.products?.items) &&
+            supplier.evidence.products.items.length > 0 ? (
+              <ul className="space-y-2 text-sm">
+                {supplier.products.map((product) => {
+                  const origin = supplier.evidence?.products?.items?.find(
+                    (entry) => entry.value === product,
+                  );
+                  return (
+                    <li
+                      key={product}
+                      className="rounded-[3px] border border-[var(--rule)] bg-[var(--canvas)] px-3 py-2"
+                    >
+                      <div className="font-medium text-[var(--ink)]">{product}</div>
+                      <EvidenceDetails proof={origin} supplier={supplier} />
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <div className="space-y-2">
+                <p className="text-sm leading-relaxed text-[var(--ink)]">
+                  {supplier.products.join(", ")}
+                </p>
+                <EvidenceDetails
+                  proof={supplier.evidence?.products ?? supplier.evidence?.categories}
+                  supplier={supplier}
+                />
+              </div>
+            )}
           </section>
         ) : null}
 

@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, ExternalLink, Search, Sparkles } from "lucide-react";
-import { InspectButton } from "@/features/candidate-inspect";
+import { InspectButton, InspectResultPanel } from "@/features/candidate-inspect";
 import {
   apiRequest,
+  type AdminSupplierCreateDTO,
+  type DiscoveryCandidateDTO,
   type DiscoverySearchResponseDTO,
   type PromoteCandidateResponseDTO,
   type SupplierDTO,
@@ -16,6 +18,7 @@ export interface DiscoverPageProps {
   initialQuery?: string;
   suppliers: SupplierDTO[];
   onOpenSupplier: (supplier: SupplierDTO) => void;
+  onOpenSupplierById: (supplierId: string) => void;
 }
 
 const PAGE_SIZE = 24;
@@ -24,13 +27,16 @@ export function DiscoverPage({
   initialQuery = "",
   suppliers,
   onOpenSupplier,
+  onOpenSupplierById,
 }: DiscoverPageProps) {
   const { user, llmConfigured } = useAuth();
+  const queryClient = useQueryClient();
   const [query, setQuery] = useState(initialQuery);
   const [city, setCity] = useState("");
   const [profilesOnly, setProfilesOnly] = useState(false);
   const [page, setPage] = useState(1);
-  const [feedback, setFeedback] = useState<Record<string, { tone: "success" | "warning"; text: string }>>({});
+  const [results, setResults] = useState<Record<string, PromoteCandidateResponseDTO>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const searchQuery = useQuery({
     queryKey: ["discovery", "search", query, city, profilesOnly, page],
@@ -48,31 +54,52 @@ export function DiscoverPage({
     placeholderData: (prev) => prev,
   });
 
+  const manualApproveMutation = useMutation({
+    mutationFn: (payload: AdminSupplierCreateDTO) =>
+      apiRequest<SupplierDTO>("admin/suppliers", { method: "POST", body: payload }),
+    onSuccess: (created) => {
+      void queryClient.invalidateQueries({ queryKey: ["catalog"] });
+      onOpenSupplier(created);
+    },
+  });
+
   const data = searchQuery.data;
   const total = data?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const candidates = data?.candidates ?? [];
+  const isAdmin = user?.role === "admin";
 
-  const handleInspectResult = (candidateId: string, result: PromoteCandidateResponseDTO) => {
-    const ok = result.status === "accepted" || result.status === "reverified";
-    const text = ok
-      ? "Компания прошла проверку и добавлена в основной каталог!"
-      : result.reason || `Статус проверки: ${result.status}`;
-    setFeedback((prev) => ({
-      ...prev,
-      [candidateId]: { tone: ok ? "success" : "warning", text },
-    }));
-  };
+  const handleManualApprove = (
+    item: DiscoveryCandidateDTO,
+    inspectRes: PromoteCandidateResponseDTO,
+  ) => {
+    const proposals = inspectRes.outcome?.modelProposals ?? [];
+    const byField = (field: string) =>
+      proposals.find((p) => p.field === field)?.value ?? "";
+    const extractedProducts = proposals
+      .filter((p) => p.field === "products")
+      .map((p) => p.value);
 
-  const handleInspectError = (candidateId: string, message: string) => {
-    setFeedback((prev) => ({
-      ...prev,
-      [candidateId]: { tone: "warning", text: message },
-    }));
+    manualApproveMutation.mutate({
+      name: byField("identity") || item.name,
+      city: item.city ?? "",
+      description: item.description ?? "Добавлен администратором из реестра Продэкспо",
+      categories: item.categories?.length ? item.categories : item.category ? [item.category] : [],
+      regions: item.originRegion ? [item.originRegion] : item.city ? [item.city] : [],
+      products: extractedProducts.length ? extractedProducts : (item.products ?? []),
+      minimum: byField("minimum"),
+      price: "",
+      delivery: byField("delivery"),
+      documents: "",
+      phone: byField("phone"),
+      email: byField("email"),
+      website: item.website ?? item.sourceUrl,
+      sourceNote: `Добавлен из реестра Продэкспо (${item.id}) после ручной проверки администратором`,
+    });
   };
 
   const remainingQuota =
-    user?.role === "admin"
+    isAdmin
       ? "без ограничений (админ)"
       : `${Math.max(0, (user?.dailyLlmLimit ?? 0) - (user?.llmUsedToday ?? 0))} из ${user?.dailyLlmLimit ?? 0} сегодня`;
 
@@ -82,15 +109,15 @@ export function DiscoverPage({
         <div>
           <h1 className="text-4xl font-semibold tracking-tight text-[var(--ink)]">Найти ещё</h1>
           <p className="mt-1.5 max-w-2xl text-sm text-[var(--soft)]">
-            Реестр российских участников выставки «Продэкспо». Запустите проверку сайта через
-            LangGraph + Luna AI, чтобы извлечь контакты, ассортимент и условия поставки с цитатами
-            из первоисточника.
+            Реестр российских участников выставки «Продэкспо». Нажмите «Проверить сайт (Luna AI)»,
+            чтобы агент LangGraph + GPT-6 Luna прочитал сайт компании, показал найденные факты и
+            при прохождении всех 5 критериев автоматически добавил поставщика в основной каталог.
           </p>
         </div>
         <div className="text-xs text-[var(--mute)] border border-[var(--rule)] rounded-[3px] bg-[var(--paper)] px-3 py-2">
           <div className="flex items-center gap-1.5 font-medium text-[var(--ink)]">
             <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span>Luna AI: {llmConfigured ? "подключена" : "режим правил"}</span>
+            <span>Luna AI: {llmConfigured ? "подключена (gpt-6-luna)" : "режим правил"}</span>
           </div>
           <div className="mt-0.5">Лимит проверок: {remainingQuota}</div>
         </div>
@@ -179,77 +206,90 @@ export function DiscoverPage({
             );
             const sourceUrl = safeWebsite(item.sourceUrl);
             const siteUrl = safeWebsite(item.website);
-            const notice = feedback[item.id];
+            const inspectResult = results[item.id];
+            const inspectError = errors[item.id];
             const address = [item.city, item.originRegion].filter(Boolean).join(", ");
 
             return (
-              <li
-                key={item.id}
-                className="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[var(--hover)]/50"
-              >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-semibold text-[var(--ink)]">{item.name}</h3>
-                    <Badge tone={item.level === "profile" ? "success" : "neutral"}>
-                      {item.level === "profile" ? "Детальная карточка" : "Запись в указателе"}
-                    </Badge>
-                    {accepted ? <Badge tone="accent">Уже в каталоге</Badge> : null}
-                  </div>
-                  {address ? <p className="text-xs text-[var(--mute)]">{address}</p> : null}
-                  <p className="text-xs text-[var(--soft)]">
-                    {(item.products?.length
-                      ? item.products.join(", ")
-                      : (item.categories ?? []).join(", ")) ||
-                      item.category ||
-                      "Пищевая рубрика"}
-                  </p>
-                  {notice ? (
-                    <p
-                      className={`text-xs font-medium pt-1 ${notice.tone === "success" ? "text-[#1c6b3a]" : "text-[var(--accent)]"}`}
-                    >
-                      {notice.text}
+              <li key={item.id} className="p-4 hover:bg-[var(--hover)]/35">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-semibold text-[var(--ink)]">{item.name}</h3>
+                      <Badge tone={item.level === "profile" ? "success" : "neutral"}>
+                        {item.level === "profile" ? "Детальная карточка" : "Запись в указателе"}
+                      </Badge>
+                      {accepted ? <Badge tone="accent">Уже в каталоге</Badge> : null}
+                    </div>
+                    {address ? <p className="text-xs text-[var(--mute)]">{address}</p> : null}
+                    <p className="text-xs text-[var(--soft)]">
+                      {(item.products?.length
+                        ? item.products.join(", ")
+                        : (item.categories ?? []).join(", ")) ||
+                        item.category ||
+                        "Пищевая рубрика"}
                     </p>
-                  ) : null}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {accepted ? (
+                      <Button size="sm" variant="primary" onClick={() => onOpenSupplier(accepted)}>
+                        Открыть в каталоге
+                      </Button>
+                    ) : null}
+
+                    <InspectButton
+                      candidateId={item.id}
+                      label={accepted ? "Перепроверить (AI)" : "Проверить сайт (Luna AI)"}
+                      onResult={(res) => {
+                        setErrors((prev) => ({ ...prev, [item.id]: "" }));
+                        setResults((prev) => ({ ...prev, [item.id]: res }));
+                      }}
+                      onError={(msg) => setErrors((prev) => ({ ...prev, [item.id]: msg }))}
+                    />
+
+                    {siteUrl ? (
+                      <a
+                        href={siteUrl.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-[var(--ink)] underline underline-offset-2 hover:text-[var(--accent)] px-1.5"
+                      >
+                        <span>Сайт</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ) : null}
+
+                    {sourceUrl ? (
+                      <a
+                        href={sourceUrl.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-[var(--mute)] underline underline-offset-2 hover:text-[var(--ink)] px-1.5"
+                      >
+                        <span>Продэкспо</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  {accepted ? (
-                    <Button size="sm" variant="primary" onClick={() => onOpenSupplier(accepted)}>
-                      Открыть в каталоге
-                    </Button>
-                  ) : null}
+                {inspectError ? (
+                  <p className="mt-2 rounded-[3px] border border-[var(--accent)]/30 bg-[var(--blush)] px-3 py-2 text-xs text-[var(--accent)]">
+                    {inspectError}
+                  </p>
+                ) : null}
 
-                  <InspectButton
-                    candidateId={item.id}
-                    label={accepted ? "Перепроверить (AI)" : "Проверить сайт (Luna AI)"}
-                    onResult={(res) => handleInspectResult(item.id, res)}
-                    onError={(msg) => handleInspectError(item.id, msg)}
+                {inspectResult ? (
+                  <InspectResultPanel
+                    result={inspectResult}
+                    onOpenCatalogCard={onOpenSupplierById}
+                    onManualApprove={
+                      isAdmin ? () => handleManualApprove(item, inspectResult) : undefined
+                    }
+                    manualApprovePending={manualApproveMutation.isPending}
                   />
-
-                  {siteUrl ? (
-                    <a
-                      href={siteUrl.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-[var(--ink)] underline underline-offset-2 hover:text-[var(--accent)] px-1.5"
-                    >
-                      <span>Сайт</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  ) : null}
-
-                  {sourceUrl ? (
-                    <a
-                      href={sourceUrl.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-[var(--mute)] underline underline-offset-2 hover:text-[var(--ink)] px-1.5"
-                    >
-                      <span>Продэкспо</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  ) : null}
-                </div>
+                ) : null}
               </li>
             );
           })}

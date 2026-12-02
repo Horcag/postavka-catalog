@@ -228,3 +228,53 @@ def test_sqladmin_is_protected_for_non_admins(
 
     admin = admin_client.get("/db-admin/", follow_redirects=False)
     assert admin.status_code == 200
+
+
+def test_admin_can_add_delete_hide_and_restore_suppliers(
+    buyer_client: TestClient,
+    admin_client: TestClient,
+) -> None:
+    # Buyers cannot add or delete suppliers.
+    assert buyer_client.post("/api/admin/suppliers", json={"name": "Нелегальный"}).status_code == 403
+    assert buyer_client.delete("/api/admin/suppliers/bakery").status_code == 403
+
+    # Admin creates a custom supplier -> visible immediately in /api/catalog and /api/search.
+    created = admin_client.post(
+        "/api/admin/suppliers",
+        json={
+            "name": "Ферма Юг",
+            "city": "Краснодар",
+            "categories": ["Овощи и зелень"],
+            "regions": ["Москва"],
+            "products": ["Томаты розовые"],
+            "minimum": "от 10 000 ₽",
+            "website": "ferma-yug.example",
+            "sourceNote": "Проверено менеджером",
+        },
+    )
+    assert created.status_code == 201
+    custom_id = created.json()["id"]
+    assert created.json()["acquisition"] == "manual"
+    assert created.json()["website"] == "https://ferma-yug.example"
+
+    catalog_ids = [row["id"] for row in buyer_client.get("/api/catalog").json()["suppliers"]]
+    assert custom_id in catalog_ids
+    assert buyer_client.get("/api/search", params={"q": "Ферма Юг"}).json()["total"] == 1
+
+    # Deleting a custom supplier removes it permanently.
+    deleted = admin_client.delete(f"/api/admin/suppliers/{custom_id}")
+    assert deleted.status_code == 200
+    assert deleted.json()["action"] == "deleted"
+    assert custom_id not in [row["id"] for row in buyer_client.get("/api/catalog").json()["suppliers"]]
+
+    # Deleting a scraped supplier hides it, and admin can restore it cleanly.
+    hidden = admin_client.delete("/api/admin/suppliers/bakery")
+    assert hidden.status_code == 200
+    assert hidden.json()["action"] == "hidden"
+    assert "bakery" not in [row["id"] for row in buyer_client.get("/api/catalog").json()["suppliers"]]
+    assert [row["supplierId"] for row in admin_client.get("/api/admin/hidden-suppliers").json()] == ["bakery"]
+
+    restored = admin_client.post("/api/admin/suppliers/bakery/restore")
+    assert restored.status_code == 200
+    assert restored.json()["restored"] is True
+    assert "bakery" in [row["id"] for row in buyer_client.get("/api/catalog").json()["suppliers"]]

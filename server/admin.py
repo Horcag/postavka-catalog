@@ -13,7 +13,16 @@ from starlette.requests import Request
 
 from .auth import create_session_token, decode_session_token
 from .config import Settings
-from .db import LlmAuditLog, User, UserSupplierMark, hash_password, utc_now, verify_password
+from .db import (
+    CustomSupplier,
+    HiddenSupplier,
+    LlmAuditLog,
+    User,
+    UserSupplierMark,
+    hash_password,
+    utc_now,
+    verify_password,
+)
 
 
 class AdminAuthBackend(AuthenticationBackend):
@@ -124,6 +133,21 @@ class LlmAuditAdmin(ModelView, model=LlmAuditLog):
     column_default_sort = ("created_at", True)
 
 
+class CustomSupplierAdmin(ModelView, model=CustomSupplier):
+    name = "Поставщик (ручной)"
+    name_plural = "Поставщики (добавленные)"
+    icon = "fa-solid fa-truck"
+    column_list = ("id", "name", "city", "minimum", "phone", "website", "created_by", "created_at")
+    column_searchable_list = ("name", "city", "website")
+
+
+class HiddenSupplierAdmin(ModelView, model=HiddenSupplier):
+    name = "Скрытый поставщик"
+    name_plural = "Скрытые поставщики"
+    icon = "fa-solid fa-eye-slash"
+    column_list = ("supplier_id", "supplier_name", "hidden_by", "hidden_at")
+
+
 def mount_sqladmin(app: FastAPI, engine: Engine, settings: Settings) -> Admin:
     auth = AdminAuthBackend(engine, settings)
     admin = Admin(
@@ -135,5 +159,7 @@ def mount_sqladmin(app: FastAPI, engine: Engine, settings: Settings) -> Admin:
     )
     admin.add_view(UserAdmin)
     admin.add_view(SupplierMarkAdmin)
+    admin.add_view(CustomSupplierAdmin)
+    admin.add_view(HiddenSupplierAdmin)
     admin.add_view(LlmAuditAdmin)
     return admin

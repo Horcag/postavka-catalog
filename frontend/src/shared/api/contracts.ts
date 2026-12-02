@@ -190,12 +190,74 @@ export interface LlmAuditDTO {
   createdAt: string;
 }
 
+export interface AdmissionGateDTO {
+  key: string;
+  label: string;
+  passed: boolean;
+  detail: string;
+}
+
+export interface ModelProposalDTO {
+  field: string;
+  value: string;
+  quote: string;
+  url: string;
+}
+
+export interface InspectOutcomeDTO {
+  id?: string;
+  name?: string;
+  status?: string;
+  reason?: string | null;
+  pages?: number | null;
+  catalogId?: string | null;
+  visitedUrls?: string[];
+  modelProposals?: ModelProposalDTO[];
+  gates?: AdmissionGateDTO[];
+  model?: {
+    provider?: string;
+    model?: string;
+    status?: string;
+    elapsedMs?: number;
+    prompt_tokens?: number;
+    completion_tokens?: number;
+    verifiedProposals?: number;
+    rejected?: number;
+    usedFields?: string[];
+    mode?: string;
+  };
+}
+
 export interface PromoteCandidateResponseDTO {
   candidateId: string;
-  outcome: Record<string, unknown> | null;
+  outcome: InspectOutcomeDTO | null;
   status: string;
   reason?: string | null;
   llmRemainingToday?: number | null;
+}
+
+export interface AdminSupplierCreateDTO {
+  name: string;
+  city: string;
+  description: string;
+  categories: string[];
+  regions: string[];
+  products: string[];
+  minimum: string;
+  price: string;
+  delivery: string;
+  documents: string;
+  phone: string;
+  email: string;
+  website: string;
+  sourceNote: string;
+}
+
+export interface HiddenSupplierDTO {
+  supplierId: string;
+  supplierName: string;
+  hiddenBy: string;
+  hiddenAt: string;
 }
 
 export interface ServiceStatusDTO {

@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { AlertTriangle, RotateCcw, Search, Star, StickyNote } from "lucide-react";
+import { useMemo, useState } from "react";
+import { AlertTriangle, ChevronDown, Info, RotateCcw, Search, Star, StickyNote } from "lucide-react";
 import {
   EvidenceDetails,
   filterAndSortSuppliers,
@@ -11,7 +11,7 @@ import {
 import { CompareButton, FavoriteButton, STATUS_OPTIONS } from "@/features/supplier-mark";
 import type { SupplierDTO, SupplierMarkDTO } from "@/shared/api";
 import { checkStamp, cn, compareNames, supplierCountLabel } from "@/shared/lib";
-import { Badge, Button, EmptyState } from "@/shared/ui";
+import { Badge, Button, EmptyState, Select } from "@/shared/ui";
 
 export interface CatalogPageProps {
   suppliers: SupplierDTO[];
@@ -29,6 +29,12 @@ export interface CatalogPageProps {
 
 const statusLabelMap = Object.fromEntries(STATUS_OPTIONS.map((o) => [o.value, o.label]));
 
+const SORT_OPTIONS = [
+  { value: "name", label: "По алфавиту" },
+  { value: "minimum", label: "С данными о мин. заказе" },
+  { value: "price", label: "С данными о цене" },
+];
+
 export function CatalogPage({
   suppliers,
   filter,
@@ -42,6 +48,8 @@ export function CatalogPage({
   onOpenCompare,
   onGoDiscover,
 }: CatalogPageProps) {
+  const [guideOpen, setGuideOpen] = useState(false);
+
   const categories = useMemo(
     () => [...new Set(suppliers.flatMap((s) => s.categories))].sort(compareNames),
     [suppliers],
@@ -91,11 +99,25 @@ export function CatalogPage({
     <section className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-6">
         <div>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink)] leading-none">
-            Поставщики
-          </h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink)] leading-none">
+              Поставщики
+            </h1>
+            <button
+              type="button"
+              onClick={() => setGuideOpen((prev) => !prev)}
+              aria-expanded={guideOpen}
+              className="inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--rule)] bg-[var(--paper)] px-2.5 py-1 text-xs font-medium text-[var(--soft)] hover:bg-[var(--hover)] hover:text-[var(--ink)] cursor-pointer"
+            >
+              <Info className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>Как устроен сервис</span>
+              <ChevronDown
+                className={cn("h-3.5 w-3.5 transition-transform", guideOpen && "rotate-180")}
+              />
+            </button>
+          </div>
           <p className="mt-2 text-sm text-[var(--mute)]">
-            Проверенные оптовые условия с цитатами из первоисточников и личными заметками.
+            Проверенные оптовые условия с цитатами из первоисточников, личным избранным и заметками.
           </p>
         </div>
         <div className="relative w-full sm:w-96">
@@ -111,91 +133,112 @@ export function CatalogPage({
         </div>
       </div>
 
+      {guideOpen ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-[4px] border border-[var(--rule)] bg-[var(--paper)] p-4 text-xs">
+          <div className="space-y-1">
+            <div className="font-semibold text-[var(--ink)]">1. Базовый каталог (Автосбор 6 ч)</div>
+            <p className="text-[var(--soft)] leading-relaxed">
+              9 проверенных оптовых сайтов регулярно перепроверяются по расписанию: цены, прайс-листы
+              PDF, договоры и условия доставки привязаны к ссылкам и датам.
+            </p>
+          </div>
+          <div className="space-y-1">
+            <div className="font-semibold text-[var(--ink)]">2. «Найти ещё» + Luna AI</div>
+            <p className="text-[var(--soft)] leading-relaxed">
+              Реестр ~1 000 пищевых участников выставки «Продэкспо». При проверке агент LangGraph +
+              GPT-6 Luna читает сайт, сверяет цитаты и при прохождении 5 критериев сам добавляет
+              компанию в каталог.
+            </p>
+          </div>
+          <div className="space-y-1">
+            <div className="font-semibold text-[var(--ink)]">3. Личные заметки и избранное</div>
+            <p className="text-[var(--soft)] leading-relaxed">
+              Избранное (★), список сравнения, статус работы и заметки сохраняются на сервере
+              отдельно для каждого логина — другой пользователь их не видит.
+            </p>
+          </div>
+          <div className="space-y-1">
+            <div className="font-semibold text-[var(--ink)]">4. Роли Закупщик и Админ</div>
+            <p className="text-[var(--soft)] leading-relaxed">
+              Закупщик ищет, сравнивает, ведёт заметки и запускает AI-проверки в рамках суточной
+              квоты. Админ управляет пользователями, квотами, добавляет/скрывает поставщиков и
+              видит журнал Luna AI.
+            </p>
+          </div>
+        </div>
+      ) : null}
+
       <div className="border-t-2 border-b border-[var(--ink)] border-b-[var(--rule)] py-3.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <label className="block space-y-1">
-            <span className="text-xs text-[var(--mute)]">Категория</span>
-            <select
+          <div className="space-y-1">
+            <span className="block text-xs text-[var(--mute)]">Категория</span>
+            <Select
+              variant="underline"
+              ariaLabel="Категория"
               value={filter.category}
-              onChange={(e) =>
-                onFilterChange({ ...filter, category: e.target.value, product: "" })
-              }
-              className="w-full border-b border-[var(--control-rule)] bg-transparent py-1 text-sm font-medium focus:outline-none focus:border-[var(--accent)]"
-            >
-              <option value="">Все продукты</option>
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={[
+                { value: "", label: "Все продукты" },
+                ...categories.map((cat) => ({ value: cat, label: cat })),
+              ]}
+              onChange={(val) => onFilterChange({ ...filter, category: val, product: "" })}
+            />
+          </div>
 
-          <label className="block space-y-1">
-            <span className="text-xs text-[var(--mute)]">Товар</span>
-            <select
+          <div className="space-y-1">
+            <span className="block text-xs text-[var(--mute)]">Товар</span>
+            <Select
+              variant="underline"
+              ariaLabel="Товар"
               value={filter.product}
-              onChange={(e) => onFilterChange({ ...filter, product: e.target.value })}
-              className="w-full border-b border-[var(--control-rule)] bg-transparent py-1 text-sm font-medium focus:outline-none focus:border-[var(--accent)]"
-            >
-              <option value="">Все товары</option>
-              {products.map((prod) => (
-                <option key={prod} value={prod}>
-                  {prod}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={[
+                { value: "", label: "Все товары" },
+                ...products.map((prod) => ({ value: prod, label: prod })),
+              ]}
+              onChange={(val) => onFilterChange({ ...filter, product: val })}
+            />
+          </div>
 
-          <label className="block space-y-1">
-            <span className="text-xs text-[var(--mute)]">Куда доставляют</span>
-            <select
+          <div className="space-y-1">
+            <span className="block text-xs text-[var(--mute)]">Куда доставляют</span>
+            <Select
+              variant="underline"
+              ariaLabel="Куда доставляют"
               value={filter.region}
-              onChange={(e) => onFilterChange({ ...filter, region: e.target.value })}
-              className="w-full border-b border-[var(--control-rule)] bg-transparent py-1 text-sm font-medium focus:outline-none focus:border-[var(--accent)]"
-            >
-              <option value="">Все направления</option>
-              {regions.map((reg) => (
-                <option key={reg} value={reg}>
-                  {reg}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={[
+                { value: "", label: "Все направления" },
+                ...regions.map((reg) => ({ value: reg, label: reg })),
+              ]}
+              onChange={(val) => onFilterChange({ ...filter, region: val })}
+            />
+          </div>
 
-          <label className="block space-y-1">
-            <span className="text-xs text-[var(--mute)]">Город поставщика</span>
-            <select
+          <div className="space-y-1">
+            <span className="block text-xs text-[var(--mute)]">Город поставщика</span>
+            <Select
+              variant="underline"
+              ariaLabel="Город поставщика"
               value={filter.city}
-              onChange={(e) => onFilterChange({ ...filter, city: e.target.value })}
-              className="w-full border-b border-[var(--control-rule)] bg-transparent py-1 text-sm font-medium focus:outline-none focus:border-[var(--accent)]"
-            >
-              <option value="">Все города</option>
-              {cities.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={[
+                { value: "", label: "Все города" },
+                ...cities.map((c) => ({ value: c, label: c })),
+              ]}
+              onChange={(val) => onFilterChange({ ...filter, city: val })}
+            />
+          </div>
 
-          <label className="block space-y-1 lg:border-l lg:border-[var(--rule)] lg:pl-4">
-            <span className="text-xs text-[var(--mute)]">Сортировка</span>
-            <select
+          <div className="space-y-1 lg:border-l lg:border-[var(--rule)] lg:pl-4">
+            <span className="block text-xs text-[var(--mute)]">Сортировка</span>
+            <Select
+              variant="underline"
+              ariaLabel="Сортировка"
+              searchable={false}
               value={filter.order}
-              onChange={(e) =>
-                onFilterChange({
-                  ...filter,
-                  order: e.target.value as CatalogFilter["order"],
-                })
+              options={SORT_OPTIONS}
+              onChange={(val) =>
+                onFilterChange({ ...filter, order: val as CatalogFilter["order"] })
               }
-              className="w-full border-b border-[var(--control-rule)] bg-transparent py-1 text-sm font-medium focus:outline-none focus:border-[var(--accent)]"
-            >
-              <option value="name">По алфавиту</option>
-              <option value="minimum">С данными о мин. заказе</option>
-              <option value="price">С данными о цене</option>
-            </select>
-          </label>
+            />
+          </div>
         </div>
       </div>
 
@@ -321,6 +364,13 @@ export function CatalogPage({
                         {checked ? ` · сверка ${checked}` : ""}
                       </div>
                       <div className="mt-1.5 flex flex-wrap gap-1">
+                        {supplier.acquisition === "discovery" ? (
+                          <Badge tone="accent">Продэкспо + Luna AI</Badge>
+                        ) : supplier.acquisition === "manual" ? (
+                          <Badge tone="success">Добавлен админом</Badge>
+                        ) : (
+                          <Badge tone="neutral">Автосбор 6 ч</Badge>
+                        )}
                         {mark?.statusTag ? (
                           <Badge tone={mark.statusTag === "rejected" ? "warning" : "success"}>
                             {statusLabelMap[mark.statusTag] ?? mark.statusTag}
@@ -331,9 +381,6 @@ export function CatalogPage({
                             <StickyNote className="h-3 w-3" />
                             Заметка
                           </Badge>
-                        ) : null}
-                        {supplier.acquisition === "discovery" ? (
-                          <Badge tone="accent">Продэкспо + AI</Badge>
                         ) : null}
                         {supplier.sourceStatus === "stale" ? (
                           <Badge tone="warning">

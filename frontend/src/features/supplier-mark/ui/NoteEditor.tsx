@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Save } from "lucide-react";
 import type { SupplierMarkDTO, SupplierStatusTag } from "@/shared/api";
-import { Button } from "@/shared/ui";
+import { Button, Select } from "@/shared/ui";
 
 export const STATUS_OPTIONS: { value: SupplierStatusTag; label: string }[] = [
   { value: "", label: "Без статуса" },
@@ -45,18 +45,14 @@ export function NoteEditor({ supplierId, supplierName, mark, onSave }: NoteEdito
     <section className="space-y-3 rounded-[4px] border border-[var(--rule)] bg-[var(--canvas)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-[var(--ink)]">Моя заметка и статус</h3>
-        <select
-          aria-label={`Статус поставщика ${supplierName}`}
+        <Select
+          ariaLabel={`Статус поставщика ${supplierName}`}
           value={statusTag}
-          onChange={(e) => setStatusTag(e.target.value as SupplierStatusTag)}
-          className="rounded-[3px] border border-[var(--control-rule)] bg-[var(--paper)] px-2.5 py-1 text-xs font-medium"
-        >
-          {STATUS_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
+          options={STATUS_OPTIONS}
+          onChange={(val) => setStatusTag(val as SupplierStatusTag)}
+          searchable={false}
+          className="w-48"
+        />
       </div>
       <textarea
         rows={3}

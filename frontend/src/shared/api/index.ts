@@ -1,8 +1,10 @@
 export { ApiError, apiRequest, resolveApiUrl, resolveAppUrl } from "./client";
 export type {
+  AdminSupplierCreateDTO,
   AdminUserCreateDTO,
   AdminUserDTO,
   AdminUserUpdateDTO,
+  AdmissionGateDTO,
   AuthMeResponseDTO,
   CatalogResponseDTO,
   DiscoveryCandidateDTO,
@@ -10,8 +12,11 @@ export type {
   DocumentLink,
   EvidenceItem,
   FieldWarning,
+  HiddenSupplierDTO,
+  InspectOutcomeDTO,
   LlmAuditDTO,
   MarksResponseDTO,
+  ModelProposalDTO,
   PromoteCandidateResponseDTO,
   ReputationLink,
   ServiceStatusDTO,
