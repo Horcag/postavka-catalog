@@ -12,14 +12,22 @@
       "russianRows": 1437,
       "eligibleCount": 998,
       "limit": 36,
-      "offset": 72,
+      "offset": 108,
+      "cardsAttempted": 36,
       "cardsChecked": 36,
       "knownSitesExcluded": 0,
       "excludedKnownSites": {},
       "count": 998,
-      "profileCount": 108
+      "profileCount": 144
     }
   ],
+  "quality": {
+    "status": "complete",
+    "profilesAttempted": 36,
+    "profilesVerified": 36,
+    "profilesFailed": 0,
+    "profilesDeferred": 0
+  },
   "candidates": [
     {
       "id": "prodexpo-380671",
@@ -45,6 +53,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Свежие овощи, салаты, фрукты, ягоды, зелень"
       ],
@@ -81,6 +91,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Фета",
         "Сыры"
@@ -118,6 +130,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Пироги, пирожки, сырники, блинчики, тесто",
         "Замороженные кондитерские и хлебобулочные изделия"
@@ -163,6 +177,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Гречка",
         "Рис",
@@ -214,6 +230,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Колбасы, ветчины",
         "Мясные деликатесы"
@@ -252,6 +270,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вяленая, сушеная рыба и морепродукты",
         "Морепродукты",
@@ -292,6 +312,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Арахис",
         "Орехи, семечки, сухофрукты"
@@ -330,6 +352,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Зефир, пастила, суфле, мармелад",
         "Орехи, семечки, сухофрукты"
@@ -370,6 +394,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Соки, нектары, смузи",
         "Грибы и ягоды"
@@ -408,6 +434,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Свежие овощи, салаты, фрукты, ягоды, зелень"
       ],
@@ -445,6 +473,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры",
         "Молоко цельное, пастеризованное",
@@ -485,6 +515,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Замороженные кондитерские и хлебобулочные изделия"
       ],
@@ -519,6 +551,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Макароны и макаронные изделия"
       ],
@@ -555,6 +589,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Колбасы, ветчины",
         "Мясные субпродукты",
@@ -595,6 +631,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Консервы рыбные",
         "Овощные смеси"
@@ -633,6 +671,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -667,6 +707,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вафли, печенье, пряники, крекеры"
       ],
@@ -701,6 +743,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Лимонады"
       ],
@@ -739,6 +783,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Свежие овощи, салаты, фрукты, ягоды, зелень",
         "Соки, нектары, смузи",
@@ -781,6 +827,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры"
       ],
@@ -821,6 +869,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сушки, сухари, баранки, соломка, хлебцы",
         "Орехи, семечки, сухофрукты",
@@ -867,6 +917,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Мукомольная продукция"
       ],
@@ -903,6 +955,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Колбасы, ветчины",
         "Мясные деликатесы",
@@ -942,6 +996,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Консервы рыбные",
         "Морепродукты"
@@ -978,6 +1034,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -1014,6 +1072,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Шоколад и шоколадные изделия, батончики",
         "Зефир, пастила, суфле, мармелад",
@@ -1054,6 +1114,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Газированные напитки",
         "Минеральная и лечебная вода",
@@ -1093,6 +1155,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Свежие овощи, салаты, фрукты, ягоды, зелень",
         "Замороженные фрукты, овощи, грибы, ягоды"
@@ -1129,6 +1193,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры"
       ],
@@ -1163,6 +1229,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Замороженные кондитерские и хлебобулочные изделия"
       ],
@@ -1205,6 +1273,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Зерно и зернопродукты",
         "Крупы",
@@ -1259,6 +1329,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Колбасы, ветчины",
         "Мясные деликатесы",
@@ -1301,6 +1373,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Икра рыб"
       ],
@@ -1335,6 +1409,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -1369,6 +1445,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Кондитерские изделия"
       ],
@@ -1403,6 +1481,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Питьевая вода"
       ],
@@ -1438,6 +1518,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Овощные смеси",
         "Замороженные фрукты, овощи, грибы, ягоды"
@@ -1474,6 +1556,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры"
       ],
@@ -1509,6 +1593,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Кондитерские изделия, хлебопекарная продукция",
         "Замороженные кондитерские и хлебобулочные изделия"
@@ -1546,6 +1632,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Крупы",
         "Мукомольная продукция"
@@ -1583,6 +1671,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Колбасы, ветчины",
         "Мясные деликатесы"
@@ -1620,6 +1710,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вяленая, сушеная рыба и морепродукты",
         "Рыбные снеки"
@@ -1658,6 +1750,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты",
         "Растительные масла"
@@ -1698,6 +1792,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Кондитерские изделия",
         "Вафли, печенье, пряники, крекеры",
@@ -1736,6 +1832,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Питьевая вода"
       ],
@@ -1775,6 +1873,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Клубника",
         "Малина",
@@ -1817,6 +1917,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры"
       ],
@@ -1855,6 +1957,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Арахис",
         "Сушки, сухари, баранки, соломка, хлебцы",
@@ -1897,6 +2001,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Зерно и зернопродукты",
         "Крупы",
@@ -1935,6 +2041,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Мясные деликатесы"
       ],
@@ -1973,6 +2081,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Соленая рыба",
         "Копченая рыба",
@@ -2015,6 +2125,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -2049,6 +2161,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Кондитерские изделия"
       ],
@@ -2085,6 +2199,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Зерновой кофе",
         "Растворимый кофе",
@@ -2125,6 +2241,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Дикоросы",
         "Чайные напитки"
@@ -2171,6 +2289,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры",
         "Колбасы, ветчины",
@@ -2221,6 +2341,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Замороженные кондитерские и хлебобулочные изделия"
       ],
@@ -2259,6 +2381,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Рис",
         "Хлопья, мюсли, каши быстрого приготовления, сухие завтраки",
@@ -2300,6 +2424,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Мясные субпродукты",
         "Мясо свежее, охлажденное"
@@ -2337,6 +2463,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Рыба замороженная",
         "Замороженные полуфабрикаты из рыбы и морепродуктов"
@@ -2376,6 +2504,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты",
         "Байховый (листовой) чай",
@@ -2416,6 +2546,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Кондитерские изделия"
       ],
@@ -2451,6 +2583,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Соки, нектары, смузи",
         "Морсы, кисели, компоты"
@@ -2489,6 +2623,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Дикоросы",
         "Чайные напитки"
@@ -2527,6 +2663,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Йогурты, творожки, молочные коктейли"
       ],
@@ -2561,6 +2699,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Пироги, пирожки, сырники, блинчики, тесто"
       ],
@@ -2595,6 +2735,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Растительные масла"
       ],
@@ -2631,6 +2773,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Мясные деликатесы",
         "Рыбные снеки"
@@ -2670,6 +2814,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вяленая, сушеная рыба и морепродукты",
         "Морепродукты"
@@ -2706,6 +2852,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -2741,6 +2889,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Зефир, пастила, суфле, мармелад",
         "Карамель, ирис, леденцы"
@@ -2777,6 +2927,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Чайные напитки"
       ],
@@ -2832,6 +2984,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Дикоросы"
       ],
@@ -2901,6 +3055,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры",
         "Кефир, ряженка, кисломолочная продукция",
@@ -2960,6 +3116,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сушки, сухари, баранки, соломка, хлебцы"
       ],
@@ -3020,6 +3178,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Макароны и макаронные изделия",
         "Мукомольная продукция",
@@ -3088,6 +3248,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Консервы мясные"
       ],
@@ -3144,6 +3306,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Консервы рыбные",
         "Вяленая, сушеная рыба и морепродукты",
@@ -3202,6 +3366,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -3261,6 +3427,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Кондитерские изделия",
         "Орехи, семечки, сухофрукты",
@@ -3323,6 +3491,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Газированные напитки",
         "Лимонады"
@@ -3379,6 +3549,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Замороженные фрукты, овощи, грибы, ягоды"
       ],
@@ -3430,6 +3602,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры",
         "Пироги, пирожки, сырники, блинчики, тесто"
@@ -3492,6 +3666,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Пироги, пирожки, сырники, блинчики, тесто",
         "Замороженные кондитерские и хлебобулочные изделия"
@@ -3559,6 +3735,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Моцарелла",
         "Мукомольная продукция",
@@ -3619,6 +3797,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Мясные деликатесы",
         "Орехи, семечки, сухофрукты"
@@ -3677,6 +3857,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Икра рыб",
         "Копченая рыба"
@@ -3741,6 +3923,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -3797,6 +3981,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вафли, печенье, пряники, крекеры",
         "Сушки, сухари, баранки, соломка, хлебцы"
@@ -3859,6 +4045,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Лимонады",
         "Икра рыб",
@@ -3925,6 +4113,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Свежие овощи, салаты, фрукты, ягоды, зелень",
         "Орехи, семечки, сухофрукты",
@@ -3987,6 +4177,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Сыры"
       ],
@@ -4032,6 +4224,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Замороженные кондитерские и хлебобулочные изделия",
         "Замороженные полуфабрикаты из мяса"
@@ -4092,6 +4286,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Зерно и зернопродукты"
       ],
@@ -4149,6 +4345,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Колбасы, ветчины",
         "Мясные деликатесы",
@@ -4189,6 +4387,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вяленая, сушеная рыба и морепродукты"
       ],
@@ -4241,6 +4441,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -4296,6 +4498,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вафли, печенье, пряники, крекеры",
         "Зефир, пастила, суфле, мармелад",
@@ -4361,6 +4565,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Соки, нектары, смузи",
         "Морсы, кисели, компоты"
@@ -4404,6 +4610,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Замороженные фрукты, овощи, грибы, ягоды"
       ],
@@ -4457,6 +4665,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Йогурты, творожки, молочные коктейли",
         "Кефир, ряженка, кисломолочная продукция",
@@ -4511,6 +4721,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Пироги, пирожки, сырники, блинчики, тесто"
       ],
@@ -4569,6 +4781,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Хлопья, мюсли, каши быстрого приготовления, сухие завтраки",
         "Вафли, печенье, пряники, крекеры",
@@ -4635,6 +4849,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Консервы мясные",
         "Мясные деликатесы",
@@ -4691,6 +4907,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вяленая, сушеная рыба и морепродукты",
         "Рыбные снеки",
@@ -4755,6 +4973,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -4806,6 +5026,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Вафли, печенье, пряники, крекеры"
       ],
@@ -4865,6 +5087,8 @@
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileStatus": "verified",
+      "profileLastAttemptedAt": "2026-12-02",
       "products": [
         "Чайные напитки"
       ],
@@ -4888,20 +5112,40 @@
         "Орехи, семечки, сухофрукты",
         "Замороженные фрукты, овощи, грибы, ягоды"
       ],
-      "city": null,
+      "city": "Хабаровск",
       "regions": [],
-      "website": null,
+      "website": "https://sublimini.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "благодаря",
+        "веществ",
+        "вкуса",
+        "длительному",
+        "легкости",
+        "невероятно",
+        "питательных",
+        "продукт",
+        "своей",
+        "сохранению",
+        "сроку",
+        "сублимированные",
+        "универсальный",
+        "фрукты",
+        "хранения",
+        "ягоды",
+        "яркого"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378641",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Свежие овощи, салаты, фрукты, ягоды, зелень",
         "Орехи, семечки, сухофрукты",
@@ -4916,7 +5160,7 @@
           "Орехи, семечки, сухофрукты"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378641"
+      "url": "https://sublimini.ru"
     },
     {
       "id": "prodexpo-378845",
@@ -4929,31 +5173,59 @@
         "Йогурты, творожки, молочные коктейли",
         "Сыры"
       ],
-      "city": null,
+      "city": "Юшково",
       "regions": [],
-      "website": null,
-      "originRegion": null,
-      "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "website": "http://www.kesidis.com",
+      "originRegion": "Смоленская область",
+      "productMentions": [
+        "Фета"
+      ],
+      "descriptionTerms": [
+        "бакалейной",
+        "греческих",
+        "греческой",
+        "группы",
+        "густых",
+        "йогуртов",
+        "кремов",
+        "лимонной",
+        "манури",
+        "молочной",
+        "области",
+        "приправы",
+        "продукции",
+        "производитель",
+        "смоленской",
+        "соус",
+        "сыров",
+        "традиционной",
+        "уксусов",
+        "фета",
+        "халлуми"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378845",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
+        "Фета",
         "Йогурты, творожки, молочные коктейли",
         "Сыры"
       ],
       "productsByCategory": {
         "Молочная продукция": [
+          "Фета",
           "Йогурты, творожки, молочные коктейли",
           "Сыры"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378845"
+      "url": "http://www.kesidis.com"
     },
     {
       "id": "prodexpo-377840",
@@ -4969,18 +5241,40 @@
       ],
       "city": null,
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "http://www.alidanfood.ru",
+      "originRegion": "Воронежская область",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "блинов",
+        "вареников",
+        "высокой",
+        "готовности",
+        "долмы",
+        "жареных",
+        "котлет",
+        "крылышек",
+        "пельменей",
+        "питания",
+        "приглашаем",
+        "продуктов",
+        "продукции",
+        "производитель",
+        "сотрудничеству",
+        "степени",
+        "стрипсов",
+        "сырников",
+        "также"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377840",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Пироги, пирожки, сырники, блинчики, тесто",
         "Замороженные полуфабрикаты из мяса"
@@ -4993,7 +5287,7 @@
           "Замороженные полуфабрикаты из мяса"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377840"
+      "url": "http://www.alidanfood.ru"
     },
     {
       "id": "prodexpo-378897",
@@ -5006,20 +5300,42 @@
         "Крупы",
         "Макароны и макаронные изделия"
       ],
-      "city": null,
+      "city": "Орёл",
       "regions": [],
       "website": null,
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "ассортимент",
+        "востребованный",
+        "выгодно",
+        "выпускается",
+        "изделия",
+        "которыми",
+        "крупы",
+        "макаронные",
+        "наиболее",
+        "песок",
+        "под",
+        "покупателями",
+        "поставщик",
+        "продукции",
+        "производитель",
+        "сахар",
+        "собственных",
+        "старых",
+        "щедро"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378897",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Крупы",
         "Макароны и макаронные изделия"
@@ -5042,20 +5358,52 @@
       "rubrics": [
         "Консервы мясные"
       ],
-      "city": null,
+      "city": "Москва",
       "regions": [],
-      "website": null,
+      "website": "http://www.blukoshko.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "аналогов",
+        "бабушкино",
+        "более",
+        "возраста",
+        "высококачественной",
+        "готовые",
+        "детей",
+        "детское",
+        "для",
+        "другое",
+        "имеющей",
+        "кормящих",
+        "лукошко",
+        "мам",
+        "многое",
+        "наименований",
+        "обеды",
+        "питание",
+        "продукции",
+        "раннего",
+        "российском",
+        "рынке",
+        "соки",
+        "также",
+        "том",
+        "фрикадельки",
+        "чаи",
+        "числе",
+        "это"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378922",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Консервы мясные"
       ],
@@ -5064,7 +5412,7 @@
           "Консервы мясные"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378922"
+      "url": "http://www.blukoshko.ru"
     },
     {
       "id": "prodexpo-378660",
@@ -5078,20 +5426,43 @@
         "Рыба живая и охлажденная",
         "Рыба замороженная"
       ],
-      "city": null,
+      "city": "Астрахань",
       "regions": [],
       "website": null,
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "бастурму",
+        "бизнеса",
+        "всего",
+        "делает",
+        "единственные",
+        "икры",
+        "карамельку",
+        "качетвенный",
+        "компании",
+        "кто",
+        "людям",
+        "нашей",
+        "политика",
+        "предлагаем",
+        "прежде",
+        "продукт",
+        "рыбную",
+        "рыбы",
+        "чипсы",
+        "экологичность"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378660",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Рыбные снеки",
         "Рыба живая и охлажденная",
@@ -5121,18 +5492,24 @@
       ],
       "city": null,
       "regions": [],
-      "website": null,
+      "website": "http://5dsnack.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "продукции",
+        "производство",
+        "снековой"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377806",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Орехи, семечки, сухофрукты",
         "Орехи, семечки",
@@ -5147,7 +5524,7 @@
           "Бакалея"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377806"
+      "url": "http://5dsnack.ru"
     },
     {
       "id": "prodexpo-379199",
@@ -5161,20 +5538,47 @@
         "Шоколад и шоколадные изделия, батончики",
         "Растительные масла"
       ],
-      "city": null,
+      "city": "Пермь",
       "regions": [],
-      "website": null,
+      "website": "https://maslolad.uds.app",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "horeca",
+        "без",
+        "готовые",
+        "для",
+        "жмыхи",
+        "масла",
+        "мука",
+        "натуральные",
+        "отжим",
+        "пасты",
+        "премиум",
+        "продукты",
+        "ретейла",
+        "решения",
+        "сахара",
+        "сыродавленые",
+        "сырье",
+        "упаковка",
+        "урала",
+        "урбечи",
+        "фермерское",
+        "холодный",
+        "шоколад",
+        "экологичная"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379199",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Шоколад и шоколадные изделия, батончики",
         "Растительные масла"
@@ -5187,7 +5591,7 @@
           "Растительные масла"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379199"
+      "url": "https://maslolad.uds.app"
     },
     {
       "id": "prodexpo-379786",
@@ -5200,20 +5604,45 @@
         "Минеральная и лечебная вода",
         "Питьевая вода"
       ],
-      "city": null,
+      "city": "Санкт-Петербург",
       "regions": [],
-      "website": null,
+      "website": "http://rodnikmineral.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "без",
+        "более",
+        "брендов",
+        "вод",
+        "дистрибьюторов",
+        "заменителей",
+        "импорта",
+        "италии",
+        "крупнейших",
+        "лет",
+        "минеральных",
+        "один",
+        "подделок",
+        "портфеле",
+        "поставки",
+        "премиальных",
+        "прямые",
+        "россии",
+        "рынке",
+        "сербии",
+        "серого",
+        "чехии"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379786",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Минеральная и лечебная вода",
         "Питьевая вода"
@@ -5224,7 +5653,7 @@
           "Питьевая вода"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379786"
+      "url": "http://rodnikmineral.ru"
     },
     {
       "id": "prodexpo-378612",
@@ -5238,20 +5667,48 @@
         "Дикоросы",
         "Орехи, семечки, сухофрукты"
       ],
-      "city": null,
+      "city": "Горно-Алтайск",
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "https://vk.com/kedarr",
+      "originRegion": "Республика Алтай",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "kedar",
+        "алтая",
+        "будем",
+        "вам",
+        "вас",
+        "всему",
+        "горного",
+        "кедровый",
+        "компания",
+        "масло",
+        "миру",
+        "натуральные",
+        "оптом",
+        "орех",
+        "пихтовое",
+        "приветствует",
+        "продукты",
+        "продукция",
+        "рады",
+        "региона",
+        "самого",
+        "свежие",
+        "сертифицирована",
+        "только",
+        "чистого"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378612",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Дикоросы",
         "Орехи, семечки, сухофрукты"
@@ -5264,7 +5721,7 @@
           "Орехи, семечки, сухофрукты"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378612"
+      "url": "https://vk.com/kedarr"
     },
     {
       "id": "prodexpo-378768",
@@ -5279,20 +5736,32 @@
         "Кефир, ряженка, кисломолочная продукция",
         "Сливочное масло"
       ],
-      "city": null,
+      "city": "Киров",
       "regions": [],
-      "website": null,
+      "website": "http://вятушка.рф",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "молока",
+        "молочных",
+        "натуральных",
+        "обезжиренного",
+        "продуктов",
+        "производство",
+        "собственных",
+        "сухого",
+        "ферм"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378768",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Йогурты, творожки, молочные коктейли",
         "Сыры",
@@ -5307,7 +5776,7 @@
           "Сливочное масло"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378768"
+      "url": "http://вятушка.рф"
     },
     {
       "id": "prodexpo-377803",
@@ -5324,20 +5793,40 @@
         "Замороженные полуфабрикаты из птицы",
         "Замороженные полуфабрикаты из рыбы и морепродуктов"
       ],
-      "city": null,
+      "city": "Нижний Новгород",
       "regions": [],
-      "website": null,
+      "website": "https://lednik.autos",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "бренд",
+        "европейское",
+        "качество",
+        "классе",
+        "компонентов",
+        "легкий",
+        "новый",
+        "производство",
+        "россии",
+        "российское",
+        "рынке",
+        "самый",
+        "сборка",
+        "своем",
+        "фургон",
+        "фургонов",
+        "эвтектических"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377803",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Замороженные кондитерские и хлебобулочные изделия",
         "Замороженные полуфабрикаты из мяса",
@@ -5356,7 +5845,7 @@
           "Замороженные полуфабрикаты из рыбы и морепродуктов"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377803"
+      "url": "https://lednik.autos"
     },
     {
       "id": "prodexpo-378831",
@@ -5373,20 +5862,31 @@
         "Консервы мясные",
         "Консервы рыбные"
       ],
-      "city": null,
+      "city": "Воронеж",
       "regions": [],
-      "website": null,
+      "website": "http://kulfud.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "бакалейной",
+        "группы",
+        "консервирование",
+        "мяса",
+        "переработка",
+        "продуктов",
+        "производство",
+        "упаковка"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378831",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Хлопья, мюсли, каши быстрого приготовления, сухие завтраки",
         "Крупы",
@@ -5405,7 +5905,7 @@
           "Консервы рыбные"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378831"
+      "url": "http://kulfud.ru"
     },
     {
       "id": "prodexpo-378895",
@@ -5417,20 +5917,41 @@
       "rubrics": [
         "Мясные деликатесы"
       ],
-      "city": null,
+      "city": "Москва",
       "regions": [],
-      "website": null,
+      "website": "http://www.delikatess-dich.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "бобра",
+        "глухаря",
+        "деликатес",
+        "диких",
+        "дичь",
+        "животных",
+        "изюбря",
+        "кабана",
+        "колбасной",
+        "куропатки",
+        "лося",
+        "марала",
+        "медведя",
+        "мяса",
+        "мясной",
+        "оленя",
+        "продукции",
+        "производитель"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378895",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Мясные деликатесы"
       ],
@@ -5439,7 +5960,7 @@
           "Мясные деликатесы"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378895"
+      "url": "http://www.delikatess-dich.ru"
     },
     {
       "id": "prodexpo-378653",
@@ -5451,20 +5972,46 @@
       "rubrics": [
         "Консервы рыбные"
       ],
-      "city": null,
+      "city": "Калининград",
       "regions": [],
-      "website": null,
+      "website": "https://peli-can.com",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "банок",
+        "более",
+        "вашего",
+        "вкусный",
+        "для",
+        "достаточно",
+        "ежедневного",
+        "качественный",
+        "лет",
+        "млн",
+        "накормить",
+        "население",
+        "продали",
+        "продукт",
+        "продукции",
+        "работаем",
+        "раз",
+        "рациона",
+        "россии",
+        "становился",
+        "того",
+        "частью",
+        "чтобы"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378653",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Консервы рыбные"
       ],
@@ -5473,7 +6020,7 @@
           "Консервы рыбные"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378653"
+      "url": "https://peli-can.com"
     },
     {
       "id": "prodexpo-377611",
@@ -5485,29 +6032,57 @@
       "rubrics": [
         "Орехи, семечки, сухофрукты"
       ],
-      "city": null,
+      "city": "Дьяченково",
       "regions": [],
-      "website": null,
-      "originRegion": null,
-      "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "website": "http://www.agrosputnik.ru",
+      "originRegion": "Воронежская область",
+      "productMentions": [
+        "Арахис"
+      ],
+      "descriptionTerms": [
+        "агро",
+        "арахис",
+        "богучарские",
+        "бренд",
+        "вкус",
+        "выпускает",
+        "каждой",
+        "козинаки",
+        "компания",
+        "лидер",
+        "пачке",
+        "продукции",
+        "российского",
+        "рынка",
+        "сегодня",
+        "семечки",
+        "снековой",
+        "спутник",
+        "традиций",
+        "флагманский",
+        "халву"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377611",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
+        "Арахис",
         "Орехи, семечки, сухофрукты"
       ],
       "productsByCategory": {
         "Орехи и сухофрукты": [
+          "Арахис",
           "Орехи, семечки, сухофрукты"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377611"
+      "url": "http://www.agrosputnik.ru"
     },
     {
       "id": "prodexpo-379102",
@@ -5520,20 +6095,22 @@
         "Шоколад и шоколадные изделия, батончики",
         "Зефир, пастила, суфле, мармелад"
       ],
-      "city": null,
+      "city": "Владикавказ",
       "regions": [],
       "website": null,
       "originRegion": null,
       "productMentions": [],
       "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379102",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Шоколад и шоколадные изделия, батончики",
         "Зефир, пастила, суфле, мармелад"
@@ -5556,20 +6133,41 @@
       "rubrics": [
         "Чайные напитки"
       ],
-      "city": null,
+      "city": "Курган",
       "regions": [],
-      "website": null,
+      "website": "https://gift-siberia.com",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "дары",
+        "напитков",
+        "натуральное",
+        "ооо",
+        "основе",
+        "поставки",
+        "производитель",
+        "российский",
+        "сибири",
+        "современные",
+        "сырье",
+        "форматы",
+        "формулы",
+        "функциональные",
+        "чаги",
+        "чайных",
+        "экспорт",
+        "экстрактов"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379728",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Чайные напитки"
       ],
@@ -5578,7 +6176,7 @@
           "Чайные напитки"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379728"
+      "url": "https://gift-siberia.com"
     },
     {
       "id": "prodexpo-378458",
@@ -5592,20 +6190,42 @@
         "Свежие овощи, салаты, фрукты, ягоды, зелень",
         "Соки, нектары, смузи"
       ],
-      "city": null,
+      "city": "Москва",
       "regions": [],
-      "website": null,
+      "website": "http://www.t.me/progranatburger",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "без",
+        "вся",
+        "гранатовая",
+        "гранатовой",
+        "гранатовый",
+        "добавок",
+        "косточки",
+        "масло",
+        "приготовления",
+        "програнат",
+        "продукция",
+        "сахара",
+        "свежевыжатый",
+        "сладости",
+        "собственного",
+        "сок",
+        "соус",
+        "цветы",
+        "чай"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378458",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Свежие овощи, салаты, фрукты, ягоды, зелень",
         "Соки, нектары, смузи"
@@ -5618,7 +6238,7 @@
           "Соки, нектары, смузи"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378458"
+      "url": "http://www.t.me/progranatburger"
     },
     {
       "id": "prodexpo-378762",
@@ -5630,20 +6250,45 @@
       "rubrics": [
         "Сыры"
       ],
-      "city": null,
+      "city": "Смоленск",
       "regions": [],
-      "website": null,
+      "website": "http://alianspak.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "iml",
+        "более",
+        "видов",
+        "включая",
+        "для",
+        "емкостью",
+        "заметность",
+        "пакеты",
+        "партнер",
+        "пластиковой",
+        "повышающие",
+        "полке",
+        "применения",
+        "продукта",
+        "различных",
+        "решения",
+        "сфер",
+        "сфере",
+        "тары",
+        "упаковки",
+        "экспертный",
+        "этикеткой"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378762",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Сыры"
       ],
@@ -5652,7 +6297,7 @@
           "Сыры"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378762"
+      "url": "http://alianspak.ru"
     },
     {
       "id": "prodexpo-377618",
@@ -5664,20 +6309,57 @@
       "rubrics": [
         "Сушки, сухари, баранки, соломка, хлебцы"
       ],
-      "city": null,
+      "city": "Санкт-Петербург",
       "regions": [],
-      "website": null,
+      "website": "http://www.lorenz-snackworld.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "crunchips",
+        "cut",
+        "lorenz",
+        "naturals",
+        "pomsticks",
+        "saltletts",
+        "безопасности",
+        "высококачественных",
+        "деревенские",
+        "европейский",
+        "ингредиентов",
+        "картофельную",
+        "картофельные",
+        "компания",
+        "крендельки",
+        "локальным",
+        "нашим",
+        "палочки",
+        "питания",
+        "потребителям",
+        "предлагаем",
+        "продуктов",
+        "произведенные",
+        "производитель",
+        "производством",
+        "россии",
+        "российскими",
+        "снеков",
+        "соленые",
+        "соленых",
+        "соломку",
+        "соответствии",
+        "стандартами",
+        "чипсы"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377618",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Сушки, сухари, баранки, соломка, хлебцы"
       ],
@@ -5686,7 +6368,7 @@
           "Сушки, сухари, баранки, соломка, хлебцы"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377618"
+      "url": "http://www.lorenz-snackworld.ru"
     },
     {
       "id": "prodexpo-378827",
@@ -5699,20 +6381,39 @@
         "Крупы",
         "Растительные масла"
       ],
-      "city": null,
+      "city": "Краснодар",
       "regions": [],
-      "website": null,
+      "website": "https://trustkrd.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "бакалейной",
+        "весовой",
+        "группы",
+        "компания",
+        "масла",
+        "ооо",
+        "подсолнечного",
+        "продажа",
+        "продукции",
+        "производитель",
+        "производственная",
+        "товаров",
+        "торгово",
+        "траст",
+        "фасованной",
+        "экспортер"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378827",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Крупы",
         "Растительные масла"
@@ -5723,7 +6424,7 @@
           "Растительные масла"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378827"
+      "url": "https://trustkrd.ru"
     },
     {
       "id": "prodexpo-378868",
@@ -5738,18 +6439,37 @@
       ],
       "city": null,
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "https://carnezzo.ru",
+      "originRegion": "Краснодарский край",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "белой",
+        "групп",
+        "деликатесов",
+        "колбас",
+        "крафт",
+        "крупнокусковых",
+        "мясных",
+        "натуральной",
+        "ооо",
+        "паштетов",
+        "плесени",
+        "производитель",
+        "производстве",
+        "специализируется",
+        "сыровяленых",
+        "фудс"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378868",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Дичь, птица",
         "Мясные деликатесы"
@@ -5760,7 +6480,7 @@
           "Мясные деликатесы"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378868"
+      "url": "https://carnezzo.ru"
     },
     {
       "id": "prodexpo-378647",
@@ -5773,20 +6493,33 @@
         "Вяленая, сушеная рыба и морепродукты",
         "Рыбные снеки"
       ],
-      "city": null,
+      "city": "Астрахань",
       "regions": [],
       "website": null,
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "звездное",
+        "марки",
+        "море",
+        "морепродуктов",
+        "производство",
+        "реализация",
+        "рыбы",
+        "снеков",
+        "собственной",
+        "торговой"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378647",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Вяленая, сушеная рыба и морепродукты",
         "Рыбные снеки"
@@ -5811,20 +6544,43 @@
         "Орехи, семечки, сухофрукты",
         "Растительные масла"
       ],
-      "city": null,
+      "city": "Санкт-Петербург",
       "regions": [],
-      "website": null,
+      "website": "http://www.oildeluxe.com",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "альтернатив",
+        "добавок",
+        "импорт",
+        "ингредиентов",
+        "какао",
+        "кислот",
+        "кокосовых",
+        "консервантов",
+        "масел",
+        "масла",
+        "москве",
+        "петербурге",
+        "пищевых",
+        "продуктов",
+        "прямой",
+        "санкт",
+        "склады",
+        "стабилизаторов",
+        "тропических",
+        "фракций"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377201",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Орехи, семечки, сухофрукты",
         "Растительные масла"
@@ -5837,7 +6593,7 @@
           "Растительные масла"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377201"
+      "url": "http://www.oildeluxe.com"
     },
     {
       "id": "prodexpo-378933",
@@ -5853,20 +6609,50 @@
         "Зефир, пастила, суфле, мармелад",
         "Карамель, ирис, леденцы"
       ],
-      "city": null,
+      "city": "Мытищи",
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "http://www.group-atv.ru",
+      "originRegion": "Московская область",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "sku",
+        "ассортименте",
+        "атв",
+        "более",
+        "ведущих",
+        "видов",
+        "вкусов",
+        "групп",
+        "дистрибьютор",
+        "других",
+        "европейских",
+        "изделий",
+        "импортер",
+        "ирана",
+        "казахстана",
+        "кондитерских",
+        "конфеты",
+        "мармелад",
+        "многообразии",
+        "мучная",
+        "продукция",
+        "производителей",
+        "стран",
+        "турции",
+        "узбекистана",
+        "форм",
+        "шоколад"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378933",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Кондитерские изделия",
         "Вафли, печенье, пряники, крекеры",
@@ -5883,7 +6669,7 @@
           "Карамель, ирис, леденцы"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378933"
+      "url": "http://www.group-atv.ru"
     },
     {
       "id": "prodexpo-379711",
@@ -5895,20 +6681,44 @@
       "rubrics": [
         "Лимонады"
       ],
-      "city": null,
+      "city": "Домодедово",
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "http://vastenergy.ru",
+      "originRegion": "Московская область",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "vast",
+        "активные",
+        "бренд",
+        "вдохновляющий",
+        "вкус",
+        "возможностей",
+        "вокруг",
+        "впечатления",
+        "действия",
+        "которые",
+        "мир",
+        "напитки",
+        "настроение",
+        "новые",
+        "открыть",
+        "перезагрузить",
+        "помогают",
+        "создаем",
+        "чипсы",
+        "энергию",
+        "это"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379711",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Лимонады"
       ],
@@ -5917,7 +6727,7 @@
           "Лимонады"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379711"
+      "url": "http://vastenergy.ru"
     },
     {
       "id": "prodexpo-378445",
@@ -5932,20 +6742,33 @@
         "Замороженные фрукты, овощи, грибы, ягоды",
         "Грибы и ягоды"
       ],
-      "city": null,
+      "city": "Москва",
       "regions": [],
-      "website": null,
+      "website": "https://www.mokhovik.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "всей",
+        "грибами",
+        "замороженными",
+        "импорт",
+        "овощами",
+        "оптовая",
+        "россии",
+        "торговля",
+        "фруктами",
+        "ягодами"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378445",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Грибы",
         "Дикоросы",
@@ -5960,7 +6783,7 @@
           "Грибы и ягоды"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378445"
+      "url": "https://www.mokhovik.ru"
     },
     {
       "id": "prodexpo-378761",
@@ -5978,18 +6801,42 @@
       ],
       "city": null,
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "https://bogomilk.ru",
+      "originRegion": "Кировская область",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "богородское",
+        "бренд",
+        "всех",
+        "йогуртов",
+        "качества",
+        "контроль",
+        "масла",
+        "молока",
+        "молочных",
+        "натуральных",
+        "переработки",
+        "продуктов",
+        "производитель",
+        "производство",
+        "свои",
+        "село",
+        "сметаны",
+        "собственное",
+        "творога",
+        "фермы",
+        "этапах"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378761",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Йогурты, творожки, молочные коктейли",
         "Кефир, ряженка, кисломолочная продукция",
@@ -6006,7 +6853,7 @@
           "Сливочное масло"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378761"
+      "url": "https://bogomilk.ru"
     },
     {
       "id": "prodexpo-377602",
@@ -6018,20 +6865,45 @@
       "rubrics": [
         "Замороженные кондитерские и хлебобулочные изделия"
       ],
-      "city": null,
+      "city": "Москва",
       "regions": [],
-      "website": null,
+      "website": "http://www.vkusvill.ru/b2b",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "ассортимент",
+        "бизнес",
+        "более",
+        "бренда",
+        "вкусвилл",
+        "всей",
+        "кулинария",
+        "магазинов",
+        "полки",
+        "поставка",
+        "поставляет",
+        "продукты",
+        "редкие",
+        "россии",
+        "снг",
+        "состав",
+        "стм",
+        "страны",
+        "товаров",
+        "товары",
+        "честный",
+        "чистый"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377602",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Замороженные кондитерские и хлебобулочные изделия"
       ],
@@ -6040,7 +6912,7 @@
           "Замороженные кондитерские и хлебобулочные изделия"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377602"
+      "url": "http://www.vkusvill.ru/b2b"
     },
     {
       "id": "prodexpo-378824",
@@ -6053,20 +6925,43 @@
         "Крупы",
         "Мукомольная продукция"
       ],
-      "city": null,
+      "city": "Воронеж",
       "regions": [],
-      "website": null,
+      "website": "http://Amaranth-oil.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "амаранта",
+        "амарантом",
+        "белковые",
+        "зародыша",
+        "зерна",
+        "инновационные",
+        "каши",
+        "купажи",
+        "масел",
+        "масло",
+        "мука",
+        "питания",
+        "полезные",
+        "полезных",
+        "продуктов",
+        "разработки",
+        "решения",
+        "технологии",
+        "уникальное",
+        "хлопья"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378824",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Крупы",
         "Мукомольная продукция"
@@ -6077,7 +6972,7 @@
           "Мукомольная продукция"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378824"
+      "url": "http://Amaranth-oil.ru"
     },
     {
       "id": "prodexpo-378859",
@@ -6091,20 +6986,43 @@
         "Консервы мясные",
         "Консервы рыбные"
       ],
-      "city": null,
+      "city": "Вязьма",
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "http://bancon.ru",
+      "originRegion": "Смоленская область",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "банкон",
+        "банок",
+        "более",
+        "вязьме",
+        "году",
+        "городе",
+        "ежегодно",
+        "жестяной",
+        "компания",
+        "крупнейших",
+        "миллионов",
+        "области",
+        "образована",
+        "одним",
+        "производим",
+        "производителей",
+        "россии",
+        "смоленской",
+        "тары",
+        "являемся"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378859",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Консервы мясные",
         "Консервы рыбные"
@@ -6117,7 +7035,7 @@
           "Консервы рыбные"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378859"
+      "url": "http://bancon.ru"
     },
     {
       "id": "prodexpo-378642",
@@ -6130,20 +7048,28 @@
         "Вяленая, сушеная рыба и морепродукты",
         "Рыбные снеки"
       ],
-      "city": null,
+      "city": "Оранжереи",
       "regions": [],
       "website": null,
-      "originRegion": null,
+      "originRegion": "Астраханская область",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "переработка",
+        "продукцией",
+        "рыбной",
+        "рыбы",
+        "торговля"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378642",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Вяленая, сушеная рыба и морепродукты",
         "Рыбные снеки"
@@ -6166,20 +7092,45 @@
       "rubrics": [
         "Орехи, семечки, сухофрукты"
       ],
-      "city": null,
+      "city": "Златоуст",
       "regions": [],
-      "website": null,
-      "originRegion": null,
+      "website": "http://www.smart174.ru",
+      "originRegion": "Челябинская область",
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "азии",
+        "арахиса",
+        "бренд",
+        "джинн",
+        "европы",
+        "компания",
+        "лидеров",
+        "лидирующий",
+        "линейкой",
+        "один",
+        "подсолнечника",
+        "представлена",
+        "продукция",
+        "россии",
+        "рынка",
+        "семян",
+        "смарт",
+        "снг",
+        "странах",
+        "упакованных",
+        "федеральных",
+        "широкой"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377115",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Орехи, семечки, сухофрукты"
       ],
@@ -6188,7 +7139,7 @@
           "Орехи, семечки, сухофрукты"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/377115"
+      "url": "http://www.smart174.ru"
     },
     {
       "id": "prodexpo-378932",
@@ -6201,20 +7152,46 @@
         "Вафли, печенье, пряники, крекеры",
         "Шоколад и шоколадные изделия, батончики"
       ],
-      "city": null,
+      "city": "Пенза",
       "regions": [],
-      "website": null,
+      "website": "http://www.vivachoco.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "choco",
+        "viva",
+        "виде",
+        "все",
+        "выполнены",
+        "героев",
+        "детских",
+        "дизайне",
+        "животных",
+        "изделия",
+        "кондитерская",
+        "конфеты",
+        "линейка",
+        "любимых",
+        "натурального",
+        "начинками",
+        "наша",
+        "основная",
+        "сладостей",
+        "уникальном",
+        "фабрика",
+        "шоколада",
+        "это"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378932",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Вафли, печенье, пряники, крекеры",
         "Шоколад и шоколадные изделия, батончики"
@@ -6225,7 +7202,7 @@
           "Шоколад и шоколадные изделия, батончики"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/378932"
+      "url": "http://www.vivachoco.ru"
     },
     {
       "id": "prodexpo-379650",
@@ -6239,18 +7216,40 @@
       ],
       "city": null,
       "regions": [],
-      "website": null,
+      "website": "http://Tib2.ru",
       "originRegion": null,
       "productMentions": [],
-      "descriptionTerms": [],
-      "level": "index",
-      "profileCheckedAt": null,
+      "descriptionTerms": [
+        "воду",
+        "высокогорном",
+        "газированную",
+        "гидрокарбонатную",
+        "добывается",
+        "кальциевую",
+        "которая",
+        "лечебно",
+        "магниево",
+        "минеральную",
+        "ооо",
+        "осетии",
+        "питьевую",
+        "представляет",
+        "природную",
+        "северной",
+        "селе",
+        "столовую",
+        "тиб"
+      ],
+      "level": "profile",
+      "profileCheckedAt": "2026-12-02",
       "sourceId": "prodexpo",
       "sourceName": "Продэкспо-2026",
       "sourceUrl": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379650",
       "country": "Россия",
       "description": "Участник выставки «Продэкспо-2026».",
       "checkedAt": "2026-12-02",
+      "profileLastAttemptedAt": "2026-12-02",
+      "profileStatus": "verified",
       "products": [
         "Минеральная и лечебная вода"
       ],
@@ -6259,7 +7258,7 @@
           "Минеральная и лечебная вода"
         ]
       },
-      "url": "https://icatalog.expocentr.ru/ru/exhibitions/870c9c18-e84b-11ef-80ce-a0d3c1fab97f/exhibitors/379650"
+      "url": "http://Tib2.ru"
     },
     {
       "id": "prodexpo-378435",

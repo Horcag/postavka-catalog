@@ -159,11 +159,11 @@ def parse_listing(html, edition):
     return entries
 
 
-def eligible_order(entries, known_names):
+def eligible_order(entries, known_cards):
     buckets = defaultdict(deque)
     cards = {}
     for entry in entries:
-        if entry.country != "Россия" or not entry.products or organization_key(entry.name) in known_names:
+        if entry.country != "Россия" or not entry.products or entry.card in known_cards:
             continue
         if entry.number in cards:
             original = cards[entry.number]

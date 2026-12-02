@@ -297,6 +297,22 @@ def fetch_supplier(source, checked_at):
     policy = download(f"https://{host}/robots.txt", robots=True)
     html = fetch_checked(source.url, policy)
     record = parse_supplier(source, html, checked_at)
+    if source.price_list:
+        if __package__:
+            from .price_list import apply_price_list, read_price_list
+        else:
+            from price_list import apply_price_list, read_price_list
+        index_url, pdf_url = source.price_list
+        if not has_link(html, source.url, index_url.rstrip("/")) and not has_link(html, source.url, index_url):
+            raise SourceError("FreshFood: исчезла ссылка на страницу прайса")
+        index_html = fetch_checked(index_url, policy)
+        if not has_link(index_html, index_url, pdf_url):
+            raise SourceError("FreshFood: исчезла ссылка на PDF поставщика")
+        index_page = Page()
+        index_page.feed(index_html)
+        index_page.close()
+        result = read_price_list(fetch_checked(pdf_url, policy, pdf=True), pdf_url, index_page.text, checked_at)
+        apply_price_list(record, result, pdf_url, index_url)
     if source.document:
         try:
             verify_document(source.document, source, html, policy, record)
@@ -311,6 +327,18 @@ def fetch_supplier(source, checked_at):
     return record
 
 
+def field_warnings(current, previous):
+    if not previous:
+        return []
+    lost = {item["field"]: item["lastSeenAt"] for item in previous.get("fieldWarnings", [])}
+    for key in (*TERM_FIELDS, "phone", "email"):
+        if current.get(key) or (key == "priceNote" and current.get("price")):
+            lost.pop(key, None)
+        elif previous.get(key):
+            lost[key] = previous.get("evidence", {}).get(key, {}).get("checkedAt", previous["checkedAt"])
+    return [{"field": key, "lastSeenAt": last_seen} for key, last_seen in lost.items()]
+
+
 def collect(sources=SOURCES, previous=None):
     checked_at = datetime.now(UTC).date().isoformat()
     previous = {row["id"]: row for row in (previous or {}).get("suppliers", [])}
@@ -318,20 +346,23 @@ def collect(sources=SOURCES, previous=None):
     failures = []
     verified = 0
     for source in sources:
+        old = previous.get(source.id)
+        if old and source.url not in {item["url"] for item in old["sources"]}:
+            old = None
         try:
             record = fetch_supplier(source, checked_at)
         except SOURCE_ERRORS as error:
             reason = str(error) or type(error).__name__
             failures.append({"id": source.id, "url": source.url, "error": reason})
             print(f"{source.name} | ошибка: {reason}", file=sys.stderr)
-            old = previous.get(source.id)
-            if old and source.url in {item["url"] for item in old["sources"]}:
+            if old:
                 suppliers.append({**old, "sourceStatus": "stale", "lastAttemptedAt": checked_at,
                                   "sourceError": reason})
             continue
-        missing = [key for key in source.terms if record[key] is None]
-        if missing:
-            print(f"{source.id}: поля больше не подтверждены: {', '.join(missing)}", file=sys.stderr)
+        warnings = field_warnings(record, old)
+        if warnings:
+            record["fieldWarnings"] = warnings
+            print(f"{source.id}: потеря подтверждения: {', '.join(item['field'] for item in warnings)}", file=sys.stderr)
         suppliers.append(record)
         verified += 1
         print(f"{source.name} | {source.url}", file=sys.stderr)
@@ -339,14 +370,18 @@ def collect(sources=SOURCES, previous=None):
         raise SourceError("Все источники недоступны. Предыдущий каталог сохранён.")
     doc_errors = sum(row.get("documentStatus") == "unverified" for row in suppliers)
     reference_errors = sum(bool(row.get("businessReferenceError")) for row in suppliers)
+    warnings = [{"id": row["id"], **warning} for row in suppliers for warning in row.get("fieldWarnings", [])]
     quality = {
-        "status": "partial" if failures or doc_errors or reference_errors else "complete",
+        "status": "partial" if failures or doc_errors or reference_errors or warnings else "complete",
+        "fieldWarnings": warnings,
         "expected": len(sources), "verified": verified,
         "stale": sum(row["sourceStatus"] == "stale" for row in suppliers),
         "missing": len(sources) - len(suppliers),
         "withMinimum": sum(bool(row.get("minimum")) for row in suppliers),
         "withDocumentTerms": sum(bool(row.get("documents")) for row in suppliers),
         "withUnitPrice": sum(bool(row.get("price")) for row in suppliers),
+        "priceLists": sum(bool(row.get("priceListUrl")) for row in suppliers),
+        "offers": sum(len(row.get("offers", [])) for row in suppliers),
         "withPublicDocument": sum(bool(row.get("documentLinks")) for row in suppliers),
         "withBusinessReference": sum(bool(row.get("reputationLinks")) for row in suppliers),
         "unverifiedBusinessReferences": reference_errors,

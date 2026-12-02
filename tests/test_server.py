@@ -172,7 +172,7 @@ class HttpTests(unittest.TestCase):
             directory = Path(folder)
             saved = state.load(directory, seeds(directory / "seeds"))
             saved["catalog"]["suppliers"] = [wholesale]
-            saved["discovery"]["candidates"][0].update(wholesale)
+            saved["discovery"]["candidates"][0].update(wholesale, originRegion="Республика Татарстан")
             state.write_json(directory / "state.json", saved)
             with serve(directory) as url:
                 def query(endpoint, **fields):
@@ -185,6 +185,7 @@ class HttpTests(unittest.TestCase):
                             self.assertEqual(query(endpoint, category="Орехи и сухофрукты", **{param: word})["total"], 0)
                             self.assertEqual(query(endpoint, category="Бакалея", **{param: word})["total"], 1)
                         self.assertEqual(query(endpoint, **{param: "сыр"})["total"], 1)
+                self.assertEqual(query("/api/discovery/search", q="Татарстан")["total"], 1)
                 filtered = query("/api/discovery/search", city="Казань", level="profile", q="сыр")
                 self.assertEqual([row["name"] for row in filtered["candidates"]], ["Пекарня"])
                 page = query("/api/discovery/search", limit=1, offset=1)
@@ -220,7 +221,7 @@ class HttpTests(unittest.TestCase):
                 self.assertEqual(status["counts"]["discoveryProfiles"], 1)
                 self.assertIsNone(status["schedule"]["nextAt"])
                 self.assertIsNone(status["lastAttempt"])
-                self.assertEqual(get("/runtime-config.json"), {"apiBase": "/api"})
+                self.assertEqual(get("/runtime-config.json"), {"apiBase": "./api"})
                 with urlopen(url + "/", timeout=2) as page:
                     self.assertIn("text/html", page.headers["Content-Type"])
                 for origin, expected in [("https://horcag.github.io", "https://horcag.github.io"), ("https://other.invalid", None)]:

@@ -3,9 +3,11 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
+from urllib.error import URLError
 
 from scripts import collect, discover
 from scripts import discovery_prodexpo as expo
+from server import refresh, state
 
 EDITION = expo.INDEX + "/exhibitions/12345678-1234-1234-1234-123456789abc"
 INDEX_HTML = f'<a href="{EDITION}">ПРОДЭКСПО-2026</a>'
@@ -41,7 +43,7 @@ class DiscoveryTests(unittest.TestCase):
         with self.assertRaises(collect.SourceError):
             expo.latest_edition("<main>Заполните капчу</main>")
 
-    def test_find_new_russian_food_exhibitors_and_exclude_known_name_site_and_stands(self):
+    def test_find_new_russian_food_exhibitors_and_exclude_known_card_site_and_stands(self):
         rows = [row(100, "Сыроварня, ООО", "Россия", ["Сыры", "Сливочное масло"]),
                 row(100, "Сыроварня, ООО", "Россия", ["Сыры"], stand="2"),
                 row(101, "Иностранный завод", "Беларусь", ["Сыры"]),
@@ -51,7 +53,8 @@ class DiscoveryTests(unittest.TestCase):
         pages = {expo.INDEX: INDEX_HTML, LISTING: listing(rows),
                  EDITION + "/exhibitors/100": card("Сыроварня, ООО"),
                  EDITION + "/exhibitors/104": card("Новое название ВАГР", site="https://vagr.example")}
-        result = discover.discover([{"name": "ВАГР", "website": "https://opt.vagr.example"}],
+        result = discover.discover([{"name": "ВАГР", "website": "https://opt.vagr.example",
+                                     "sources": [{"url": EDITION + "/exhibitors/103?stand=2"}]}],
                                    pages.__getitem__, checked_at="2026-12-01")
         self.assertEqual([r["id"] for r in result["candidates"]], ["prodexpo-100"])
         item = result["candidates"][0]
@@ -73,6 +76,19 @@ class DiscoveryTests(unittest.TestCase):
         ordered = expo.eligible_order(expo.parse_listing(listing(rows), EDITION), set())
         self.assertEqual(len(ordered), 2)
         self.assertEqual(next(r for r in ordered if r.number == "100").products, ("Сыры", "Сливочное масло"))
+
+    def test_three_same_named_registrations_only_exclude_the_verified_company(self):
+        name = "АСТРА, ООО"
+        rows = [row(n, name, "Россия", ["Сыры"]) for n in (100, 101, 102)]
+        pages = {expo.INDEX: INDEX_HTML, LISTING: listing(rows),
+                 EDITION + "/exhibitors/100": card(name, site="https://other.example"),
+                 EDITION + "/exhibitors/101": card(name, site=""),
+                 EDITION + "/exhibitors/102": card(name, site="https://astra.example")}
+        known = [{"name": "АСТРА", "website": "https://astra.example"}]
+        found = discover.discover(known, pages.__getitem__)
+        self.assertEqual({row["id"] for row in found["candidates"]}, {"prodexpo-100", "prodexpo-101"})
+        self.assertEqual(found["sources"][0]["eligibleCount"], 3)
+        self.assertEqual(found["sources"][0]["knownSitesExcluded"], 1)
 
     def test_limit_and_offset_do_not_fetch_the_same_cards(self):
         rows = [row(n, f"Фабрика {n}", "Россия", ["Крупы"]) for n in range(10, 14)]
@@ -148,12 +164,86 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(expo.address_location("Россия, с. п. Ропшинское, ул. Полевая, д. 9"),
                          (None, None))
 
-    def test_incomplete_listing_or_wrong_card_keeps_last_good_snapshot(self):
+    def test_card_failures_keep_last_good_details_and_advance_to_the_next_batch(self):
+        rows = [row(n, f"Фабрика {n}", "Россия", ["Сыры"]) for n in range(10, 14)]
+        pages = {expo.INDEX: INDEX_HTML, LISTING: listing(rows),
+                 **{EDITION + f"/exhibitors/{n}": card(f"Фабрика {n}") for n in range(10, 14)}}
+        first = discover.discover([], pages.__getitem__, limit=1, checked_at="2026-11-30")
+        # Older snapshots advanced by cardsChecked. A full cycle would next start at row 13.
+        first["sources"][0].pop("cardsAttempted")
+        self.assertEqual(discover.next_offset(first), 1)
+
+        def network_outage(url):
+            if "/exhibitors/" in url:
+                raise URLError("Время ожидания истекло")
+            return pages[url]
+
+        partial = discover.discover([], network_outage, limit=2, offset=0, previous=first, checked_at="2026-12-01")
+        self.assertEqual(partial["quality"], {"status": "partial", "profilesAttempted": 2, "profilesVerified": 0,
+                                             "profilesFailed": 2, "profilesDeferred": 0})
+        stale, missing = partial["candidates"][:2]
+        self.assertEqual((stale["id"], stale["level"], stale["profileStatus"]), ("prodexpo-13", "profile", "stale"))
+        self.assertEqual((stale["city"], stale["profileCheckedAt"], stale["profileLastAttemptedAt"]),
+                         ("Киров", "2026-11-30", "2026-12-01"))
+        self.assertEqual((missing["id"], missing["level"], missing["profileStatus"]),
+                         ("prodexpo-12", "index", "unavailable"))
+        self.assertIsNone(missing["profileCheckedAt"])
+        self.assertEqual(discover.next_offset(partial), 2)
+        read = Mock(side_effect=pages.__getitem__)
+        second = discover.discover([], read, limit=2, previous=partial, checked_at="2026-12-02")
+        self.assertEqual([call.args[0].rsplit("/", 1)[-1] for call in read.call_args_list[-2:]], ["11", "10"])
+        self.assertEqual(second["quality"]["status"], "complete")
+        preserved = {c["id"]: c for c in second["candidates"]}
+        self.assertEqual(preserved["prodexpo-13"]["profileStatus"], "stale")
+        self.assertEqual(preserved["prodexpo-12"]["profileStatus"], "unavailable")
+        healed = discover.discover([], pages.__getitem__, limit=2, previous=second)
+        self.assertEqual([c["profileStatus"] for c in healed["candidates"]], ["verified"] * 4)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            catalog = {"updatedAt": "2026-11-30", "suppliers": [{"id": "test", "name": "Сыроварня",
+                       "city": "Киров", "categories": ["Сыры"], "products": ["Бри"], "regions": ["Киров"]}]}
+            state.write_json(path / "catalog.json", catalog)
+            state.write_json(path / "discovery.json", first)
+            self.assertEqual(refresh.refresh(path, path, lambda part, *_: catalog if part == "catalog" else partial), 1)
+            saved = state.load(path)
+            self.assertEqual(saved["attempts"][-1]["status"], "partial")
+            discovery_stage = saved["attempts"][-1]["stages"]["discovery"]
+            self.assertEqual((discovery_stage["status"], discovery_stage["profilesFailed"]), ("partial", 2))
+            self.assertIsNone(saved["lastSuccessfulAt"])
+            self.assertEqual(saved["discovery"], partial)
+
+    def test_mismatched_card_is_downgraded_without_rolling_back_other_profiles(self):
+        rows = [row(n, f"Фабрика {n}", "Россия", ["Сыры"]) for n in (10, 11)]
+        pages = {expo.INDEX: INDEX_HTML, LISTING: listing(rows),
+                 **{EDITION + f"/exhibitors/{n}": card(f"Фабрика {n}") for n in (10, 11)}}
+        previous = discover.discover([], pages.__getitem__)
+        for invalid in [card("Другая фирма"), card("Фабрика 11", country="Беларусь")]:
+            with self.subTest(card=invalid):
+                pages[EDITION + "/exhibitors/11"] = invalid
+                result = discover.discover([], pages.__getitem__, previous=previous)
+                self.assertEqual(result["quality"]["profilesFailed"], 1)
+                good, bad = result["candidates"]
+                self.assertEqual((good["id"], good["profileStatus"]), ("prodexpo-10", "verified"))
+                self.assertEqual((bad["id"], bad["level"], bad["profileStatus"]),
+                                 ("prodexpo-11", "index", "unavailable"))
+                self.assertIsNone(bad["city"])
+                self.assertIsNone(bad["website"])
+                self.assertIsNone(bad["profileCheckedAt"])
+
+    def test_profile_budget_publishes_progress_and_resumes_at_first_deferred_card(self):
+        rows = [row(n, f"Фабрика {n}", "Россия", ["Сыры"]) for n in (10, 11, 12)]
+        pages = {expo.INDEX: INDEX_HTML, LISTING: listing(rows), EDITION + "/exhibitors/12": card("Фабрика 12")}
+        with patch.object(discover.time, "monotonic", side_effect=[0, 0, 400, 400]):
+            partial = discover.discover([], pages.__getitem__)
+        self.assertEqual(partial["quality"]["profilesDeferred"], 2)
+        self.assertEqual(partial["quality"]["status"], "partial")
+        self.assertEqual(discover.next_offset(partial), 1)
+
+    def test_incomplete_listing_keeps_last_good_snapshot(self):
         initial_rows = [row(11, "Молочный завод", "Россия", ["Сыры"])]
         cases = [
             (listing(initial_rows, total=2), card("Молочный завод")),
-            (listing(initial_rows), card("Другая фирма")),
-            (listing(initial_rows), card("Молочный завод", country="Беларусь")),
             ("Unauthorized", card("Молочный завод")),
         ]
         for body, detail in cases:

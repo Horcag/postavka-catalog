@@ -62,12 +62,26 @@ def stage_result(part, data):
     quality = data.get("quality") or {}
     partial = quality.get("status") == "partial"
     result = {"status": "partial" if partial else "ok", "count": len(data[PARTS[part]]), "reason": None}
-    if partial:
-        result["reason"] = (
-            f"Сохранено прежних карточек: {quality.get('stale', 0)}. "
-            f"Недоступных карточек: {quality.get('missing', 0)}. "
-            f"Требуют проверки документы: {quality.get('unverifiedDocuments', 0)}."
-        )
+    if partial and part == "discovery":
+        counts = {key: quality.get(key) for key in
+                  ("profilesAttempted", "profilesVerified", "profilesFailed", "profilesDeferred")}
+        if not all(type(count) is int and count >= 0 for count in counts.values()):
+            raise ValueError("В результате частичного обновления отсутствуют счётчики проверок профилей")
+        result.update(counts)
+        details = [f"Проверено профилей: {counts['profilesVerified']} из {counts['profilesAttempted']}."]
+        if counts["profilesFailed"]:
+            details.append(f"Не удалось подтвердить: {counts['profilesFailed']}.")
+        if counts["profilesDeferred"]:
+            details.append(f"Отложено до следующей попытки: {counts['profilesDeferred']}.")
+        result["reason"] = " ".join(details)
+    elif partial:
+        reasons = (("stale", "Сохранено прежних карточек"), ("missing", "Недоступных карточек"),
+                   ("unverifiedDocuments", "Требуют проверки документы"),
+                   ("unverifiedBusinessReferences", "Требуют проверки ссылки на справочники"))
+        details = [f"{message}: {quality[key]}." for key, message in reasons if quality.get(key)]
+        if warnings := quality.get("fieldWarnings"):
+            details.append(f"Предупреждений об изменении условий: {len(warnings)}.")
+        result["reason"] = " ".join(details) or "Часть данных источников требует проверки."
     return result
 
 

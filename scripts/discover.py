@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,6 +22,8 @@ DEFAULT_OUTPUT = collect.ROOT / "docs/data/discovery.json"
 DEFAULT_LIMIT = 36
 MAX_LIMIT = 100
 LIST_BYTES = 8_000_000
+# Leave the supervisor time for an in-flight robots delay, HTTP read and publication.
+PROFILE_BUDGET_SECONDS = 300
 
 
 def download_list(url):
@@ -57,34 +60,55 @@ def already_known_site(website, domains):
                for other in domains)
 
 
+def known_exhibitor_cards(known):
+    cards = set()
+    for supplier in known:
+        urls = [supplier.get("website"), *(source.get("url") for source in supplier.get("sources", []))]
+        for value in filter(None, urls):
+            url = urlsplit(value)
+            if url.scheme in {"http", "https"} and url.netloc == expo.HOST:
+                # The organiser uses a query parameter for individual stands at the same registration.
+                cards.add(f"https://{expo.HOST}{url.path.rstrip('/')}")
+    return cards
+
+
 def next_offset(previous):
     if not previous or not previous.get("sources"):
         return 0
     source = previous["sources"][0]
-    offset = source.get("offset", 0) + source.get("cardsChecked", 0)
+    offset = source.get("offset", 0) + source.get("cardsAttempted", source.get("cardsChecked", 0))
     return offset if offset < source.get("eligibleCount", 0) else 0
 
 
-def merge_discovery(old, new, known):
+def merge_discovery(old, new, known, invalid_profiles):
     """Keep earlier detail checks only for participants still in this edition's list."""
     source = new["sources"][0]
     previous = old["sources"][0] if old and old.get("sources") else {}
     same_edition = previous.get("url") == source["url"]
     prior = {row["id"]: row for row in old["candidates"]} if same_edition else {}
-    domains = {domain(row.get("website")) for row in known} - {""}
+    domains = {domain(row.get("website")) for row in known} - {"", expo.HOST}
     exclusions = previous.get("excludedKnownSites", {}) if same_edition else {}
     excluded = {}
     merged = []
     for row in new["candidates"]:
         key = row["id"]
         old_row = prior.get(key, {})
-        if (row["level"] == "index" and old_row.get("level") == "profile"
+        if (row["level"] == "index" and key not in invalid_profiles and old_row
                 and expo.organization_key(row["name"]) == expo.organization_key(old_row["name"])):
-            # Never refresh a profile timestamp using an index-only observation.
-            row.update({field: old_row[field] for field in
-                        ("profileCheckedAt", "city", "originRegion", "website", "productMentions")})
-            row["descriptionTerms"] = old_row.get("descriptionTerms", [])
-            row["level"] = "profile"
+            if old_row.get("level") == "profile":
+                # Never refresh a profile timestamp using an index-only observation.
+                for field in ("profileCheckedAt", "city", "originRegion", "website", "productMentions"):
+                    row[field] = old_row[field]
+                row["descriptionTerms"] = old_row.get("descriptionTerms", [])
+                row["level"] = "profile"
+                if row.get("profileStatus") == "unavailable":
+                    row["profileStatus"] = "stale"
+            for field in ("profileStatus", "profileLastAttemptedAt"):
+                if field in old_row:
+                    row.setdefault(field, old_row[field])
+            if row["level"] == "profile":
+                row.setdefault("profileStatus", "verified")
+                row.setdefault("profileLastAttemptedAt", row["profileCheckedAt"])
         site = row["website"] if row["level"] == "profile" else exclusions.get(key)
         if already_known_site(site, domains):
             excluded[key] = site
@@ -111,13 +135,14 @@ def merge_discovery(old, new, known):
 def discover(known, read=None, *, limit=DEFAULT_LIMIT, offset=None, checked_at=None, previous=None):
     if not 1 <= limit <= MAX_LIMIT or (offset is not None and offset < 0):
         raise ValueError(f"--limit должен быть от 1 до {MAX_LIMIT}, --offset от 0")
+    deadline = time.monotonic() + PROFILE_BUDGET_SECONDS
     if read is None:
         read = public_reader()
     checked_at = checked_at or datetime.now(UTC).date().isoformat()
     year, edition = expo.latest_edition(read(expo.INDEX))
     listing = edition + "/list"
     entries = expo.parse_listing(read(listing), edition)
-    ordered = expo.eligible_order(entries, {expo.organization_key(row["name"]) for row in known})
+    ordered = expo.eligible_order(entries, known_exhibitor_cards(known))
     if offset is None:
         continuing = previous and previous.get("sources") and previous["sources"][0]["url"] == listing
         offset = next_offset(previous) if continuing else 0
@@ -127,7 +152,8 @@ def discover(known, read=None, *, limit=DEFAULT_LIMIT, offset=None, checked_at=N
         raise collect.SourceError(f"Для --offset {offset} доступно {len(ordered)} подходящих компаний")
     title = f"Продэкспо-{year}"
     candidates = []
-    checked = 0
+    attempted = checked = 0
+    invalid_profiles = set()
     for index, entry in enumerate(ordered):
         categories = list(dict.fromkeys(expo.CATEGORY[tag] for tag in entry.products))
         record = {
@@ -138,19 +164,38 @@ def discover(known, read=None, *, limit=DEFAULT_LIMIT, offset=None, checked_at=N
             "sourceName": title, "sourceUrl": entry.card, "country": entry.country,
             "description": f"Участник выставки «{title}».", "checkedAt": checked_at,
         }
-        if offset <= index < offset + limit:
-            record.update(expo.parse_card(read(entry.card), entry),
-                          level="profile", profileCheckedAt=checked_at)
-            checked += 1
+        if offset <= index < offset + limit and time.monotonic() < deadline:
+            attempted += 1
+            record["profileLastAttemptedAt"] = checked_at
+            html = None
+            try:
+                html = read(entry.card)
+                detail = expo.parse_card(html, entry)
+            except collect.SOURCE_ERRORS as error:
+                # Received an incompatible page: do not carry over fields for a possibly different identity.
+                if html is not None:
+                    invalid_profiles.add(record["id"])
+                record["profileStatus"] = "unavailable"
+                print(f"{record['id']}: {error}", file=sys.stderr)
+            else:
+                record.update(detail, level="profile", profileStatus="verified", profileCheckedAt=checked_at)
+                checked += 1
         candidates.append(record)
+    deferred = min(limit, len(ordered) - offset) - attempted
+    quality = {
+        "status": "partial" if checked < attempted or deferred else "complete",
+        "profilesAttempted": attempted, "profilesVerified": checked,
+        "profilesFailed": attempted - checked, "profilesDeferred": deferred,
+    }
     source = {
         "id": "prodexpo", "name": title, "url": listing, "indexUrl": expo.INDEX,
         "robotsUrl": f"https://{expo.HOST}/robots.txt", "checkedAt": checked_at,
         "listingRows": len(entries), "russianRows": sum(row.country == "Россия" for row in entries),
-        "eligibleCount": len(ordered), "limit": limit, "offset": offset, "cardsChecked": checked,
+        "eligibleCount": len(ordered), "limit": limit, "offset": offset,
+        "cardsAttempted": attempted, "cardsChecked": checked,
     }
-    return merge_discovery(previous, {"updatedAt": checked_at, "sources": [source],
-                                      "candidates": candidates}, known)
+    return merge_discovery(previous, {"updatedAt": checked_at, "sources": [source], "quality": quality,
+                                      "candidates": candidates}, known, invalid_profiles)
 
 
 def main():

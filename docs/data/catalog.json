@@ -2,13 +2,16 @@
   "updatedAt": "2026-12-02",
   "quality": {
     "status": "complete",
-    "expected": 8,
-    "verified": 8,
+    "fieldWarnings": [],
+    "expected": 9,
+    "verified": 9,
     "stale": 0,
     "missing": 0,
-    "withMinimum": 7,
+    "withMinimum": 8,
     "withDocumentTerms": 6,
-    "withUnitPrice": 2,
+    "withUnitPrice": 3,
+    "priceLists": 1,
+    "offers": 184,
     "withPublicDocument": 1,
     "withBusinessReference": 3,
     "unverifiedBusinessReferences": 0,
@@ -1718,6 +1721,3508 @@
       "lastAttemptedAt": "2026-12-02",
       "sourceError": null,
       "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "freshfood-perm",
+      "name": "FreshFood",
+      "categories": [
+        "Овощи и зелень",
+        "Фрукты и ягоды",
+        "Грибы",
+        "Орехи и сухофрукты",
+        "Бакалея",
+        "Заготовки и напитки",
+        "Яйца"
+      ],
+      "city": "Пермь",
+      "regions": [
+        "Пермь"
+      ],
+      "products": [
+        "Баклажаны",
+        "Горошек сладкий",
+        "Дайкон",
+        "Имбирь",
+        "Капуста белокочанная",
+        "Капуста брокколи",
+        "Капуста краснокочанная",
+        "Капуста очищенная",
+        "Капуста цветная",
+        "Картофель",
+        "Батат",
+        "Картофель черри",
+        "Картофель очищенный",
+        "Кукуруза 0,5 кг",
+        "Кукуруза мини",
+        "Лук красный",
+        "Лук репчатый очищенный",
+        "Лук красный очищенный",
+        "Лук репчатый",
+        "Лук ялтинский",
+        "Морковь",
+        "Огурцы короткоплодные",
+        "Огурцы тепличные",
+        "Перец желтый импортный",
+        "Перец зеленый импортный",
+        "Перец красный импортный",
+        "Перец красный рамиро",
+        "Перец тепличный",
+        "Перец чили зеленый",
+        "Перец чили красный",
+        "Перец чили красный тайский",
+        "Редис",
+        "Свекла очищенная",
+        "Свекла",
+        "Сельдерей корень",
+        "Сельдерей стебель",
+        "Топинамбур",
+        "Помидоры азербайджанские",
+        "Помидоры импортные",
+        "Помидоры черри",
+        "Тыква",
+        "Чеснок",
+        "Чеснок очищенный",
+        "Баклажаны тепличные",
+        "Кабачки",
+        "Редька арбузная",
+        "Редька зеленая",
+        "Фенхель",
+        "Лук шалот",
+        "Пастернак",
+        "Морковь очищенная",
+        "Тыква кнопка",
+        "Фасоль стручковая",
+        "Авокадо",
+        "Авокадо Хасс",
+        "Ананас",
+        "Апельсины",
+        "Арбузы",
+        "Бананы",
+        "Виноград красный импортный",
+        "Голубика 0,125 кг",
+        "Гранаты",
+        "Грейпфруты",
+        "Груша Конференция",
+        "Дыня Торпедо",
+        "Киви",
+        "Клубника",
+        "Лайм",
+        "Лимоны",
+        "Манго желтое",
+        "Мандарины",
+        "Маракуйя",
+        "Питахайя",
+        "Физалис",
+        "Яблоки Глостер",
+        "Яблоки Гренни Смит",
+        "Манго",
+        "Ананас Голд",
+        "Инжир",
+        "Кокосы",
+        "Хурма",
+        "Базилик зеленый",
+        "Виноградные листья",
+        "Кейл",
+        "Кинза",
+        "Лемонграсс",
+        "Лист лайма",
+        "Лук зеленый очищенный",
+        "Лук-порей",
+        "Лук-резанец",
+        "Мангольд 0,1 кг",
+        "Микрозелень гороха",
+        "Микрозелень щавель",
+        "Салат Микс",
+        "Мята",
+        "Петрушка",
+        "Розмарин",
+        "Ростки сои",
+        "Руккола 0,125 кг",
+        "Салат Айсберг",
+        "Пак-чой бейби",
+        "Салат листовой в горшочке",
+        "Салат китайский",
+        "Салат Лола Бионда",
+        "Салат Лола Росса",
+        "Салат Радичо",
+        "Салат Романо",
+        "Салат Фриллис",
+        "Спаржа мини",
+        "Тимьян",
+        "Укроп",
+        "Цветы микс",
+        "Шпинат 0,1 кг",
+        "Шпинат",
+        "Щавель",
+        "Эстрагон",
+        "Салат фризе",
+        "Вешенка",
+        "Шампиньоны",
+        "Грибы Шимеджи",
+        "Лисички",
+        "Арахис",
+        "Арахис бланшированный",
+        "Изюм белый",
+        "Изюм темный",
+        "Кешью",
+        "Кунжут",
+        "Кунжут черный",
+        "Курага",
+        "Курага распаренная",
+        "Миндальные лепестки",
+        "Мак",
+        "Миндаль очищенный",
+        "Орех грецкий очищенный",
+        "Орех кедровый очищенный",
+        "Орех пекан",
+        "Семена льна",
+        "Семена чиа",
+        "Семена подсолнечника очищенные",
+        "Семена тыквы очищенные",
+        "Финики",
+        "Фисташки",
+        "Фундук очищенный",
+        "Хурма вяленая",
+        "Цукаты",
+        "Цукаты манго",
+        "Чернослив б/к",
+        "Чернослив премиум",
+        "Шиповник",
+        "Фисташки очищенные",
+        "Арахис в кунжуте",
+        "Бадьян",
+        "Базилик сушеный",
+        "Гвоздика",
+        "Зира",
+        "Корень галанга",
+        "Корица трубочка",
+        "Лавровый лист",
+        "Нут",
+        "Паприка молотая",
+        "Перец черный молотый",
+        "Фасоль красная",
+        "Хрен",
+        "Чечевица зеленая",
+        "Кориандр",
+        "Куркума",
+        "Перец черный горошек",
+        "Заатар",
+        "Капуста квашеная",
+        "Огурцы маринованные",
+        "Варенье из грецкого ореха",
+        "Варенье из сосновых шишек",
+        "Компот из Абрикосов",
+        "Компот из Белой черешни",
+        "Компот из Кизила",
+        "Компот из Клубники",
+        "Компот из Персика",
+        "Компот из Терна",
+        "Компот из Фейхуа",
+        "Огурцы соленые",
+        "Сок гранатовый",
+        "Яйцо куриное 1 категория",
+        "Яйцо куриное отборное"
+      ],
+      "productsByCategory": {
+        "Овощи и зелень": [
+          "Баклажаны",
+          "Горошек сладкий",
+          "Дайкон",
+          "Имбирь",
+          "Капуста белокочанная",
+          "Капуста брокколи",
+          "Капуста краснокочанная",
+          "Капуста очищенная",
+          "Капуста цветная",
+          "Картофель",
+          "Батат",
+          "Картофель черри",
+          "Картофель очищенный",
+          "Кукуруза 0,5 кг",
+          "Кукуруза мини",
+          "Лук красный",
+          "Лук репчатый очищенный",
+          "Лук красный очищенный",
+          "Лук репчатый",
+          "Лук ялтинский",
+          "Морковь",
+          "Огурцы короткоплодные",
+          "Огурцы тепличные",
+          "Перец желтый импортный",
+          "Перец зеленый импортный",
+          "Перец красный импортный",
+          "Перец красный рамиро",
+          "Перец тепличный",
+          "Перец чили зеленый",
+          "Перец чили красный",
+          "Перец чили красный тайский",
+          "Редис",
+          "Свекла очищенная",
+          "Свекла",
+          "Сельдерей корень",
+          "Сельдерей стебель",
+          "Топинамбур",
+          "Помидоры азербайджанские",
+          "Помидоры импортные",
+          "Помидоры черри",
+          "Тыква",
+          "Чеснок",
+          "Чеснок очищенный",
+          "Баклажаны тепличные",
+          "Кабачки",
+          "Редька арбузная",
+          "Редька зеленая",
+          "Фенхель",
+          "Лук шалот",
+          "Пастернак",
+          "Морковь очищенная",
+          "Тыква кнопка",
+          "Фасоль стручковая",
+          "Базилик зеленый",
+          "Виноградные листья",
+          "Кейл",
+          "Кинза",
+          "Лемонграсс",
+          "Лист лайма",
+          "Лук зеленый очищенный",
+          "Лук-порей",
+          "Лук-резанец",
+          "Мангольд 0,1 кг",
+          "Микрозелень гороха",
+          "Микрозелень щавель",
+          "Салат Микс",
+          "Мята",
+          "Петрушка",
+          "Розмарин",
+          "Ростки сои",
+          "Руккола 0,125 кг",
+          "Салат Айсберг",
+          "Пак-чой бейби",
+          "Салат листовой в горшочке",
+          "Салат китайский",
+          "Салат Лола Бионда",
+          "Салат Лола Росса",
+          "Салат Радичо",
+          "Салат Романо",
+          "Салат Фриллис",
+          "Спаржа мини",
+          "Тимьян",
+          "Укроп",
+          "Цветы микс",
+          "Шпинат 0,1 кг",
+          "Шпинат",
+          "Щавель",
+          "Эстрагон",
+          "Салат фризе"
+        ],
+        "Фрукты и ягоды": [
+          "Авокадо",
+          "Авокадо Хасс",
+          "Ананас",
+          "Апельсины",
+          "Арбузы",
+          "Бананы",
+          "Виноград красный импортный",
+          "Голубика 0,125 кг",
+          "Гранаты",
+          "Грейпфруты",
+          "Груша Конференция",
+          "Дыня Торпедо",
+          "Киви",
+          "Клубника",
+          "Лайм",
+          "Лимоны",
+          "Манго желтое",
+          "Мандарины",
+          "Маракуйя",
+          "Питахайя",
+          "Физалис",
+          "Яблоки Глостер",
+          "Яблоки Гренни Смит",
+          "Манго",
+          "Ананас Голд",
+          "Инжир",
+          "Кокосы",
+          "Хурма"
+        ],
+        "Грибы": [
+          "Вешенка",
+          "Шампиньоны",
+          "Грибы Шимеджи",
+          "Лисички"
+        ],
+        "Орехи и сухофрукты": [
+          "Арахис",
+          "Арахис бланшированный",
+          "Изюм белый",
+          "Изюм темный",
+          "Кешью",
+          "Кунжут",
+          "Кунжут черный",
+          "Курага",
+          "Курага распаренная",
+          "Миндальные лепестки",
+          "Мак",
+          "Миндаль очищенный",
+          "Орех грецкий очищенный",
+          "Орех кедровый очищенный",
+          "Орех пекан",
+          "Семена льна",
+          "Семена чиа",
+          "Семена подсолнечника очищенные",
+          "Семена тыквы очищенные",
+          "Финики",
+          "Фисташки",
+          "Фундук очищенный",
+          "Хурма вяленая",
+          "Цукаты",
+          "Цукаты манго",
+          "Чернослив б/к",
+          "Чернослив премиум",
+          "Шиповник",
+          "Фисташки очищенные",
+          "Арахис в кунжуте"
+        ],
+        "Бакалея": [
+          "Бадьян",
+          "Базилик сушеный",
+          "Гвоздика",
+          "Зира",
+          "Корень галанга",
+          "Корица трубочка",
+          "Лавровый лист",
+          "Нут",
+          "Паприка молотая",
+          "Перец черный молотый",
+          "Фасоль красная",
+          "Хрен",
+          "Чечевица зеленая",
+          "Кориандр",
+          "Куркума",
+          "Перец черный горошек",
+          "Заатар"
+        ],
+        "Заготовки и напитки": [
+          "Капуста квашеная",
+          "Огурцы маринованные",
+          "Варенье из грецкого ореха",
+          "Варенье из сосновых шишек",
+          "Компот из Абрикосов",
+          "Компот из Белой черешни",
+          "Компот из Кизила",
+          "Компот из Клубники",
+          "Компот из Персика",
+          "Компот из Терна",
+          "Компот из Фейхуа",
+          "Огурцы соленые",
+          "Сок гранатовый"
+        ],
+        "Яйца": [
+          "Яйцо куриное 1 категория",
+          "Яйцо куриное отборное"
+        ]
+      },
+      "description": "Поставляет овощи, фрукты и зелень для профессиональной кухни.",
+      "phone": null,
+      "email": "info@ff59.ru",
+      "website": "https://ff59.ru/",
+      "sources": [
+        {
+          "url": "https://ff59.ru/",
+          "label": "Условия заказа и доставки для профессиональной кухни"
+        },
+        {
+          "url": "https://ff59.ru/price/",
+          "label": "Страница оптового прайса"
+        },
+        {
+          "url": "https://ff59.ru/files/freshfood-price-current.pdf",
+          "label": "Прайс-лист для HoReCa (PDF)"
+        }
+      ],
+      "minimum": "От 3 000 ₽",
+      "price": "Баклажаны, 117 ₽/кг (цена от 28.09.2026)",
+      "priceNote": "Наличие и условия поставщик подтверждает при обработке заявки",
+      "delivery": "Ежедневно, в день заказа",
+      "documents": null,
+      "evidence": {
+        "name": {
+          "url": "https://ff59.ru/",
+          "quote": "FreshFood",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://ff59.ru/",
+          "quote": "Поставки для HoReCa в Перми",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1",
+          "checkedAt": "2026-12-02",
+          "quote": "Овощи",
+          "items": [
+            {
+              "value": "Овощи и зелень",
+              "quote": "Овощи",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Фрукты и ягоды",
+              "quote": "Фрукты и ягоды",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Овощи и зелень",
+              "quote": "Зелень, салаты и грибы",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Грибы",
+              "quote": "Грибы",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Орехи и сухофрукты",
+              "quote": "Орехи, сухофрукты и семена",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Бакалея",
+              "quote": "Специи, бобовые и бакалея",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Заготовки и напитки",
+              "quote": "Заготовки, напитки и прочее",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Яйца",
+              "quote": "Яйцо",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://ff59.ru/",
+          "quote": "Доставка по Перми и в отдалённые районы",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Пермь",
+              "quote": "Доставка по Перми и в отдалённые районы"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://ff59.ru/",
+          "quote": "Овощи, фрукты и зелень для профессиональной кухни",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://ff59.ru/",
+          "quote": "info@ff59.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://ff59.ru/",
+          "quote": "FreshFood",
+          "checkedAt": "2026-12-02"
+        },
+        "minimum": {
+          "url": "https://ff59.ru/",
+          "quote": "Минимальная сумма заказа — 3 000 ₽",
+          "checkedAt": "2026-12-02"
+        },
+        "priceNote": {
+          "url": "https://ff59.ru/",
+          "quote": "Наличие и условия поставки подтвердим по заявке",
+          "checkedAt": "2026-12-02"
+        },
+        "delivery": {
+          "url": "https://ff59.ru/",
+          "quote": "Доставка ежедневно, день в день",
+          "checkedAt": "2026-12-02"
+        },
+        "price": {
+          "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1",
+          "quote": "13 Баклажаны кг 0,5 кг 117 ₽ 28.09.2026",
+          "checkedAt": "2026-12-02"
+        },
+        "offers": {
+          "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1",
+          "quote": "Код Наименование Ед. Минимум Цена Обновлено",
+          "checkedAt": "2026-12-02"
+        },
+        "priceListDate": {
+          "url": "https://ff59.ru/files/freshfood-price-current.pdf",
+          "checkedAt": "2026-12-02",
+          "quote": "Прайс-лист для HoReCa от 08.11.2026"
+        },
+        "products": {
+          "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1",
+          "quote": "Баклажаны",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Баклажаны",
+              "category": "Овощи и зелень",
+              "quote": "Баклажаны",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Горошек сладкий",
+              "category": "Овощи и зелень",
+              "quote": "Горошек сладкий",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Дайкон",
+              "category": "Овощи и зелень",
+              "quote": "Дайкон",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Имбирь",
+              "category": "Овощи и зелень",
+              "quote": "Имбирь",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Капуста белокочанная",
+              "category": "Овощи и зелень",
+              "quote": "Капуста белокочанная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Капуста брокколи",
+              "category": "Овощи и зелень",
+              "quote": "Капуста брокколи",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Капуста краснокочанная",
+              "category": "Овощи и зелень",
+              "quote": "Капуста краснокочанная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Капуста очищенная",
+              "category": "Овощи и зелень",
+              "quote": "Капуста очищенная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Капуста цветная",
+              "category": "Овощи и зелень",
+              "quote": "Капуста цветная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Картофель",
+              "category": "Овощи и зелень",
+              "quote": "Картофель",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Батат",
+              "category": "Овощи и зелень",
+              "quote": "Батат",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Картофель черри",
+              "category": "Овощи и зелень",
+              "quote": "Картофель черри",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Картофель очищенный",
+              "category": "Овощи и зелень",
+              "quote": "Картофель очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Кукуруза 0,5 кг",
+              "category": "Овощи и зелень",
+              "quote": "Кукуруза 0,5 кг",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Кукуруза мини",
+              "category": "Овощи и зелень",
+              "quote": "Кукуруза мини",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Лук красный",
+              "category": "Овощи и зелень",
+              "quote": "Лук красный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Лук репчатый очищенный",
+              "category": "Овощи и зелень",
+              "quote": "Лук репчатый очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Лук красный очищенный",
+              "category": "Овощи и зелень",
+              "quote": "Лук красный очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Лук репчатый",
+              "category": "Овощи и зелень",
+              "quote": "Лук репчатый",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Лук ялтинский",
+              "category": "Овощи и зелень",
+              "quote": "Лук ялтинский",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Морковь",
+              "category": "Овощи и зелень",
+              "quote": "Морковь",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+            },
+            {
+              "value": "Огурцы короткоплодные",
+              "category": "Овощи и зелень",
+              "quote": "Огурцы короткоплодные",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Огурцы тепличные",
+              "category": "Овощи и зелень",
+              "quote": "Огурцы тепличные",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Перец желтый импортный",
+              "category": "Овощи и зелень",
+              "quote": "Перец желтый импортный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Перец зеленый импортный",
+              "category": "Овощи и зелень",
+              "quote": "Перец зеленый импортный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Перец красный импортный",
+              "category": "Овощи и зелень",
+              "quote": "Перец красный импортный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Перец красный рамиро",
+              "category": "Овощи и зелень",
+              "quote": "Перец красный рамиро",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Перец тепличный",
+              "category": "Овощи и зелень",
+              "quote": "Перец тепличный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Перец чили зеленый",
+              "category": "Овощи и зелень",
+              "quote": "Перец чили зеленый",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Перец чили красный",
+              "category": "Овощи и зелень",
+              "quote": "Перец чили красный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Перец чили красный тайский",
+              "category": "Овощи и зелень",
+              "quote": "Перец чили красный тайский",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Редис",
+              "category": "Овощи и зелень",
+              "quote": "Редис",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Свекла очищенная",
+              "category": "Овощи и зелень",
+              "quote": "Свекла очищенная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Свекла",
+              "category": "Овощи и зелень",
+              "quote": "Свекла",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Сельдерей корень",
+              "category": "Овощи и зелень",
+              "quote": "Сельдерей корень",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Сельдерей стебель",
+              "category": "Овощи и зелень",
+              "quote": "Сельдерей стебель",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Топинамбур",
+              "category": "Овощи и зелень",
+              "quote": "Топинамбур",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Помидоры азербайджанские",
+              "category": "Овощи и зелень",
+              "quote": "Помидоры азербайджанские",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Помидоры импортные",
+              "category": "Овощи и зелень",
+              "quote": "Помидоры импортные",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Помидоры черри",
+              "category": "Овощи и зелень",
+              "quote": "Помидоры черри",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Тыква",
+              "category": "Овощи и зелень",
+              "quote": "Тыква",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Чеснок",
+              "category": "Овощи и зелень",
+              "quote": "Чеснок",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Чеснок очищенный",
+              "category": "Овощи и зелень",
+              "quote": "Чеснок очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+            },
+            {
+              "value": "Баклажаны тепличные",
+              "category": "Овощи и зелень",
+              "quote": "Баклажаны тепличные",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Кабачки",
+              "category": "Овощи и зелень",
+              "quote": "Кабачки",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Редька арбузная",
+              "category": "Овощи и зелень",
+              "quote": "Редька арбузная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Редька зеленая",
+              "category": "Овощи и зелень",
+              "quote": "Редька зеленая",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Фенхель",
+              "category": "Овощи и зелень",
+              "quote": "Фенхель",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Лук шалот",
+              "category": "Овощи и зелень",
+              "quote": "Лук шалот",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Пастернак",
+              "category": "Овощи и зелень",
+              "quote": "Пастернак",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Морковь очищенная",
+              "category": "Овощи и зелень",
+              "quote": "Морковь очищенная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Тыква кнопка",
+              "category": "Овощи и зелень",
+              "quote": "Тыква кнопка",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Фасоль стручковая",
+              "category": "Овощи и зелень",
+              "quote": "Фасоль стручковая",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Авокадо",
+              "category": "Фрукты и ягоды",
+              "quote": "Авокадо",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Авокадо Хасс",
+              "category": "Фрукты и ягоды",
+              "quote": "Авокадо Хасс",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Ананас",
+              "category": "Фрукты и ягоды",
+              "quote": "Ананас",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Апельсины",
+              "category": "Фрукты и ягоды",
+              "quote": "Апельсины",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Арбузы",
+              "category": "Фрукты и ягоды",
+              "quote": "Арбузы",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Бананы",
+              "category": "Фрукты и ягоды",
+              "quote": "Бананы",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Виноград красный импортный",
+              "category": "Фрукты и ягоды",
+              "quote": "Виноград красный импортный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Голубика 0,125 кг",
+              "category": "Фрукты и ягоды",
+              "quote": "Голубика 0,125 кг",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Гранаты",
+              "category": "Фрукты и ягоды",
+              "quote": "Гранаты",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+            },
+            {
+              "value": "Грейпфруты",
+              "category": "Фрукты и ягоды",
+              "quote": "Грейпфруты",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Груша Конференция",
+              "category": "Фрукты и ягоды",
+              "quote": "Груша Конференция",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Дыня Торпедо",
+              "category": "Фрукты и ягоды",
+              "quote": "Дыня Торпедо",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Киви",
+              "category": "Фрукты и ягоды",
+              "quote": "Киви",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Клубника",
+              "category": "Фрукты и ягоды",
+              "quote": "Клубника",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Лайм",
+              "category": "Фрукты и ягоды",
+              "quote": "Лайм",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Лимоны",
+              "category": "Фрукты и ягоды",
+              "quote": "Лимоны",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Манго желтое",
+              "category": "Фрукты и ягоды",
+              "quote": "Манго желтое",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Мандарины",
+              "category": "Фрукты и ягоды",
+              "quote": "Мандарины",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Маракуйя",
+              "category": "Фрукты и ягоды",
+              "quote": "Маракуйя",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Питахайя",
+              "category": "Фрукты и ягоды",
+              "quote": "Питахайя",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Физалис",
+              "category": "Фрукты и ягоды",
+              "quote": "Физалис",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Яблоки Глостер",
+              "category": "Фрукты и ягоды",
+              "quote": "Яблоки Глостер",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Яблоки Гренни Смит",
+              "category": "Фрукты и ягоды",
+              "quote": "Яблоки Гренни Смит",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Манго",
+              "category": "Фрукты и ягоды",
+              "quote": "Манго",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Ананас Голд",
+              "category": "Фрукты и ягоды",
+              "quote": "Ананас Голд",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Инжир",
+              "category": "Фрукты и ягоды",
+              "quote": "Инжир",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Кокосы",
+              "category": "Фрукты и ягоды",
+              "quote": "Кокосы",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Хурма",
+              "category": "Фрукты и ягоды",
+              "quote": "Хурма",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Базилик зеленый",
+              "category": "Овощи и зелень",
+              "quote": "Базилик зеленый",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+            },
+            {
+              "value": "Виноградные листья",
+              "category": "Овощи и зелень",
+              "quote": "Виноградные листья",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Кейл",
+              "category": "Овощи и зелень",
+              "quote": "Кейл",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Кинза",
+              "category": "Овощи и зелень",
+              "quote": "Кинза",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Лемонграсс",
+              "category": "Овощи и зелень",
+              "quote": "Лемонграсс",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Лист лайма",
+              "category": "Овощи и зелень",
+              "quote": "Лист лайма",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Лук зеленый очищенный",
+              "category": "Овощи и зелень",
+              "quote": "Лук зеленый очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Лук-порей",
+              "category": "Овощи и зелень",
+              "quote": "Лук-порей",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Лук-резанец",
+              "category": "Овощи и зелень",
+              "quote": "Лук-резанец",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Мангольд 0,1 кг",
+              "category": "Овощи и зелень",
+              "quote": "Мангольд 0,1 кг",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Микрозелень гороха",
+              "category": "Овощи и зелень",
+              "quote": "Микрозелень гороха",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Микрозелень щавель",
+              "category": "Овощи и зелень",
+              "quote": "Микрозелень щавель",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Салат Микс",
+              "category": "Овощи и зелень",
+              "quote": "Салат Микс",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Мята",
+              "category": "Овощи и зелень",
+              "quote": "Мята",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Петрушка",
+              "category": "Овощи и зелень",
+              "quote": "Петрушка",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Розмарин",
+              "category": "Овощи и зелень",
+              "quote": "Розмарин",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Ростки сои",
+              "category": "Овощи и зелень",
+              "quote": "Ростки сои",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Руккола 0,125 кг",
+              "category": "Овощи и зелень",
+              "quote": "Руккола 0,125 кг",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Салат Айсберг",
+              "category": "Овощи и зелень",
+              "quote": "Салат Айсберг",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Пак-чой бейби",
+              "category": "Овощи и зелень",
+              "quote": "Пак-чой бейби",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Салат листовой в горшочке",
+              "category": "Овощи и зелень",
+              "quote": "Салат листовой в горшочке",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Салат китайский",
+              "category": "Овощи и зелень",
+              "quote": "Салат китайский",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Салат Лола Бионда",
+              "category": "Овощи и зелень",
+              "quote": "Салат Лола Бионда",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+            },
+            {
+              "value": "Салат Лола Росса",
+              "category": "Овощи и зелень",
+              "quote": "Салат Лола Росса",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Салат Радичо",
+              "category": "Овощи и зелень",
+              "quote": "Салат Радичо",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Салат Романо",
+              "category": "Овощи и зелень",
+              "quote": "Салат Романо",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Салат Фриллис",
+              "category": "Овощи и зелень",
+              "quote": "Салат Фриллис",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Спаржа мини",
+              "category": "Овощи и зелень",
+              "quote": "Спаржа мини",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Тимьян",
+              "category": "Овощи и зелень",
+              "quote": "Тимьян",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Укроп",
+              "category": "Овощи и зелень",
+              "quote": "Укроп",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Цветы микс",
+              "category": "Овощи и зелень",
+              "quote": "Цветы микс",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Шпинат 0,1 кг",
+              "category": "Овощи и зелень",
+              "quote": "Шпинат 0,1 кг",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Шпинат",
+              "category": "Овощи и зелень",
+              "quote": "Шпинат",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Щавель",
+              "category": "Овощи и зелень",
+              "quote": "Щавель",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Эстрагон",
+              "category": "Овощи и зелень",
+              "quote": "Эстрагон",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Салат фризе",
+              "category": "Овощи и зелень",
+              "quote": "Салат фризе",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Вешенка",
+              "category": "Грибы",
+              "quote": "Вешенка",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Шампиньоны",
+              "category": "Грибы",
+              "quote": "Шампиньоны",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Грибы Шимеджи",
+              "category": "Грибы",
+              "quote": "Грибы Шимеджи",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Лисички",
+              "category": "Грибы",
+              "quote": "Лисички",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Арахис",
+              "category": "Орехи и сухофрукты",
+              "quote": "Арахис",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Арахис бланшированный",
+              "category": "Орехи и сухофрукты",
+              "quote": "Арахис бланшированный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+            },
+            {
+              "value": "Изюм белый",
+              "category": "Орехи и сухофрукты",
+              "quote": "Изюм белый",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Изюм темный",
+              "category": "Орехи и сухофрукты",
+              "quote": "Изюм темный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Кешью",
+              "category": "Орехи и сухофрукты",
+              "quote": "Кешью",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Кунжут",
+              "category": "Орехи и сухофрукты",
+              "quote": "Кунжут",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Кунжут черный",
+              "category": "Орехи и сухофрукты",
+              "quote": "Кунжут черный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Курага",
+              "category": "Орехи и сухофрукты",
+              "quote": "Курага",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Курага распаренная",
+              "category": "Орехи и сухофрукты",
+              "quote": "Курага распаренная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Миндальные лепестки",
+              "category": "Орехи и сухофрукты",
+              "quote": "Миндальные лепестки",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Мак",
+              "category": "Орехи и сухофрукты",
+              "quote": "Мак",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Миндаль очищенный",
+              "category": "Орехи и сухофрукты",
+              "quote": "Миндаль очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Орех грецкий очищенный",
+              "category": "Орехи и сухофрукты",
+              "quote": "Орех грецкий очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Орех кедровый очищенный",
+              "category": "Орехи и сухофрукты",
+              "quote": "Орех кедровый очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Орех пекан",
+              "category": "Орехи и сухофрукты",
+              "quote": "Орех пекан",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Семена льна",
+              "category": "Орехи и сухофрукты",
+              "quote": "Семена льна",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Семена чиа",
+              "category": "Орехи и сухофрукты",
+              "quote": "Семена чиа",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Семена подсолнечника очищенные",
+              "category": "Орехи и сухофрукты",
+              "quote": "Семена подсолнечника очищенные",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Семена тыквы очищенные",
+              "category": "Орехи и сухофрукты",
+              "quote": "Семена тыквы очищенные",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Финики",
+              "category": "Орехи и сухофрукты",
+              "quote": "Финики",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Фисташки",
+              "category": "Орехи и сухофрукты",
+              "quote": "Фисташки",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Фундук очищенный",
+              "category": "Орехи и сухофрукты",
+              "quote": "Фундук очищенный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Хурма вяленая",
+              "category": "Орехи и сухофрукты",
+              "quote": "Хурма вяленая",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Цукаты",
+              "category": "Орехи и сухофрукты",
+              "quote": "Цукаты",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+            },
+            {
+              "value": "Цукаты манго",
+              "category": "Орехи и сухофрукты",
+              "quote": "Цукаты манго",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Чернослив б/к",
+              "category": "Орехи и сухофрукты",
+              "quote": "Чернослив б/к",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Чернослив премиум",
+              "category": "Орехи и сухофрукты",
+              "quote": "Чернослив премиум",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Шиповник",
+              "category": "Орехи и сухофрукты",
+              "quote": "Шиповник",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Фисташки очищенные",
+              "category": "Орехи и сухофрукты",
+              "quote": "Фисташки очищенные",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Арахис в кунжуте",
+              "category": "Орехи и сухофрукты",
+              "quote": "Арахис в кунжуте",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Бадьян",
+              "category": "Бакалея",
+              "quote": "Бадьян",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Базилик сушеный",
+              "category": "Бакалея",
+              "quote": "Базилик сушеный",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Гвоздика",
+              "category": "Бакалея",
+              "quote": "Гвоздика",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Зира",
+              "category": "Бакалея",
+              "quote": "Зира",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Корень галанга",
+              "category": "Бакалея",
+              "quote": "Корень галанга",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Корица трубочка",
+              "category": "Бакалея",
+              "quote": "Корица трубочка",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Лавровый лист",
+              "category": "Бакалея",
+              "quote": "Лавровый лист",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Нут",
+              "category": "Бакалея",
+              "quote": "Нут",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Паприка молотая",
+              "category": "Бакалея",
+              "quote": "Паприка молотая",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Перец черный молотый",
+              "category": "Бакалея",
+              "quote": "Перец черный молотый",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Фасоль красная",
+              "category": "Бакалея",
+              "quote": "Фасоль красная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Хрен",
+              "category": "Бакалея",
+              "quote": "Хрен",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Чечевица зеленая",
+              "category": "Бакалея",
+              "quote": "Чечевица зеленая",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Кориандр",
+              "category": "Бакалея",
+              "quote": "Кориандр",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+            },
+            {
+              "value": "Куркума",
+              "category": "Бакалея",
+              "quote": "Куркума",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Перец черный горошек",
+              "category": "Бакалея",
+              "quote": "Перец черный горошек",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Заатар",
+              "category": "Бакалея",
+              "quote": "Заатар",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Капуста квашеная",
+              "category": "Заготовки и напитки",
+              "quote": "Капуста квашеная",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Огурцы маринованные",
+              "category": "Заготовки и напитки",
+              "quote": "Огурцы маринованные",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Варенье из грецкого ореха",
+              "category": "Заготовки и напитки",
+              "quote": "Варенье из грецкого ореха",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Варенье из сосновых шишек",
+              "category": "Заготовки и напитки",
+              "quote": "Варенье из сосновых шишек",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Компот из Абрикосов",
+              "category": "Заготовки и напитки",
+              "quote": "Компот из Абрикосов",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Компот из Белой черешни",
+              "category": "Заготовки и напитки",
+              "quote": "Компот из Белой черешни",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Компот из Кизила",
+              "category": "Заготовки и напитки",
+              "quote": "Компот из Кизила",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Компот из Клубники",
+              "category": "Заготовки и напитки",
+              "quote": "Компот из Клубники",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Компот из Персика",
+              "category": "Заготовки и напитки",
+              "quote": "Компот из Персика",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Компот из Терна",
+              "category": "Заготовки и напитки",
+              "quote": "Компот из Терна",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Компот из Фейхуа",
+              "category": "Заготовки и напитки",
+              "quote": "Компот из Фейхуа",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Огурцы соленые",
+              "category": "Заготовки и напитки",
+              "quote": "Огурцы соленые",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Сок гранатовый",
+              "category": "Заготовки и напитки",
+              "quote": "Сок гранатовый",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Яйцо куриное 1 категория",
+              "category": "Яйца",
+              "quote": "Яйцо куриное 1 категория",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            },
+            {
+              "value": "Яйцо куриное отборное",
+              "category": "Яйца",
+              "quote": "Яйцо куриное отборное",
+              "url": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+            }
+          ]
+        }
+      },
+      "documentLinks": [],
+      "documentStatus": "not_found",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
+      "checkedAt": "2026-12-02",
+      "offers": [
+        {
+          "code": "13",
+          "name": "Баклажаны",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 117,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "24",
+          "name": "Горошек сладкий",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 2291,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "34",
+          "name": "Дайкон",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 129,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-10-26",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "53",
+          "name": "Имбирь",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 350.65,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-08",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "58",
+          "name": "Капуста белокочанная",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 26,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "61",
+          "name": "Капуста брокколи",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 272,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "65",
+          "name": "Капуста краснокочанная",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 132.68,
+          "minimum": "1 кг",
+          "priceDate": "2026-11-08",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "67",
+          "name": "Капуста очищенная",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 74,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "68",
+          "name": "Капуста цветная",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 209.96,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-08",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "69",
+          "name": "Картофель",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 36,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "71",
+          "name": "Батат",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 1758,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-08",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "72",
+          "name": "Картофель черри",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 114,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "73",
+          "name": "Картофель очищенный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 114,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "85",
+          "name": "Кукуруза 0,5 кг",
+          "category": "Овощи",
+          "unit": "шт",
+          "priceRub": 150,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "86",
+          "name": "Кукуруза мини",
+          "category": "Овощи",
+          "unit": "шт",
+          "priceRub": 234,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "105",
+          "name": "Лук красный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 69,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-10-09",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "106",
+          "name": "Лук репчатый очищенный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 133,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "107",
+          "name": "Лук красный очищенный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 159,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "110",
+          "name": "Лук репчатый",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 26,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "113",
+          "name": "Лук ялтинский",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 263,
+          "minimum": "0,16 кг",
+          "priceDate": "2026-10-07",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "131",
+          "name": "Морковь",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 34,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=1"
+        },
+        {
+          "code": "139",
+          "name": "Огурцы короткоплодные",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 113,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "145",
+          "name": "Огурцы тепличные",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 79,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "153",
+          "name": "Перец желтый импортный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 318,
+          "minimum": "0,35 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "154",
+          "name": "Перец зеленый импортный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 177,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "155",
+          "name": "Перец красный импортный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 205,
+          "minimum": "0,35 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "156",
+          "name": "Перец красный рамиро",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 216,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "158",
+          "name": "Перец тепличный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 124,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "160",
+          "name": "Перец чили зеленый",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 350,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "161",
+          "name": "Перец чили красный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 328,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "162",
+          "name": "Перец чили красный тайский",
+          "category": "Овощи",
+          "unit": "шт",
+          "priceRub": 146,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "170",
+          "name": "Редис",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 170,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "193",
+          "name": "Свекла очищенная",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 92,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "194",
+          "name": "Свекла",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 28,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "196",
+          "name": "Сельдерей корень",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 313,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "197",
+          "name": "Сельдерей стебель",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 158,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-08",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "213",
+          "name": "Топинамбур",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 541,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "216",
+          "name": "Помидоры азербайджанские",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 251,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "217",
+          "name": "Помидоры импортные",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 193,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "219",
+          "name": "Помидоры черри",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 523,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "221",
+          "name": "Тыква",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 86,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "244",
+          "name": "Чеснок",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 226,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "245",
+          "name": "Чеснок очищенный",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 488,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=2"
+        },
+        {
+          "code": "1002",
+          "name": "Баклажаны тепличные",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 165,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "1009",
+          "name": "Кабачки",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 124,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "1031",
+          "name": "Редька арбузная",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 308,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "1032",
+          "name": "Редька зеленая",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 61,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-08",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "1043",
+          "name": "Фенхель",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 674,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-11-02",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "1049",
+          "name": "Лук шалот",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 432,
+          "minimum": "0,2 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "2001",
+          "name": "Пастернак",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 1060,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-01",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "2002",
+          "name": "Морковь очищенная",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 105,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "2003",
+          "name": "Тыква кнопка",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 103,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "2004",
+          "name": "Фасоль стручковая",
+          "category": "Овощи",
+          "unit": "кг",
+          "priceRub": 2546,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "2005",
+          "name": "Фенхель",
+          "category": "Овощи",
+          "unit": "шт",
+          "priceRub": 267,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "2",
+          "name": "Авокадо",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 416,
+          "minimum": "0,2 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "3",
+          "name": "Авокадо Хасс",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 641,
+          "minimum": "0,2 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "4",
+          "name": "Ананас",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 232,
+          "minimum": "1 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "5",
+          "name": "Апельсины",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 176,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "8",
+          "name": "Арбузы",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 49,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "14",
+          "name": "Бананы",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 201,
+          "minimum": "0,35 кг",
+          "priceDate": "2026-11-08",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "18",
+          "name": "Виноград красный импортный",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 227,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "23",
+          "name": "Голубика 0,125 кг",
+          "category": "Фрукты и ягоды",
+          "unit": "шт",
+          "priceRub": 256,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "25",
+          "name": "Гранаты",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 328,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=3"
+        },
+        {
+          "code": "26",
+          "name": "Грейпфруты",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 165,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "32",
+          "name": "Груша Конференция",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 261,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "36",
+          "name": "Дыня Торпедо",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 101,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "78",
+          "name": "Киви",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 274,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-10-09",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "81",
+          "name": "Клубника",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 1322,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "96",
+          "name": "Лайм",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 1148,
+          "minimum": "0,2 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "99",
+          "name": "Лимоны",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 173,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "117",
+          "name": "Манго желтое",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 448,
+          "minimum": "0,6 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "119",
+          "name": "Мандарины",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 278,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "120",
+          "name": "Маракуйя",
+          "category": "Фрукты и ягоды",
+          "unit": "шт",
+          "priceRub": 114,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "168",
+          "name": "Питахайя",
+          "category": "Фрукты и ягоды",
+          "unit": "шт",
+          "priceRub": 680,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "227",
+          "name": "Физалис",
+          "category": "Фрукты и ягоды",
+          "unit": "шт",
+          "priceRub": 332,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "258",
+          "name": "Яблоки Глостер",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 123,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "260",
+          "name": "Яблоки Гренни Смит",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 164,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "1148",
+          "name": "Манго",
+          "category": "Фрукты и ягоды",
+          "unit": "шт",
+          "priceRub": 166,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "2006",
+          "name": "Ананас Голд",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 278,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "2007",
+          "name": "Инжир",
+          "category": "Фрукты и ягоды",
+          "unit": "шт",
+          "priceRub": 55,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "2008",
+          "name": "Кокосы",
+          "category": "Фрукты и ягоды",
+          "unit": "шт",
+          "priceRub": 100,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "2009",
+          "name": "Хурма",
+          "category": "Фрукты и ягоды",
+          "unit": "кг",
+          "priceRub": 460,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-08",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "10",
+          "name": "Базилик зеленый",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 2316,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=4"
+        },
+        {
+          "code": "20",
+          "name": "Виноградные листья",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 201,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "76",
+          "name": "Кейл",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 1935,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "80",
+          "name": "Кинза",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 584,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-10-03",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "97",
+          "name": "Лемонграсс",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 974,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "102",
+          "name": "Лист лайма",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 315,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "104",
+          "name": "Лук зеленый очищенный",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 292,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "108",
+          "name": "Лук-порей",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 315,
+          "minimum": "0,3 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "109",
+          "name": "Лук-резанец",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 2933,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "118",
+          "name": "Мангольд 0,1 кг",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 181,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "123",
+          "name": "Микрозелень гороха",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 110,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "126",
+          "name": "Микрозелень щавель",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 211,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "127",
+          "name": "Салат Микс",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 174,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "136",
+          "name": "Мята",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 806,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-01",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "167",
+          "name": "Петрушка",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 365,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-01",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "173",
+          "name": "Розмарин",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 2100,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-02",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "174",
+          "name": "Ростки сои",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 246,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "175",
+          "name": "Руккола 0,125 кг",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 170,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "176",
+          "name": "Салат Айсберг",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 151,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "177",
+          "name": "Пак-чой бейби",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 2444,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "178",
+          "name": "Салат листовой в горшочке",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 110,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "180",
+          "name": "Салат китайский",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 108,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "183",
+          "name": "Салат Лола Бионда",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 393,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=5"
+        },
+        {
+          "code": "185",
+          "name": "Салат Лола Росса",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 796,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "188",
+          "name": "Салат Радичо",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 398,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "189",
+          "name": "Салат Романо",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 161,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "191",
+          "name": "Салат Фриллис",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 215,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "210",
+          "name": "Спаржа мини",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 478,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "214",
+          "name": "Тимьян",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 2380,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "224",
+          "name": "Укроп",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 365,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-10-03",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "236",
+          "name": "Цветы микс",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 383,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "252",
+          "name": "Шпинат 0,1 кг",
+          "category": "Зелень, салаты и грибы",
+          "unit": "шт",
+          "priceRub": 177,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "253",
+          "name": "Шпинат",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 550,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "255",
+          "name": "Щавель",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 563,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "256",
+          "name": "Эстрагон",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 3259,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-07",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "1082",
+          "name": "Салат фризе",
+          "category": "Зелень, салаты и грибы",
+          "unit": "кг",
+          "priceRub": 1374,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "16",
+          "name": "Вешенка",
+          "category": "Грибы",
+          "unit": "шт",
+          "priceRub": 211,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "249",
+          "name": "Шампиньоны",
+          "category": "Грибы",
+          "unit": "кг",
+          "priceRub": 284,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-11-07",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "2010",
+          "name": "Грибы Шимеджи",
+          "category": "Грибы",
+          "unit": "шт",
+          "priceRub": 246,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "2011",
+          "name": "Лисички",
+          "category": "Грибы",
+          "unit": "кг",
+          "priceRub": 1028,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-10-24",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "6",
+          "name": "Арахис",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 236,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "7",
+          "name": "Арахис бланшированный",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 313,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-10-03",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=6"
+        },
+        {
+          "code": "50",
+          "name": "Изюм белый",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 514,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-06",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "52",
+          "name": "Изюм темный",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 443,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "77",
+          "name": "Кешью",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 1069,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "90",
+          "name": "Кунжут",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 347,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "91",
+          "name": "Кунжут черный",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 604,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "92",
+          "name": "Курага",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 365,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-05",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "94",
+          "name": "Курага распаренная",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 1222,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "98",
+          "name": "Миндальные лепестки",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 1171,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "114",
+          "name": "Мак",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 604,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "129",
+          "name": "Миндаль очищенный",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 957,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "148",
+          "name": "Орех грецкий очищенный",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 635,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "149",
+          "name": "Орех кедровый очищенный",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 4705,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "151",
+          "name": "Орех пекан",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 1324,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "198",
+          "name": "Семена льна",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 181,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "200",
+          "name": "Семена чиа",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 655,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "202",
+          "name": "Семена подсолнечника очищенные",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 131,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "203",
+          "name": "Семена тыквы очищенные",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 478,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "229",
+          "name": "Финики",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "шт",
+          "priceRub": 206,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "230",
+          "name": "Фисташки",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 1628,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-10-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "233",
+          "name": "Фундук очищенный",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 1171,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "235",
+          "name": "Хурма вяленая",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 1125,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "238",
+          "name": "Цукаты",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 493,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=7"
+        },
+        {
+          "code": "239",
+          "name": "Цукаты манго",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 599,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "241",
+          "name": "Чернослив б/к",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 297,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "243",
+          "name": "Чернослив премиум",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "шт",
+          "priceRub": 403,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "251",
+          "name": "Шиповник",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 267,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "1133",
+          "name": "Фисташки очищенные",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 2597,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "2012",
+          "name": "Арахис в кунжуте",
+          "category": "Орехи, сухофрукты и семена",
+          "unit": "кг",
+          "priceRub": 304,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "9",
+          "name": "Бадьян",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 1385,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "12",
+          "name": "Базилик сушеный",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 498,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "22",
+          "name": "Гвоздика",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 1425,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "49",
+          "name": "Зира",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 846,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "83",
+          "name": "Корень галанга",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "шт",
+          "priceRub": 173,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "84",
+          "name": "Корица трубочка",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 907,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "101",
+          "name": "Лавровый лист",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 806,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "138",
+          "name": "Нут",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 186,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "152",
+          "name": "Паприка молотая",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 398,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "159",
+          "name": "Перец черный молотый",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 498,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "226",
+          "name": "Фасоль красная",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 244,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-10-03",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "234",
+          "name": "Хрен",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 1308,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-11-07",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "246",
+          "name": "Чечевица зеленая",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 181,
+          "minimum": "1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "1173",
+          "name": "Кориандр",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 191,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=8"
+        },
+        {
+          "code": "1176",
+          "name": "Куркума",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 347,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "1181",
+          "name": "Перец черный горошек",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "кг",
+          "priceRub": 987,
+          "minimum": "0,1 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2013",
+          "name": "Заатар",
+          "category": "Специи, бобовые и бакалея",
+          "unit": "шт",
+          "priceRub": 1580,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "63",
+          "name": "Капуста квашеная",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "кг",
+          "priceRub": 98,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "140",
+          "name": "Огурцы маринованные",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 2138,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2014",
+          "name": "Варенье из грецкого ореха",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 379,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2015",
+          "name": "Варенье из сосновых шишек",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 267,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2016",
+          "name": "Компот из Абрикосов",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 254,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2017",
+          "name": "Компот из Белой черешни",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 254,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2018",
+          "name": "Компот из Кизила",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 254,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2019",
+          "name": "Компот из Клубники",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 254,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2020",
+          "name": "Компот из Персика",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 254,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2021",
+          "name": "Компот из Терна",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 254,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2022",
+          "name": "Компот из Фейхуа",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 254,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2023",
+          "name": "Огурцы соленые",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "кг",
+          "priceRub": 168,
+          "minimum": "0,5 кг",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "2024",
+          "name": "Сок гранатовый",
+          "category": "Заготовки, напитки и прочее",
+          "unit": "шт",
+          "priceRub": 112,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "262",
+          "name": "Яйцо куриное 1 категория",
+          "category": "Яйцо",
+          "unit": "шт",
+          "priceRub": 9,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        },
+        {
+          "code": "263",
+          "name": "Яйцо куриное отборное",
+          "category": "Яйцо",
+          "unit": "шт",
+          "priceRub": 9,
+          "minimum": "1 шт",
+          "priceDate": "2026-09-28",
+          "sourceUrl": "https://ff59.ru/files/freshfood-price-current.pdf#page=9"
+        }
+      ],
+      "priceListDate": "2026-11-08",
+      "priceListUrl": "https://ff59.ru/files/freshfood-price-current.pdf",
+      "priceListCoverage": {
+        "publishedRows": 186,
+        "importedRows": 184,
+        "excluded": {
+          "Неоднозначная категория": 1,
+          "Непищевой товар": 1
+        }
+      }
     }
   ]
 }

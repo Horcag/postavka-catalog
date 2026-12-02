@@ -41,6 +41,34 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(result["quality"]["stale"], 1)
         self.assertEqual(result["quality"]["status"], "partial")
 
+    def test_previously_present_field_disappears_then_returns_without_stale_value(self):
+        old = {**old_record(VAGR), "minimum": "От 20 000 ₽"}
+        old["evidence"]["minimum"] = {"checkedAt": "2025-01-02"}
+        found = {**old_record(VAGR), "checkedAt": "2026-01-10", "minimum": None}
+        with patch.object(collect, "fetch_supplier", return_value=found.copy()), patch("sys.stderr"):
+            changed = collect.collect([VAGR], {"suppliers": [old]})
+        expected = {"field": "minimum", "lastSeenAt": "2025-01-02"}
+        card = changed["suppliers"][0]
+        self.assertIsNone(card["minimum"])
+        self.assertEqual(card["fieldWarnings"], [expected])
+        self.assertEqual(changed["quality"]["fieldWarnings"], [{"id": VAGR.id, **expected}])
+        self.assertEqual(changed["quality"]["status"], "partial")
+        with patch.object(collect, "fetch_supplier", return_value=found.copy()), patch("sys.stderr"):
+            repeated = collect.collect([VAGR], changed)
+        self.assertEqual(repeated["suppliers"][0]["fieldWarnings"], [expected])
+        with patch.object(collect, "fetch_supplier", return_value={**found, "minimum": "От 30 000 ₽"}), patch("sys.stderr"):
+            restored = collect.collect([VAGR], repeated)
+        self.assertEqual(restored["quality"]["fieldWarnings"], [])
+        self.assertEqual(restored["quality"]["status"], "complete")
+        self.assertEqual(restored["suppliers"][0]["minimum"], "От 30 000 ₽")
+
+    def test_initially_missing_optional_field_has_no_warning(self):
+        initial = {**old_record(VAGR), "minimum": None}
+        with patch.object(collect, "fetch_supplier", return_value=initial), patch("sys.stderr"):
+            result = collect.collect([VAGR])
+        self.assertEqual(result["quality"]["status"], "complete")
+        self.assertEqual(result["quality"]["fieldWarnings"], [])
+
     def test_no_spurious_card_for_unseen_source_or_changed_url(self):
         wrong = old_record(VAGR)
         wrong["sources"][0]["url"] = SIGMA.url

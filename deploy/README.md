@@ -26,7 +26,7 @@ journalctl --user -u supplier-catalog-refresh.service
 
 Таймер запускает сбор в 00, 06, 12 и 18 часов UTC. После простоя systemd выполняет один пропущенный запуск. Оба сборщика обходят только предусмотренные в коде источники и получают до семи минут каждый. Для диагностики периода и следующего запуска API читает свой таймер через `systemctl --user show`. Ответ кешируется на 30 секунд. При ручном запуске без таймера `schedule.nextAt` и `schedule.intervalHours` пусты.
 
-Порт и разрешённые браузерные origin можно указать в `/etc/default/supplier-catalog` как `CATALOG_PORT=8080` и `CATALOG_CORS_ORIGINS=https://horcag.github.io`. Список дополнительных origin разделяется запятыми. Служба слушает только loopback. Публичный HTTPS reverse proxy направляет трафик на эту отдельную службу. На этом же origin интерфейс получает `/runtime-config.json` с `apiBase=/api`. При публикации отдельного статического сайта укажите полный HTTPS адрес API в его копии `runtime-config.json`.
+Порт и разрешённые браузерные origin можно указать в `/etc/default/supplier-catalog` как `CATALOG_PORT=8080` и `CATALOG_CORS_ORIGINS=https://horcag.github.io`. Список дополнительных origin разделяется запятыми. Служба слушает только loopback. Публичный HTTPS reverse proxy направляет трафик на эту отдельную службу. На этом же origin интерфейс читает `./runtime-config.json` с `apiBase=./api`. Это также позволяет открыть приложение под отдельным путём за reverse proxy. При публикации отдельного статического сайта укажите полный HTTPS адрес API в его копии `runtime-config.json`.
 
 ## Запросы
 

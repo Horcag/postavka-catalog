@@ -45,6 +45,7 @@ class Source:
     description: Rule
     terms: dict[str, Rule] = field(default_factory=dict)
     products_by_category: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    price_list: tuple[str, str] | None = None
     document: Document | None = None
     business_reference: BusinessReference | None = None
     # A confirmed public inbox, including shared mailboxes on consumer domains.
@@ -250,5 +251,21 @@ SOURCES = (
             "Молочная продукция": ("Сулугуни", "Моцарелла", "Брынза", "Чечил", "Рулет сулугуни", "Сыр копчёный к пиву"),
         },
         inbox=r"smolsyrovar", phone_context=r"Звонки: (\+7 \(\d{3}\) \d{3}-\d{2}-\d{2})",
+    ),
+    Source(
+        "freshfood-perm", "FreshFood", "https://ff59.ru/",
+        "Условия заказа и доставки для профессиональной кухни", r"FreshFood",
+        (r"Поставки для HoReCa в Перми", "Пермь"),
+        ((r"Категории продуктов Овощи", "Овощи и зелень"),),
+        ((r"Доставка по Перми и в отдалённые районы", "Пермь"),),
+        (r"Овощи, фрукты и зелень для профессиональной кухни",
+         "Поставляет овощи, фрукты и зелень для профессиональной кухни."),
+        {
+            "minimum": (rf"Минимальная сумма заказа — {AMOUNT} ₽", "От {} ₽"),
+            "delivery": (r"Доставка ежедневно, день в день", "Ежедневно, в день заказа"),
+            "priceNote": (r"Наличие и условия поставки подтвердим по заявке",
+                          "Наличие и условия поставщик подтверждает при обработке заявки"),
+        },
+        price_list=("https://ff59.ru/price/", "https://ff59.ru/files/freshfood-price-current.pdf"),
     ),
 )

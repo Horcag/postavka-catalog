@@ -116,7 +116,7 @@ def matches(item, query, category, city, region, product):
         return False
     if not query:
         return True
-    fields.extend([item.get("name") or "", item.get("city") or "", *regions, *products])
+    fields.extend([item.get("name") or "", item.get("city") or "", item.get("originRegion") or "", *regions, *products])
     return contains_words(" ".join(fields), query)
 
 
@@ -152,7 +152,7 @@ def timer_schedule(bucket):
 
 @app.get("/runtime-config.json")
 def runtime_config():
-    return {"apiBase": "/api"}
+    return {"apiBase": "./api"}
 
 
 @app.get("/api/catalog")
