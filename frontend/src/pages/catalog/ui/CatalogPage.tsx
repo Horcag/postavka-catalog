@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { AlertTriangle, ChevronDown, Info, RotateCcw, Search, Star, StickyNote } from "lucide-react";
+import { useMemo } from "react";
+import { AlertTriangle, RotateCcw, Search, Star, StickyNote } from "lucide-react";
 import {
   EvidenceDetails,
   filterAndSortSuppliers,
@@ -49,8 +49,6 @@ export function CatalogPage({
   onOpenCompare,
   onGoDiscover,
 }: CatalogPageProps) {
-  const [guideOpen, setGuideOpen] = useState(false);
-
   const categories = useMemo(
     () => [...new Set(suppliers.flatMap((s) => s.categories))].sort(compareNames),
     [suppliers],
@@ -100,23 +98,9 @@ export function CatalogPage({
     <section className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-6">
         <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink)] leading-none">
-              Поставщики
-            </h1>
-            <button
-              type="button"
-              onClick={() => setGuideOpen((prev) => !prev)}
-              aria-expanded={guideOpen}
-              className="inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--rule)] bg-[var(--paper)] px-2.5 py-1 text-xs font-medium text-[var(--soft)] hover:bg-[var(--hover)] hover:text-[var(--ink)] cursor-pointer"
-            >
-              <Info className="h-3.5 w-3.5 text-[var(--accent)]" />
-              <span>Как устроен сервис</span>
-              <ChevronDown
-                className={cn("h-3.5 w-3.5 transition-transform", guideOpen && "rotate-180")}
-              />
-            </button>
-          </div>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink)] leading-none">
+            Поставщики
+          </h1>
           <p className="mt-2 text-sm text-[var(--mute)]">
             Проверенные оптовые условия с цитатами из первоисточников, личным избранным и заметками.
           </p>
@@ -133,41 +117,6 @@ export function CatalogPage({
           />
         </div>
       </div>
-
-      {guideOpen ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-[4px] border border-[var(--rule)] bg-[var(--paper)] p-4 text-xs">
-          <div className="space-y-1">
-            <div className="font-semibold text-[var(--ink)]">1. Базовый каталог (Автосбор 6 ч)</div>
-            <p className="text-[var(--soft)] leading-relaxed">
-              9 проверенных оптовых сайтов регулярно перепроверяются по расписанию: цены, прайс-листы
-              PDF, договоры и условия доставки привязаны к ссылкам и датам.
-            </p>
-          </div>
-          <div className="space-y-1">
-            <div className="font-semibold text-[var(--ink)]">2. «Найти ещё» + Luna AI</div>
-            <p className="text-[var(--soft)] leading-relaxed">
-              Реестр ~1 000 пищевых участников выставки «Продэкспо». При проверке агент LangGraph +
-              GPT-6 Luna читает сайт, сверяет цитаты и при прохождении 5 критериев сам добавляет
-              компанию в каталог.
-            </p>
-          </div>
-          <div className="space-y-1">
-            <div className="font-semibold text-[var(--ink)]">3. Личные заметки и избранное</div>
-            <p className="text-[var(--soft)] leading-relaxed">
-              Избранное (★), список сравнения, статус работы и заметки сохраняются на сервере
-              отдельно для каждого логина — другой пользователь их не видит.
-            </p>
-          </div>
-          <div className="space-y-1">
-            <div className="font-semibold text-[var(--ink)]">4. Роли Закупщик и Админ</div>
-            <p className="text-[var(--soft)] leading-relaxed">
-              Закупщик ищет, сравнивает, ведёт заметки и запускает AI-проверки в рамках суточной
-              квоты. Админ управляет пользователями, квотами, добавляет/скрывает поставщиков и
-              видит журнал Luna AI.
-            </p>
-          </div>
-        </div>
-      ) : null}
 
       <div className="border-t-2 border-b border-[var(--ink)] border-b-[var(--rule)] py-3.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

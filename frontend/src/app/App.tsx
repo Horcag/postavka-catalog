@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Loader2, LogOut, Shield, User } from "lucide-react";
+import { HelpCircle, Loader2, LogOut, Shield, User } from "lucide-react";
 import {
   DEFAULT_CATALOG_FILTER,
   SupplierDialog,
@@ -20,6 +20,7 @@ import { LoginPage } from "@/pages/login";
 import { apiRequest, type CatalogResponseDTO, type SupplierDTO } from "@/shared/api";
 import { useAuth } from "@/shared/auth";
 import { cn, formattedDate } from "@/shared/lib";
+import { Modal } from "@/shared/ui";
 
 type TabId = "catalog" | "discover" | "compare" | "admin";
 
@@ -41,6 +42,7 @@ function Workspace() {
   const [openSupplierId, setOpenSupplierId] = useState<string | null>(initial.supplierId);
   const [filter, setFilter] = useState<CatalogFilter>(DEFAULT_CATALOG_FILTER);
   const [discoverInitialQuery, setDiscoverInitialQuery] = useState("");
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const catalogQuery = useQuery({
     queryKey: ["catalog"],
@@ -174,6 +176,14 @@ function Workspace() {
                 Снимок от <strong className="font-medium text-[var(--ink)]">{editionDate}</strong>
               </span>
             ) : null}
+            <button
+              type="button"
+              onClick={() => setAboutOpen(true)}
+              className="inline-flex items-center gap-1 text-[var(--soft)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+            >
+              <HelpCircle className="h-3.5 w-3.5 text-[var(--mute)]" />
+              <span>О сервисе</span>
+            </button>
             <div className="flex items-center gap-1.5 text-[var(--ink)] font-medium">
               <User className="h-3.5 w-3.5 text-[var(--mute)]" />
               <span>{user?.displayName || user?.username}</span>
@@ -274,6 +284,47 @@ function Workspace() {
           ) : null
         }
       />
+
+      <Modal open={aboutOpen} title="Как устроен сервис" onClose={() => setAboutOpen(false)}>
+        <div className="space-y-5 text-sm">
+          <p className="text-[var(--soft)] leading-relaxed">
+            «Поставка» объединяет регулярный автоматический сбор проверенных оптовых сайтов, реестр
+            участников выставки «Продэкспо» и AI-проверку кандидатов с дословной сверкой цитат.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="rounded-[4px] border border-[var(--rule)] bg-[var(--canvas)] p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--ink)]">1. Базовый каталог (Автосбор 6 ч)</div>
+              <p className="text-[var(--soft)] leading-relaxed">
+                9 проверенных оптовых поставщиков обновляются по расписанию каждые 6 часов: цены,
+                PDF-прайсы, договоры, ассортимент и доставка привязаны к ссылкам и датам сверки.
+              </p>
+            </div>
+            <div className="rounded-[4px] border border-[var(--rule)] bg-[var(--canvas)] p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--ink)]">2. «Найти ещё» + Luna AI</div>
+              <p className="text-[var(--soft)] leading-relaxed">
+                Реестр ~1 000 российских пищевых участников «Продэкспо». При проверке агент
+                LangGraph + GPT-6 Luna читает сайт компании, сверяет каждую цитату с текстом
+                страницы и при прохождении 5 критериев сам добавляет карточку в общий каталог.
+              </p>
+            </div>
+            <div className="rounded-[4px] border border-[var(--rule)] bg-[var(--canvas)] p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--ink)]">3. Личные заметки и избранное</div>
+              <p className="text-[var(--soft)] leading-relaxed">
+                Избранное (★), список сравнения, статус переговоров и заметки сохраняются на
+                сервере отдельно для каждого логина — другой пользователь их не видит.
+              </p>
+            </div>
+            <div className="rounded-[4px] border border-[var(--rule)] bg-[var(--canvas)] p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--ink)]">4. Роли Закупщик и Админ</div>
+              <p className="text-[var(--soft)] leading-relaxed">
+                Закупщик ищет и сравнивает поставщиков, ведёт заметки и запускает AI-проверки в
+                рамках суточной квоты. Админ управляет пользователями, добавляет и скрывает
+                поставщиков, запускает очереди сбора и видит журнал Luna AI.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }
