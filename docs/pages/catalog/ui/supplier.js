@@ -1,4 +1,6 @@
-import { formattedDate, matchingProducts, safeWebsite } from "../model/catalog.js";
+import { offerTable } from "./price-list.js";
+import { noteEditor, priceSummary, proofValue, reputationSection } from "./evidence.js";
+import { formattedDate, matchingProducts, priceForFilter, safeWebsite, selectedTerm } from "../model/catalog.js";
 
 export function el(tag, className = "", text = "") {
   const node = document.createElement(tag);
@@ -59,6 +61,23 @@ function ledgerCell(className, label, content) {
   return cell;
 }
 
+function purchasePrice(supplier, filter, compact) {
+  const relevant = priceForFilter(supplier, filter);
+  if (relevant.unpricedProduct) {
+    const field = el("span", "field-proof");
+    field.append(el("span", "fact-unknown", "Цена выбранного товара не собрана"));
+    const url = safeWebsite(supplier.evidence?.price?.url || supplier.website);
+    if (url) field.append(externalLink(url, "Проверить у поставщика"));
+    return field;
+  }
+  return compact ? priceSummary(relevant) : proofValue(relevant, "price");
+}
+
+function staleLabel(supplier) {
+  const date = formattedDate(supplier.checkedAt);
+  return el("span", "stale-label", date ? "Сведения на " + date : "Сведения требуют обновления");
+}
+
 export function supplierRow(supplier, selected, toggle, openDetail, filter) {
   const row = el("tr", selected ? "chosen" : "");
   row.dataset.supplier = supplier.id;
@@ -67,25 +86,21 @@ export function supplierRow(supplier, selected, toggle, openDetail, filter) {
   identity.append(button(supplier.name, "name-button", () => openDetail(supplier)));
   const base = el("span", "supplier-city", supplier.city ? "База: " + supplier.city : "Город не указан");
   identity.append(base);
+  if (supplier.sourceStatus === "stale") identity.append(staleLabel(supplier));
 
-  const matched = matchingProducts(supplier, filter.query);
-  const goods = matched.length ? matched : supplier.categories;
-  const productCell = ledgerCell("assortment", "Ассортимент", goods.join(", "));
-  const region = ledgerCell("destination", "Доставка", supplier.regions.join(", "));
-  const minimum = ledgerCell("minimum", "Мин. заказ", supplier.minimum);
-  let price = supplier.price;
-  const amount = price.match(/\d[\d \u00a0]*(?:[.,]\d+)?\s*₽\s*\/\s*[а-яё]+\.?/i);
-  if (amount) {
-    const fragment = document.createDocumentFragment();
-    const context = (price.slice(0, amount.index) + price.slice(amount.index + amount[0].length)).replace(/,\s*,/g, ",").replace(/^[,\s]+|[,\s]+$/g, "");
-    fragment.append(amount[0]);
-    if (context) fragment.append(el("span", "price-detail", context));
-    price = fragment;
-  } else if (!price && supplier.priceNote) {
-    price = /по запросу|у менеджера/i.test(supplier.priceNote) ? "По запросу" : supplier.priceNote;
+  const available = filter.category ? supplier.productsByCategory[filter.category] || [] : supplier.products;
+  const matched = matchingProducts({products: available}, filter.query);
+  const exact = filter.product ? matchingProducts({products: available}, filter.product) : [];
+  const goods = exact.length ? exact : matched.length ? matched : filter.category ? (available.length ? available : [filter.category]) : supplier.categories;
+  const productCell = ledgerCell("assortment", "Ассортимент", goods.slice(0, 4).join(", "));
+  if (goods.length > 4) {
+    const more = button("Ещё " + (goods.length - 4), "more-goods text-btn", () => openDetail(supplier));
+    more.setAttribute("aria-label", more.textContent + " в ассортименте " + supplier.name);
+    productCell.querySelector(".cell-value").append(" ", more);
   }
-  const pricing = ledgerCell("pricing" + (supplier.price ? " published" : ""), "Цена", price);
-  if (!supplier.price && supplier.priceNote) pricing.title = supplier.priceNote;
+  const region = ledgerCell("destination", "Доставка", supplier.regions.join(", "));
+  const minimum = ledgerCell("minimum", "Мин. заказ", proofValue(supplier, "minimum", { compact: true }));
+  const pricing = ledgerCell("pricing" + (supplier.price ? " published" : ""), "Цена", purchasePrice(supplier, filter, true));
   const choice = el("td", "choose");
   choice.append(selectionButton(supplier, selected, toggle));
   row.append(identity, productCell, region, minimum, pricing, choice);
@@ -120,7 +135,7 @@ function contactLink(supplier, key) {
 
 export const conditionFields = [
   ["city", "Город поставщика"], ["regions", "Куда доставляют"], ["minimum", "Минимальный заказ"],
-  ["price", "Оптовая цена"], ["delivery", "Условия доставки"], ["documents", "Документы"]
+  ["price", "Пример оптовой цены"], ["delivery", "Условия доставки"], ["documents", "Документы"]
 ];
 const contactFields = [["phone", "Телефон"], ["email", "Электронная почта"], ["website", "Сайт поставщика"]];
 export const comparisonFields = [
@@ -142,9 +157,10 @@ function sourceList(supplier) {
   return list;
 }
 
-export function fieldContent(supplier, key, note = "") {
+export function fieldContent(supplier, key, note = "", filter = null) {
+  if (key === "price" && filter) return purchasePrice(supplier, filter, false);
+  if (["price", "minimum", "delivery", "documents"].includes(key)) return proofValue(supplier, key);
   let value = supplier[key];
-  if (key === "price") value = [supplier.price, supplier.priceNote].filter(Boolean).join(" ");
   if (key === "checkedAt") value = formattedDate(value);
   if (key === "note") value = note;
   if (key === "sources") value = sourceList(supplier);
@@ -172,40 +188,42 @@ function factsSection(title, fields, supplier) {
   return node;
 }
 
-export function supplierDetail(supplier, selected, toggle, currentNote, saveNote, storageAvailable) {
+export function supplierDetail(supplier, selected, toggle, currentNote, saveNote, storageAvailable, filter) {
+  const productQuery = selectedTerm(supplier, filter);
   const content = document.createDocumentFragment();
   const title = el("h2", "", supplier.name);
   title.id = "detail-title";
   content.append(title);
+  if (supplier.sourceStatus === "stale") content.append(staleLabel(supplier));
   if (supplier.categories.length) content.append(el("p", "categories", supplier.categories.join(", ")));
   if (supplier.description) content.append(el("p", "card-description", supplier.description));
   content.append(selectionButton(supplier, selected, toggle));
+  if (productQuery) {
+    const selectedPrice = section("Цена товара «" + productQuery + "»");
+    selectedPrice.append(purchasePrice(supplier, filter, false));
+    content.append(selectedPrice);
+  }
   content.append(factsSection("Контакты", contactFields, supplier), factsSection("Условия закупки", conditionFields, supplier));
+  if (supplier.offers.length) content.append(offerTable(supplier, productQuery));
   if (supplier.products.length) {
     const assortment = section("В ассортименте");
-    assortment.append(el("p", "", supplier.products.join(", ")));
+    if (supplier.products.length > 16) {
+      const details = el("details");
+      details.append(el("summary", "", "Все позиции (" + supplier.products.length + ")"), el("p", "", supplier.products.join(", ")));
+      assortment.append(details);
+    } else assortment.append(el("p", "", supplier.products.join(", ")));
     content.append(assortment);
   }
   const sources = section("Источники");
   sources.append(fieldContent(supplier, "sources"));
   const checkedAt = formattedDate(supplier.checkedAt);
   if (checkedAt) sources.append(el("p", "checked", "Дата проверки: " + checkedAt));
-  const notes = section("Моя заметка");
-  const note = el("textarea", "note");
-  note.value = currentNote;
-  note.id = "supplier-note";
-  note.setAttribute("aria-label", "Моя заметка о поставщике " + supplier.name);
-  note.setAttribute("aria-describedby", "note-hint");
-  note.placeholder = "Например, что уточнить при следующем звонке";
-  const hint = el("p", "note-status", storageAvailable ? "Заметка сохраняется в этом браузере." : "Хранилище недоступно. Заметка сохранится до закрытия страницы.");
-  hint.id = "note-hint";
-  hint.setAttribute("role", "status");
-  note.addEventListener("input", () => {
-    const success = saveNote(supplier.id, note.value);
-    const message = success ? "Сохранено в этом браузере." : "Хранилище недоступно. Заметка сохранится до закрытия страницы.";
-    if (hint.textContent !== message) hint.textContent = message;
-  });
-  notes.append(note, hint);
-  content.append(sources, notes);
+  if (supplier.sourceStatus === "stale") {
+    sources.append(el("p", "fact-note", "Обновление источника не завершено. Показаны сведения последней успешной проверки."));
+  }
+  content.append(sources);
+  const checks = reputationSection(supplier);
+  if (checks) content.append(checks);
+  content.append(noteEditor(supplier, currentNote, saveNote, storageAvailable));
   return content;
 }

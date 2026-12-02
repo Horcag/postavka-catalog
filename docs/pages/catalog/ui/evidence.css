@@ -1,0 +1,14 @@
+.field-proof { display: grid; align-content: start; gap: .28rem; max-width: 100%; }
+.fact-value, .fact-unknown, .fact-evidence { overflow-wrap: anywhere; }
+.fact-unknown, .fact-note, .fact-date, .buyer-note-status { color: var(--mute); }
+.fact-link, .fact-evidence summary { width: fit-content; color: var(--soft); text-decoration: underline; text-underline-offset: .18em; }
+.ledger .fact-link { font-size: .75rem; font-weight: 450; }
+.fact-evidence { font-size: .82rem; font-weight: 400; }
+.fact-evidence summary { cursor: pointer; }
+.fact-quote { display: block; margin: .45rem 0; padding-left: .6rem; border-left: 2px solid var(--rule); quotes: "«" "»"; }
+.fact-date, .fact-note { display: block; margin-top: .22rem; font-size: .78rem; line-height: 1.4; }
+.fact-files { list-style: none; margin: .25rem 0 0; padding: 0; }
+.buyer-notepad { display: block; box-sizing: border-box; width: 100%; min-height: 6rem; resize: vertical; border: 1px solid var(--control-rule); border-radius: .25rem; padding: .65rem .8rem; color: var(--ink); background: var(--paper); line-height: 1.55; }
+.buyer-notepad:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.buyer-note-status { margin-top: .36rem; min-height: 1.3em; font-size: .78rem; }
+.fact-evidence > .fact-link { display: block; margin-top: .32rem; }
