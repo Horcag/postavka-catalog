@@ -1,0 +1,21 @@
+[Unit]
+Description=Read-only supplier catalog API
+
+[Service]
+Type=exec
+WorkingDirectory=/opt/supplier-catalog
+Environment=CATALOG_PORT=8080
+Environment=CATALOG_SYSTEMD_TIMER=1
+Environment=CATALOG_STATE_DIR=/var/lib/supplier-catalog
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/default/supplier-catalog
+ExecStart=/opt/supplier-catalog/.venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port ${CATALOG_PORT} --workers 1 --limit-concurrency 64 --timeout-keep-alive 5 --no-server-header --no-access-log
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+UMask=0027
+TasksMax=80
+MemoryMax=256M
+
+[Install]
+WantedBy=default.target

@@ -1,5 +1,20 @@
 {
   "updatedAt": "2026-12-02",
+  "quality": {
+    "status": "complete",
+    "expected": 8,
+    "verified": 8,
+    "stale": 0,
+    "missing": 0,
+    "withMinimum": 7,
+    "withDocumentTerms": 6,
+    "withUnitPrice": 2,
+    "withPublicDocument": 1,
+    "withBusinessReference": 3,
+    "unverifiedBusinessReferences": 0,
+    "unverifiedDocuments": 0,
+    "failures": []
+  },
   "suppliers": [
     {
       "id": "tk-sigma",
@@ -18,10 +33,26 @@
         "Кинза",
         "Мята",
         "Томаты",
+        "Салат Романо",
+        "Салаты листовые Айсберг",
         "Авокадо",
         "Лимоны"
       ],
-      "description": "Свежие овощи, фрукты и ягоды для ресторанов, магазинов и фабрик-кухонь.",
+      "productsByCategory": {
+        "Овощи и зелень": [
+          "Базилик зелёный",
+          "Кинза",
+          "Мята",
+          "Томаты",
+          "Салат Романо",
+          "Салаты листовые Айсберг"
+        ],
+        "Фрукты и ягоды": [
+          "Авокадо",
+          "Лимоны"
+        ]
+      },
+      "description": "Свежие овощи, фрукты и ягоды оптом для фабрик-кухонь.",
       "phone": "+7 (985) 006-28-20",
       "email": "info@tksigma.ru",
       "website": "https://price.tksigma.ru/",
@@ -29,6 +60,10 @@
         {
           "url": "https://price.tksigma.ru/dlya-restoranov/",
           "label": "Условия для ресторанов и примеры оптовых цен"
+        },
+        {
+          "url": "https://price.tksigma.ru/klientam/",
+          "label": "Документы поставщика"
         }
       ],
       "minimum": "С доставкой от 100 000 ₽, самовывоз от 50 000 ₽",
@@ -36,14 +71,179 @@
       "priceNote": null,
       "delivery": "При заявке до 21:00 доставка на следующий день, с 06:00 до 20:00",
       "documents": "Договор, УПД и декларации соответствия. ЭДО через Контур",
-      "checkedAt": "2026-12-02"
+      "evidence": {
+        "name": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "ТК СИГМА",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "Москва, Калужское шоссе",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "Овощи оптом",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Овощи и зелень",
+              "quote": "Овощи оптом"
+            },
+            {
+              "value": "Фрукты и ягоды",
+              "quote": "Фрукты оптом"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "доставкой по Москве и МО",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Москва",
+              "quote": "доставкой по Москве и МО"
+            },
+            {
+              "value": "Московская область",
+              "quote": "доставкой по Москве и МО"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "Свежие фрукты, овощи и ягоды оптом для фабрик-кухонь",
+          "checkedAt": "2026-12-02"
+        },
+        "products": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "Базилик зелёный",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Базилик зелёный",
+              "quote": "Базилик зелёный",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Кинза",
+              "quote": "кинза",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Мята",
+              "quote": "мята",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Томаты",
+              "quote": "Томаты",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Салат Романо",
+              "quote": "Салат Романо",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Салаты листовые Айсберг",
+              "quote": "Салаты листовые Айсберг",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Авокадо",
+              "quote": "авокадо",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Лимоны",
+              "quote": "Лимоны",
+              "category": "Фрукты и ягоды"
+            }
+          ]
+        },
+        "phone": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "+7 985 006-28-20",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "info@tksigma.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "ТК СИГМА",
+          "checkedAt": "2026-12-02"
+        },
+        "minimum": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "От 100 000 ₽ с бесплатной доставкой по Москве и МО, от 50 000 ₽ — самовывозом",
+          "checkedAt": "2026-12-02"
+        },
+        "price": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "Томаты Спелые, ароматные · Россия Цена опт 185 ₽/кг Мин. партия 10 кг НДС включён",
+          "checkedAt": "2026-12-02"
+        },
+        "delivery": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "Заявка до 21:00 Привезём на следующий день, машины с 06:00 до 20:00",
+          "checkedAt": "2026-12-02"
+        },
+        "documents": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "Договор поставки, УПД, декларации соответствия, Контур.ЭДО",
+          "checkedAt": "2026-12-02"
+        },
+        "documentLinks": {
+          "url": "https://price.tksigma.ru/dokumenty/dogovor-postavki-tksigma.pdf",
+          "quote": "ДОГОВОР ПОСТАВКИ № ____",
+          "checkedAt": "2026-12-02"
+        },
+        "reputationLinks": {
+          "url": "https://price.tksigma.ru/dlya-restoranov/",
+          "quote": "Москва, Калужское шоссе, 22-й км, д. 10, стр. 32",
+          "checkedAt": "2026-12-02",
+          "counterpart": {
+            "url": "https://2gis.ru/moscow/firm/70000001118903930",
+            "quote": "Калужское шоссе 22 километр, 10 ст32",
+            "checkedAt": "2026-12-02"
+          }
+        }
+      },
+      "documentLinks": [
+        {
+          "url": "https://price.tksigma.ru/dokumenty/dogovor-postavki-tksigma.pdf",
+          "label": "Образец договора поставки (PDF)"
+        }
+      ],
+      "documentStatus": "published",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
+      "checkedAt": "2026-12-02",
+      "reputationLinks": [
+        {
+          "kind": "map",
+          "url": "https://2gis.ru/moscow/firm/70000001118903930",
+          "label": "Склад ТК Сигма в 2ГИС",
+          "source": "https://price.tksigma.ru/dlya-restoranov/",
+          "checkedAt": "2026-12-02"
+        }
+      ]
     },
     {
       "id": "vagr",
       "name": "ВАГР",
       "categories": [
         "Овощи и зелень",
-        "Фрукты и ягоды"
+        "Фрукты и ягоды",
+        "Орехи и сухофрукты",
+        "Бакалея"
       ],
       "city": "Долгопрудный",
       "regions": [
@@ -53,11 +253,50 @@
       "products": [
         "Томаты свежие",
         "Огурцы гладкие",
-        "Яблоки Семеренко",
+        "Брокколи свежая",
         "Базилик зелёный",
-        "Картофель мытый"
+        "Картофель мытый",
+        "Капуста белокочанная",
+        "Лук репчатый",
+        "Яблоки Семеренко",
+        "Груша Конференц",
+        "Авокадо Хаасс",
+        "Бананы премиум",
+        "Финики",
+        "Чернослив",
+        "Курага",
+        "Изюм",
+        "Корица и бадьян",
+        "Паприка молотая"
       ],
-      "description": "Склад в Хлебниково снабжает рестораны, гостиницы и торговые сети.",
+      "productsByCategory": {
+        "Овощи и зелень": [
+          "Томаты свежие",
+          "Огурцы гладкие",
+          "Брокколи свежая",
+          "Базилик зелёный",
+          "Картофель мытый",
+          "Капуста белокочанная",
+          "Лук репчатый"
+        ],
+        "Фрукты и ягоды": [
+          "Яблоки Семеренко",
+          "Груша Конференц",
+          "Авокадо Хаасс",
+          "Бананы премиум"
+        ],
+        "Орехи и сухофрукты": [
+          "Финики",
+          "Чернослив",
+          "Курага",
+          "Изюм"
+        ],
+        "Бакалея": [
+          "Корица и бадьян",
+          "Паприка молотая"
+        ]
+      },
+      "description": "Поставляет ягоды и фрукты в рестораны, гостиницы и торговые сети.",
       "phone": "+7 (917) 190-07-77",
       "email": "ooo-vagr@mail.ru",
       "website": "https://vagr-fresh.ru/",
@@ -72,6 +311,193 @@
       "priceNote": "Оптовый прайс по запросу",
       "delivery": "На следующий день по Москве и области",
       "documents": "Закрывающие документы через ЭДО",
+      "evidence": {
+        "name": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "ООО ВАГР",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "Склад в Хлебниково: г. Долгопрудный",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "Оптовые поставки свежих овощей",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Овощи и зелень",
+              "quote": "Оптовые поставки свежих овощей"
+            },
+            {
+              "value": "Фрукты и ягоды",
+              "quote": "свежие овощи, зелень, ягоды и фрукты"
+            },
+            {
+              "value": "Орехи и сухофрукты",
+              "quote": "Зелень и салаты Сухофрукты Специи"
+            },
+            {
+              "value": "Бакалея",
+              "quote": "Корица и бадьян"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "Привоз на следующий день по Москве и МО",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Москва",
+              "quote": "Привоз на следующий день по Москве и МО"
+            },
+            {
+              "value": "Московская область",
+              "quote": "Привоз на следующий день по Москве и МО"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "ягоды и фрукты в рестораны, отели и торговые сети",
+          "checkedAt": "2026-12-02"
+        },
+        "products": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "Томаты свежие",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Томаты свежие",
+              "quote": "Томаты свежие",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Огурцы гладкие",
+              "quote": "Огурцы гладкие",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Брокколи свежая",
+              "quote": "Брокколи свежая",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Базилик зелёный",
+              "quote": "Базилик зелёный",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Картофель мытый",
+              "quote": "Картофель мытый",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Капуста белокочанная",
+              "quote": "Капуста белокочанная",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Лук репчатый",
+              "quote": "Лук репчатый",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Яблоки Семеренко",
+              "quote": "Яблоки Семеренко",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Груша Конференц",
+              "quote": "Груша Конференц",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Авокадо Хаасс",
+              "quote": "Авокадо Хаасс",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Бананы премиум",
+              "quote": "Бананы премиум",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Финики",
+              "quote": "Финики",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Чернослив",
+              "quote": "Чернослив",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Курага",
+              "quote": "Курага",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Изюм",
+              "quote": "Изюм",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Корица и бадьян",
+              "quote": "Корица и бадьян",
+              "category": "Бакалея"
+            },
+            {
+              "value": "Паприка молотая",
+              "quote": "Паприка молотая",
+              "category": "Бакалея"
+            }
+          ]
+        },
+        "phone": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "+7 (917) 190-07-77",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "ooo-vagr@mail.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "ООО ВАГР",
+          "checkedAt": "2026-12-02"
+        },
+        "minimum": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "20 000 ₽ минимальный заказ",
+          "checkedAt": "2026-12-02"
+        },
+        "priceNote": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "По запросу высылаем полный оптовый прайс-лист",
+          "checkedAt": "2026-12-02"
+        },
+        "delivery": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "Привоз на следующий день по Москве и МО",
+          "checkedAt": "2026-12-02"
+        },
+        "documents": {
+          "url": "https://vagr-fresh.ru/",
+          "quote": "передаем закрывающие документы через ЭДО",
+          "checkedAt": "2026-12-02"
+        }
+      },
+      "documentLinks": [],
+      "documentStatus": "not_found",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
       "checkedAt": "2026-12-02"
     },
     {
@@ -90,11 +516,43 @@
         "Огурцы",
         "Томаты",
         "Картофель",
+        "Морковь",
+        "Капуста",
+        "Лук",
         "Яблоки",
         "Груши",
-        "Виноград"
+        "Виноград",
+        "Сливы",
+        "Персики",
+        "Абрикосы",
+        "Орехи",
+        "Цукаты",
+        "Смесь орехов и сухофруктов"
       ],
-      "description": "Поставляет свежую продукцию, орехи и сухофрукты в кафе, рестораны и столовые.",
+      "productsByCategory": {
+        "Овощи и зелень": [
+          "Огурцы",
+          "Томаты",
+          "Картофель",
+          "Морковь",
+          "Капуста",
+          "Лук"
+        ],
+        "Фрукты и ягоды": [
+          "Яблоки",
+          "Груши",
+          "Виноград",
+          "Сливы",
+          "Персики",
+          "Абрикосы"
+        ],
+        "Орехи и сухофрукты": [
+          "Орехи",
+          "Цукаты",
+          "Смесь орехов и сухофруктов"
+        ]
+      },
+      "description": "Снабжает кафе, рестораны, офисы и столовые.",
       "phone": "+7 (921) 975-74-81",
       "email": "shop@frutstar.ru",
       "website": "https://frutstar.ru/",
@@ -109,6 +567,175 @@
       "priceNote": "Оптовый прайс по запросу",
       "delivery": "Бесплатная доставка по районам города от определённой суммы. Порог нужно уточнить",
       "documents": "Договор и сопроводительные документы",
+      "evidence": {
+        "name": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "ФрутСтар",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "г. Санкт-Петербург, пр. Непокорённых",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "овощей, фруктов, ягод, зелени",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Овощи и зелень",
+              "quote": "овощей, фруктов, ягод, зелени"
+            },
+            {
+              "value": "Фрукты и ягоды",
+              "quote": "фруктов, ягод, зелени"
+            },
+            {
+              "value": "Орехи и сухофрукты",
+              "quote": "орехов и сухофруктов для кафе"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "Доставка отборных овощей и фруктов в Санкт-Петербурге",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Санкт-Петербург",
+              "quote": "Доставка отборных овощей и фруктов в Санкт-Петербурге"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "для кафе, ресторанов, офисов, столовых",
+          "checkedAt": "2026-12-02"
+        },
+        "products": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "Огурцы",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Огурцы",
+              "quote": "Огурцы",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Томаты",
+              "quote": "Томаты",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Картофель",
+              "quote": "Картофель",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Морковь",
+              "quote": "Морковь",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Капуста",
+              "quote": "Капуста",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Лук",
+              "quote": "Лук",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Яблоки",
+              "quote": "Яблоки",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Груши",
+              "quote": "Груши",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Виноград",
+              "quote": "Виноград",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Сливы",
+              "quote": "Сливы",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Персики",
+              "quote": "Персики",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Абрикосы",
+              "quote": "абрикосы",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Орехи",
+              "quote": "Орехи",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Цукаты",
+              "quote": "Цукаты",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Смесь орехов и сухофруктов",
+              "quote": "Смесь орехов и сухофруктов",
+              "category": "Орехи и сухофрукты"
+            }
+          ]
+        },
+        "phone": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "+79219757481",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "shop@frutstar.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "ФрутСтар",
+          "checkedAt": "2026-12-02"
+        },
+        "minimum": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "Нет минимальной суммы заказа",
+          "checkedAt": "2026-12-02"
+        },
+        "priceNote": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "запрос на получение прайса",
+          "checkedAt": "2026-12-02"
+        },
+        "delivery": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "Бесплатная доставка по районам города при определенной сумме заказа",
+          "checkedAt": "2026-12-02"
+        },
+        "documents": {
+          "url": "https://frutstar.ru/horeca",
+          "quote": "работа по договору. - Мы работаем в выходные и праздники. - Полный комплект сопроводительных документов",
+          "checkedAt": "2026-12-02"
+        }
+      },
+      "documentLinks": [],
+      "documentStatus": "not_found",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
       "checkedAt": "2026-12-02"
     },
     {
@@ -130,9 +757,57 @@
         "Перец болгарский",
         "Картофель",
         "Морковь",
-        "Лук репчатый"
+        "Лук репчатый",
+        "Капуста",
+        "Базилик",
+        "Кинза",
+        "Руккола",
+        "Яблоки",
+        "Груши",
+        "Виноград",
+        "Мандарины",
+        "Бананы",
+        "Миндаль",
+        "Фундук",
+        "Кешью",
+        "Грецкий орех",
+        "Изюм",
+        "Курага",
+        "Чернослив",
+        "Финики"
       ],
-      "description": "Импортирует продукты, снабжает рестораны и суда. В каталоге есть орехи и сухофрукты.",
+      "productsByCategory": {
+        "Овощи и зелень": [
+          "Помидоры и томаты",
+          "Огурцы",
+          "Перец болгарский",
+          "Картофель",
+          "Морковь",
+          "Лук репчатый",
+          "Капуста",
+          "Базилик",
+          "Кинза",
+          "Руккола"
+        ],
+        "Фрукты и ягоды": [
+          "Яблоки",
+          "Груши",
+          "Виноград",
+          "Мандарины",
+          "Бананы"
+        ],
+        "Орехи и сухофрукты": [
+          "Миндаль",
+          "Фундук",
+          "Кешью",
+          "Грецкий орех",
+          "Изюм",
+          "Курага",
+          "Чернослив",
+          "Финики"
+        ]
+      },
+      "description": "Импорт продуктов и снабжение судов.",
       "phone": "+7 (812) 409-45-66",
       "email": "info@befreshopt.ru",
       "website": "https://befreshopt.ru/",
@@ -147,7 +822,234 @@
       "priceNote": "Прайс с текущими остатками по запросу",
       "delivery": "Бесплатно по Санкт-Петербургу от 15 000 ₽",
       "documents": null,
-      "checkedAt": "2026-12-02"
+      "evidence": {
+        "name": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "ООО «БиФреш»",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "Склады с температурным контролем в Санкт-Петербурге",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "Овощи и зелень",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Овощи и зелень",
+              "quote": "Овощи и зелень"
+            },
+            {
+              "value": "Фрукты и ягоды",
+              "quote": "Фрукты и ягоды"
+            },
+            {
+              "value": "Орехи и сухофрукты",
+              "quote": "орехи и сухофрукты"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "Доставка по СПб и ЛО",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Санкт-Петербург",
+              "quote": "Доставка по СПб и ЛО"
+            },
+            {
+              "value": "Ленинградская область",
+              "quote": "Доставка по СПб и ЛО"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "ООО «БиФреш» — судовое снабжение, импорт и оптовые поставки",
+          "checkedAt": "2026-12-02"
+        },
+        "products": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "Помидоры и томаты",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Помидоры и томаты",
+              "quote": "Помидоры и томаты",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Огурцы",
+              "quote": "Огурцы",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Перец болгарский",
+              "quote": "Перец болгарский",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Картофель",
+              "quote": "Картофель",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Морковь",
+              "quote": "Морковь",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Лук репчатый",
+              "quote": "Лук репчатый",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Капуста",
+              "quote": "Капуста",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Базилик",
+              "quote": "базилик",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Кинза",
+              "quote": "кинза",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Руккола",
+              "quote": "руккола",
+              "category": "Овощи и зелень"
+            },
+            {
+              "value": "Яблоки",
+              "quote": "Яблоки",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Груши",
+              "quote": "Груши",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Виноград",
+              "quote": "Виноград",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Мандарины",
+              "quote": "мандарины",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Бананы",
+              "quote": "Бананы",
+              "category": "Фрукты и ягоды"
+            },
+            {
+              "value": "Миндаль",
+              "quote": "Миндаль",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Фундук",
+              "quote": "Фундук",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Кешью",
+              "quote": "Кешью",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Грецкий орех",
+              "quote": "Грецкий орех",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Изюм",
+              "quote": "Изюм",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Курага",
+              "quote": "Курага",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Чернослив",
+              "quote": "Чернослив",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Финики",
+              "quote": "Финики",
+              "category": "Орехи и сухофрукты"
+            }
+          ]
+        },
+        "phone": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "+7 (812) 409-45-66",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "info@befreshopt.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "ООО «БиФреш»",
+          "checkedAt": "2026-12-02"
+        },
+        "minimum": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "5 000 ₽ минимальный заказ",
+          "checkedAt": "2026-12-02"
+        },
+        "priceNote": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "Актуальные цены и остатки — в прайсе по запросу",
+          "checkedAt": "2026-12-02"
+        },
+        "delivery": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "При заказе от 15 000 рублей доставка по Санкт-Петербургу бесплатная",
+          "checkedAt": "2026-12-02"
+        },
+        "reputationLinks": {
+          "url": "https://befreshopt.ru/katalog",
+          "quote": "ООО «БИФРЕШ» · ИНН 7838104160",
+          "checkedAt": "2026-12-02",
+          "counterpart": {
+            "url": "https://saby.ru/profile/7838104160-783801001",
+            "quote": "ООО «Бифреш» ИНН 7838104160",
+            "checkedAt": "2026-12-02"
+          }
+        }
+      },
+      "documentLinks": [],
+      "documentStatus": "not_found",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
+      "checkedAt": "2026-12-02",
+      "reputationLinks": [
+        {
+          "kind": "business_directory",
+          "url": "https://saby.ru/profile/7838104160-783801001",
+          "label": "Реквизиты ООО «БиФреш» в Saby",
+          "source": "https://befreshopt.ru/katalog",
+          "checkedAt": "2026-12-02"
+        }
+      ]
     },
     {
       "id": "limon-limonov",
@@ -167,10 +1069,29 @@
         "Крупы",
         "Макароны",
         "Мука",
+        "Специи",
         "Сыры",
-        "Яйца"
+        "Орехи",
+        "Сухофрукты"
       ],
-      "description": "Комплексное снабжение кухонь. Есть овощи, фрукты, крупы, макароны и молочная продукция.",
+      "productsByCategory": {
+        "Овощи и зелень": [],
+        "Фрукты и ягоды": [],
+        "Бакалея": [
+          "Крупы",
+          "Макароны",
+          "Мука",
+          "Специи"
+        ],
+        "Молочная продукция": [
+          "Сыры"
+        ],
+        "Орехи и сухофрукты": [
+          "Орехи",
+          "Сухофрукты"
+        ]
+      },
+      "description": "В бакалейном ассортименте крупы, макароны и мука.",
       "phone": "+7 (921) 902-25-23",
       "email": "info@lim-lim.ru",
       "website": "https://lim-lim.ru/",
@@ -185,6 +1106,133 @@
       "priceNote": "Цены и остатки у менеджера",
       "delivery": "Внутри КАД бесплатно от 7 000 ₽. За КАД доставляют от 14 000 ₽, по согласованию",
       "documents": null,
+      "evidence": {
+        "name": {
+          "url": "https://lim-lim.ru/",
+          "quote": "ООО «ЛИМОН ЛИМОНОВ»",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://lim-lim.ru/",
+          "quote": "Санкт-Петербург, пр. Непокоренных",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://lim-lim.ru/",
+          "quote": "Фрукты, овощи и зелень",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Овощи и зелень",
+              "quote": "Фрукты, овощи и зелень"
+            },
+            {
+              "value": "Фрукты и ягоды",
+              "quote": "Фрукты, овощи и зелень"
+            },
+            {
+              "value": "Бакалея",
+              "quote": "Крупы, макароны и мука"
+            },
+            {
+              "value": "Молочная продукция",
+              "quote": "Молочная продукция, сыры и яйца"
+            },
+            {
+              "value": "Орехи и сухофрукты",
+              "quote": "Орехи и сухофрукты"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://lim-lim.ru/",
+          "quote": "поставкой продуктов в сегменте HoReCa по Санкт-Петербургу",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Санкт-Петербург",
+              "quote": "поставкой продуктов в сегменте HoReCa по Санкт-Петербургу"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://lim-lim.ru/",
+          "quote": "Крупы, макароны и мука",
+          "checkedAt": "2026-12-02"
+        },
+        "products": {
+          "url": "https://lim-lim.ru/",
+          "quote": "Крупы",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Крупы",
+              "quote": "Крупы",
+              "category": "Бакалея"
+            },
+            {
+              "value": "Макароны",
+              "quote": "макароны",
+              "category": "Бакалея"
+            },
+            {
+              "value": "Мука",
+              "quote": "мука",
+              "category": "Бакалея"
+            },
+            {
+              "value": "Специи",
+              "quote": "Специи",
+              "category": "Бакалея"
+            },
+            {
+              "value": "Сыры",
+              "quote": "сыры",
+              "category": "Молочная продукция"
+            },
+            {
+              "value": "Орехи",
+              "quote": "Орехи",
+              "category": "Орехи и сухофрукты"
+            },
+            {
+              "value": "Сухофрукты",
+              "quote": "сухофрукты",
+              "category": "Орехи и сухофрукты"
+            }
+          ]
+        },
+        "phone": {
+          "url": "https://lim-lim.ru/",
+          "quote": "+7 (921) 902 25 23",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://lim-lim.ru/",
+          "quote": "info@lim-lim.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://lim-lim.ru/",
+          "quote": "ООО «ЛИМОН ЛИМОНОВ»",
+          "checkedAt": "2026-12-02"
+        },
+        "priceNote": {
+          "url": "https://lim-lim.ru/",
+          "quote": "Актуальные цены и наличие — у менеджера",
+          "checkedAt": "2026-12-02"
+        },
+        "delivery": {
+          "url": "https://lim-lim.ru/",
+          "quote": "Бесплатная доставка В пределах КАД — при заказе от 7 000 ₽. За пределами КАД доставляем от 14 000 ₽",
+          "checkedAt": "2026-12-02"
+        }
+      },
+      "documentLinks": [],
+      "documentStatus": "not_found",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
       "checkedAt": "2026-12-02"
     },
     {
@@ -200,8 +1248,21 @@
       "products": [
         "Булочка мультизерновая",
         "Булочка бриошь для хот-догов",
-        "Хлеб для тостов пшеничный"
+        "Булочка черная бриошь для бургеров",
+        "Хлеб для тостов пшеничный",
+        "Дрожжевые хлеба",
+        "Заквасочные хлеба"
       ],
+      "productsByCategory": {
+        "Хлеб и выпечка": [
+          "Булочка мультизерновая",
+          "Булочка бриошь для хот-догов",
+          "Булочка черная бриошь для бургеров",
+          "Хлеб для тостов пшеничный",
+          "Дрожжевые хлеба",
+          "Заквасочные хлеба"
+        ]
+      },
       "description": "Пекарня печёт хлеб на закваске для ресторанов, гостиниц и розницы.",
       "phone": "+7 (921) 559-77-77",
       "email": "zakaz@kraftbakery.ru",
@@ -217,6 +1278,125 @@
       "priceNote": null,
       "delivery": "С понедельника по субботу, с 5:00 до 15:00",
       "documents": "Работают по договору",
+      "evidence": {
+        "name": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Ремесленные Пекарни",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Санкт-Петербург · kraftbakery.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Свежий хлеб на натуральной закваске",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Хлеб и выпечка",
+              "quote": "Свежий хлеб на натуральной закваске"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Доставка по всему СПб",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Санкт-Петербург",
+              "quote": "Доставка по всему СПб"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Свежий ремесленный хлеб на натуральной закваске для ресторанов, гостиниц и розничных магазинов",
+          "checkedAt": "2026-12-02"
+        },
+        "products": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Булочка мультизерновая",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Булочка мультизерновая",
+              "quote": "Булочка мультизерновая",
+              "category": "Хлеб и выпечка"
+            },
+            {
+              "value": "Булочка бриошь для хот-догов",
+              "quote": "Булочка бриошь для хот-догов",
+              "category": "Хлеб и выпечка"
+            },
+            {
+              "value": "Булочка черная бриошь для бургеров",
+              "quote": "Булочка черная бриошь для бургеров",
+              "category": "Хлеб и выпечка"
+            },
+            {
+              "value": "Хлеб для тостов пшеничный",
+              "quote": "Хлеб для тостов пшеничный",
+              "category": "Хлеб и выпечка"
+            },
+            {
+              "value": "Дрожжевые хлеба",
+              "quote": "Дрожжевые хлеба",
+              "category": "Хлеб и выпечка"
+            },
+            {
+              "value": "Заквасочные хлеба",
+              "quote": "Заквасочные хлеба",
+              "category": "Хлеб и выпечка"
+            }
+          ]
+        },
+        "phone": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "+7921 559 77 77",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "zakaz@kraftbakery.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Ремесленные Пекарни",
+          "checkedAt": "2026-12-02"
+        },
+        "minimum": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Минимальная сумма заказа — 1 250 ₽",
+          "checkedAt": "2026-12-02"
+        },
+        "price": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "16,5 ₽ / шт",
+          "checkedAt": "2026-12-02",
+          "additionalQuotes": [
+            "30г Булочка мультизерновая Румяная"
+          ]
+        },
+        "delivery": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "с понедельника по субботу, — с 5:00 до 15:00",
+          "checkedAt": "2026-12-02"
+        },
+        "documents": {
+          "url": "https://kraftbakery.ru/",
+          "quote": "Подписываем договор, настраиваем логистику",
+          "checkedAt": "2026-12-02"
+        }
+      },
+      "documentLinks": [],
+      "documentStatus": "not_found",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
       "checkedAt": "2026-12-02"
     },
     {
@@ -231,8 +1411,16 @@
       ],
       "products": [
         "Свежая выпечка",
-        "Замороженные заготовки"
+        "Замороженные заготовки",
+        "Мини-линейка"
       ],
+      "productsByCategory": {
+        "Хлеб и выпечка": [
+          "Свежая выпечка",
+          "Замороженные заготовки",
+          "Мини-линейка"
+        ]
+      },
       "description": "Пирожковая поставляет свежую выпечку и замороженные заготовки для допекания.",
       "phone": "+7 (911) 787-58-86",
       "email": "zakaz@lenminutka.ru",
@@ -248,7 +1436,127 @@
       "priceNote": "Прайс по запросу. Цена за штуку не зависит от объёма",
       "delivery": "Доставку согласуют отдельно",
       "documents": "Договор, сопроводительные и закрывающие документы",
-      "checkedAt": "2026-12-02"
+      "evidence": {
+        "name": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Для заведений — Минутка",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Санкт-Петербург, Лермонтовский пр-кт",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Свежая выпечка Печём ночью",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Хлеб и выпечка",
+              "quote": "Свежая выпечка Печём ночью"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Доставка по Петербургу",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Санкт-Петербург",
+              "quote": "Доставка по Петербургу"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Замороженные заготовки Полуфабрикаты для допекания на месте",
+          "checkedAt": "2026-12-02"
+        },
+        "products": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Свежая выпечка",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Свежая выпечка",
+              "quote": "Свежая выпечка",
+              "category": "Хлеб и выпечка"
+            },
+            {
+              "value": "Замороженные заготовки",
+              "quote": "Замороженные заготовки",
+              "category": "Хлеб и выпечка"
+            },
+            {
+              "value": "Мини-линейка",
+              "quote": "Мини-линейка",
+              "category": "Хлеб и выпечка"
+            }
+          ]
+        },
+        "phone": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "+7 911 787-58-86",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "zakaz@lenminutka.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Для заведений — Минутка",
+          "checkedAt": "2026-12-02"
+        },
+        "minimum": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Минимальной партии нет — можно начать с одного лотка",
+          "checkedAt": "2026-12-02"
+        },
+        "priceNote": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Стоимость единицы не зависит от объёма. Доставку обсуждаем отдельно. Прайс по запросу",
+          "checkedAt": "2026-12-02"
+        },
+        "delivery": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Доставку обсуждаем отдельно",
+          "checkedAt": "2026-12-02"
+        },
+        "documents": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "Работаем по договору, даём полный пакет сопроводительных и закрывающих документов",
+          "checkedAt": "2026-12-02"
+        },
+        "reputationLinks": {
+          "url": "https://lenminutka.ru/opt.php",
+          "quote": "ООО «ЭЛЭМ», ИНН 7813671375, ОГРН 1237800036330",
+          "checkedAt": "2026-12-02",
+          "counterpart": {
+            "url": "https://saby.ru/profile/7813671375-783801001",
+            "quote": "ООО «Элэм» ИНН 7813671375, КПП 783801001, ОГРН 1237800036330",
+            "checkedAt": "2026-12-02"
+          }
+        }
+      },
+      "documentLinks": [],
+      "documentStatus": "not_found",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
+      "checkedAt": "2026-12-02",
+      "reputationLinks": [
+        {
+          "kind": "business_directory",
+          "url": "https://saby.ru/profile/7813671375-783801001",
+          "label": "Реквизиты ООО «ЭЛЭМ» в Saby",
+          "source": "https://lenminutka.ru/opt.php",
+          "checkedAt": "2026-12-02"
+        }
+      ]
     },
     {
       "id": "smolsyrovar",
@@ -264,8 +1572,20 @@
         "Сулугуни",
         "Моцарелла",
         "Брынза",
-        "Чечил"
+        "Чечил",
+        "Рулет сулугуни",
+        "Сыр копчёный к пиву"
       ],
+      "productsByCategory": {
+        "Молочная продукция": [
+          "Сулугуни",
+          "Моцарелла",
+          "Брынза",
+          "Чечил",
+          "Рулет сулугуни",
+          "Сыр копчёный к пиву"
+        ]
+      },
       "description": "Производит сулугуни, моцареллу, брынзу и чечил для ресторанов и пиццерий.",
       "phone": "+7 (900) 223-36-60",
       "email": "smolsyrovar@mail.ru",
@@ -280,7 +1600,123 @@
       "price": null,
       "priceNote": "Оптовый прайс по запросу",
       "delivery": "Смоленск бесплатно, другие регионы за отдельную плату",
-      "documents": "Электронные ветсертификаты в системе «Меркурий»",
+      "documents": "Поставщик указывает декларацию на сыры RU Д-RU.PA07.В.82477/26",
+      "evidence": {
+        "name": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "Смоленский сыровар",
+          "checkedAt": "2026-12-02"
+        },
+        "city": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "Адрес производства: Смоленская область, п. Гедеоновка",
+          "checkedAt": "2026-12-02"
+        },
+        "categories": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "Сыры для ресторанов и пиццерий оптом",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Молочная продукция",
+              "quote": "Сыры для ресторанов и пиццерий оптом"
+            }
+          ]
+        },
+        "regions": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "По Смоленску своей машиной бесплатно",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Смоленск",
+              "quote": "По Смоленску своей машиной бесплатно"
+            }
+          ]
+        },
+        "description": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "Сулугуни, моцарелла. Для закусок Брынза, чечил",
+          "checkedAt": "2026-12-02"
+        },
+        "products": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "Сулугуни",
+          "checkedAt": "2026-12-02",
+          "items": [
+            {
+              "value": "Сулугуни",
+              "quote": "Сулугуни",
+              "category": "Молочная продукция"
+            },
+            {
+              "value": "Моцарелла",
+              "quote": "моцарелла",
+              "category": "Молочная продукция"
+            },
+            {
+              "value": "Брынза",
+              "quote": "Брынза",
+              "category": "Молочная продукция"
+            },
+            {
+              "value": "Чечил",
+              "quote": "чечил",
+              "category": "Молочная продукция"
+            },
+            {
+              "value": "Рулет сулугуни",
+              "quote": "рулет сулугуни",
+              "category": "Молочная продукция"
+            },
+            {
+              "value": "Сыр копчёный к пиву",
+              "quote": "сыр копчёный к пиву",
+              "category": "Молочная продукция"
+            }
+          ]
+        },
+        "phone": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "+7 (900) 223-36-60",
+          "checkedAt": "2026-12-02"
+        },
+        "email": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "smolsyrovar@mail.ru",
+          "checkedAt": "2026-12-02"
+        },
+        "website": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "Смоленский сыровар",
+          "checkedAt": "2026-12-02"
+        },
+        "minimum": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "От 20 кг по Смоленску, от 100 кг общего ассортимента в соседние регионы",
+          "checkedAt": "2026-12-02"
+        },
+        "priceNote": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "Цена по запросу — пришлём актуальный прайс",
+          "checkedAt": "2026-12-02"
+        },
+        "delivery": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "По Смоленску своей машиной бесплатно, в другие регионы за отдельную плату",
+          "checkedAt": "2026-12-02"
+        },
+        "documents": {
+          "url": "https://smolsyrovar.ru/horeca",
+          "quote": "Декларации о соответствии ЕАЭС: N RU Д-RU.PA07.В.82477/26 (сыры)",
+          "checkedAt": "2026-12-02"
+        }
+      },
+      "documentLinks": [],
+      "documentStatus": "not_found",
+      "sourceStatus": "verified",
+      "lastAttemptedAt": "2026-12-02",
+      "sourceError": null,
       "checkedAt": "2026-12-02"
     }
   ]

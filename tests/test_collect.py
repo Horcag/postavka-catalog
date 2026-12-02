@@ -38,6 +38,23 @@ class ParsingTests(unittest.TestCase):
                 self.assertIn("Москва", record["regions"])
                 self.assertNotIn("Долгопрудный", record["regions"])
 
+    def test_each_published_value_has_dated_verbatim_evidence(self):
+        html = page("31 500")
+        source_page = collect.Page()
+        source_page.feed(html)
+        row = collect.parse_supplier(VAGR, html, "2026-01-02")
+        for field in ("phone", "email", "name", "city", "categories", "regions", "products", "description", "minimum"):
+            ev = row["evidence"][field]
+            with self.subTest(field=field):
+                self.assertEqual(ev["url"], VAGR.url)
+                self.assertEqual(ev["checkedAt"], row["checkedAt"])
+                self.assertTrue(ev["quote"] in source_page.text or ev["quote"] in source_page.links)
+        self.assertIn("31 500 ₽", row["evidence"]["minimum"]["quote"])
+        self.assertEqual(row["productsByCategory"]["Овощи и зелень"], ["Томаты свежие"])
+        self.assertEqual(row["productsByCategory"]["Фрукты и ягоды"], [])
+        self.assertEqual(row["evidence"]["products"]["items"][0]["category"], "Овощи и зелень")
+        self.assertNotIn("price", row["evidence"])
+
     def test_missing_terms_and_script_text_do_not_supply_facts(self):
         changed = page().replace("минимальный заказ", "порог бесплатной доставки")
         record = collect.parse_supplier(VAGR, changed, "2026-01-02")

@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh supplier catalog every six hours (UTC)
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:00:00 UTC
+AccuracySec=1min
+Persistent=yes
+Unit=supplier-catalog-refresh.service
+
+[Install]
+WantedBy=timers.target

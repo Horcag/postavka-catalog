@@ -1,0 +1,110 @@
+import copy
+import hashlib
+import json
+import stat
+import tempfile
+import unittest
+from dataclasses import replace
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import collect
+
+VAGR = next(source for source in collect.SOURCES if source.id == "vagr")
+SIGMA = next(source for source in collect.SOURCES if source.id == "tk-sigma")
+
+
+def old_record(source):
+    return {"id": source.id, "name": source.name, "checkedAt": "2025-01-03",
+            "sourceStatus": "verified", "sources": [{"url": source.url, "label": "Поставка"}],
+            "phone": "+7 (495) 000-00-01",
+            "evidence": {"phone": {"quote": "8 495 000-00-01", "url": source.url, "checkedAt": "2025-01-03"}}}
+
+
+class RefreshTests(unittest.TestCase):
+    def test_partial_refresh_keeps_the_old_date_and_field_evidence(self):
+        before = old_record(VAGR)
+        original = copy.deepcopy(before)
+        fresh = {**old_record(SIGMA), "checkedAt": "2026-02-10", **dict.fromkeys(SIGMA.terms)}
+        with patch.object(collect, "fetch_supplier", side_effect=[collect.SourceError("HTTP 503"), fresh]), \
+                patch("sys.stderr"):
+            result = collect.collect([VAGR, SIGMA], {"suppliers": [before]})
+        older, newer = result["suppliers"]
+        self.assertEqual(older["checkedAt"], "2025-01-03")
+        self.assertEqual(older["evidence"], original["evidence"])
+        self.assertEqual(before, original)
+        self.assertEqual(older["sourceStatus"], "stale")
+        self.assertEqual(older["sourceError"], "HTTP 503")
+        self.assertEqual(older["lastAttemptedAt"], result["updatedAt"])
+        self.assertEqual(newer, fresh)
+        self.assertEqual(result["quality"]["verified"], 1)
+        self.assertEqual(result["quality"]["stale"], 1)
+        self.assertEqual(result["quality"]["status"], "partial")
+
+    def test_no_spurious_card_for_unseen_source_or_changed_url(self):
+        wrong = old_record(VAGR)
+        wrong["sources"][0]["url"] = SIGMA.url
+        fresh = {**old_record(SIGMA), **dict.fromkeys(SIGMA.terms)}
+        with patch.object(collect, "fetch_supplier", side_effect=[TimeoutError(), fresh]), patch("sys.stderr"):
+            result = collect.collect([VAGR, SIGMA], {"suppliers": [wrong]})
+        self.assertEqual([row["id"] for row in result["suppliers"]], [SIGMA.id])
+        self.assertEqual(result["quality"]["missing"], 1)
+        self.assertEqual(result["quality"]["failures"][0]["id"], VAGR.id)
+
+    def test_total_outage_preserves_exact_bytes_on_disk(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "catalog.json"
+            original = json.dumps({"suppliers": [old_record(VAGR)]}).encode()
+            output.write_bytes(original)
+            with (
+                patch.object(collect, "fetch_supplier", side_effect=TimeoutError("timeout")),
+                patch("sys.argv", ["collect", "--output", str(output)]),
+                patch("sys.stderr"), self.assertRaises(SystemExit) as failure,
+            ):
+                collect.main()
+            self.assertEqual(failure.exception.code, 1)
+            self.assertEqual(output.read_bytes(), original)
+            self.assertEqual(sorted(Path(folder).iterdir()), [output])
+
+    def test_published_json_is_readable_by_a_web_server_after_atomic_replace(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "catalog.json"
+            output.write_text("{}")
+            output.chmod(0o600)
+            collect.write_catalog({"suppliers": []}, output)
+            self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o644)
+            self.assertEqual(json.loads(output.read_text()), {"suppliers": []})
+
+
+class DocumentTests(unittest.TestCase):
+    def setUp(self):
+        self.payload = b"%PDF-1.6\nReviewed fixture, supplier sample"
+        self.spec = replace(SIGMA.document, sha256=hashlib.sha256(self.payload).hexdigest())
+        self.first = '<a href="/klientam/">Условия</a>'
+        self.index = f'<a href="{self.spec.url}">Образец договора</a>'
+
+    def test_document_link_requires_reviewed_bytes_and_supplier_index(self):
+        record = {"sources": [], "evidence": {}, "checkedAt": "2026-01-02"}
+        with patch.object(collect, "fetch_checked", side_effect=[self.index, self.payload]):
+            collect.verify_document(self.spec, SIGMA, self.first, "", record)
+        self.assertEqual(record["documentLinks"][0]["url"], self.spec.url)
+        self.assertEqual(record["evidence"]["documentLinks"]["checkedAt"], "2026-01-02")
+
+    def test_a_replacement_policy_file_is_not_accepted_as_a_contract(self):
+        record = {"sources": [], "evidence": {}, "documentLinks": []}
+        with (
+            patch.object(collect, "fetch_checked", side_effect=[self.index, b"%PDF-1.6 changed policy"]),
+            self.assertRaises(collect.SourceError),
+        ):
+            collect.verify_document(self.spec, SIGMA, self.first, "", record)
+        self.assertFalse(record["documentLinks"])
+
+    def test_an_icon_or_policy_link_is_not_a_published_document(self):
+        record = {"documentLinks": []}
+        with (
+            patch.object(collect, "fetch_checked", return_value='<a href="/privacy">Договор</a>') as fetch,
+            self.assertRaises(collect.SourceError),
+        ):
+            collect.verify_document(self.spec, SIGMA, self.first, "", record)
+        self.assertEqual(fetch.call_count, 1)
+        self.assertFalse(record["documentLinks"])
